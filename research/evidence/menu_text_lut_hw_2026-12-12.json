@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_result_menu_text_lut",
+  "plugin": {
+    "path": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "a59342ca1f5ef4c8418bdb0c22ef28b3eff7620b7f6ae67c4da53a9ee6dd8ad8",
+    "size": 90112,
+    "audit": "g95-tools/g95_menu_draw_audit.py PASS",
+    "sim": "g95-tools/g95_menu_draw_sim.py PASS",
+    "lint": "g95-tools/g95_addr_lint.py PASS"
+  },
+  "log": {
+    "path": "A:\\G95DRAW.BIN",
+    "sha256": "76075164284fe41a7122bfb38840a2d0995029a05cce809681850cca2cd3f140",
+    "fields": {
+      "magic": "MNU2",
+      "open_count": 1,
+      "close_count": 1,
+      "sel": 1,
+      "steps": 1,
+      "flags": 2,
+      "key_site": "0xDBE3F057",
+      "key_install": 0,
+      "funnel_site": "0xBA4EF6F2",
+      "funnel_install": 1,
+      "lookptr": "0x847E4000 (Velvia table)",
+      "lut_install": 1,
+      "draws": 5
+    }
+  },
+  "photos": {
+    "A_stock": {
+      "file": "P1104348.JPG",
+      "sha256_prefix": "81633a5a4698543d",
+      "sat": 0.5188,
+      "colorfulness": 0.1616,
+      "luma": 0.2714,
+      "R/G": 1.319,
+      "R/B": 1.686
+    },
+    "B_velvia": {
+      "file": "P1104349.JPG",
+      "sha256_prefix": "9d11e3eabbfb5824",
+      "sat": 0.4889,
+      "colorfulness": 0.1668,
+      "luma": 0.2386,
+      "R/G": 1.542,
+      "R/B": 1.857
+    }
+  },
+  "observations": {
+    "menu_text": "user confirms the three labels are clear",
+    "selection": "user confirms the highlight moved with AF/AE",
+    "lut": "B is visibly warmer/redder and darker than A; R/G 1.319 -> 1.542, luma 0.271 -> 0.239",
+    "jpeg_path": "both photos are camera JPEGs; B carries the Velvia LUT, so the still/JPEG hook worked",
+    "acros": "present in the menu; not separately photographed (same hook/table path)"
+  },
+  "conclusion": {
+    "p2_first_version": "PASS: text menu + LUT OFF/Velvia/Acros, Velvia verified live+JPEG",
+    "flow": "select in playback; the next Playback reload installs the chosen table; exit playback to shoot",
+    "remaining": "24-look paging, Strength/WB/grain, persistence, smoother apply (no extra reload)"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "battery_pull_recovery": "available"
+  }
+}

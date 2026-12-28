@@ -1,0 +1,10 @@
+{
+  "id": "incident_2026-12-15_v60_125m_encoder_stall",
+  "date": "2026-12-15",
+  "plugin_sha256": "30cad2ba9456e59e42fb28a4ac64129b63553f71cccc421f9a88d457e3399c2b",
+  "version": "G95 NOVA v6.0 ZH",
+  "symptom": "Selecting 4K 125 Mbps and pressing shutter to record resulted in blinking red rec dot without timecode, inability to stop recording, sluggish live-view latency, and inability to power off (required battery pull).",
+  "root_cause": "Bypassing G95's 0x0424C2B6 (w19 * 48M = 96 Mbps) clamp without scaling per-mode rate-control records / stream buffers stalled the Venus Engine H.264 encoder hardware pipeline — identical to G85 NOVA b18 (third_party/repos/nova/developer/src/feat.c:424-429).",
+  "fix": "Removed 0x0424C2B6 clamp bypass and locked 4K bitrate safely to stock 100 Mbps in v6.1 until per-mode RC records & hardware ceiling are proven offline.",
+  "prevention": "Rule 14/15: Never bypass Venus Engine hardware encoder clamps without matching per-mode rate-control & buffer tables; keep experimental bitrate overrides disabled in user builds."
+}

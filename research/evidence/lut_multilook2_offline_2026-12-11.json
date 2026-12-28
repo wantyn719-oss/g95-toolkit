@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-11",
+  "kind": "offline_two_path_multilook_24",
+  "camera": "Panasonic DC-G95, normal mode; no flash write, no card write in this step",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "sha256": "12f6e7772a018fe165e2f1f18812de335213308364f63a933a9746cc226d20d5",
+    "size": 78176,
+    "entry": "0x740",
+    "tables": 24,
+    "table_bytes": 2916,
+    "flags": 7,
+    "mode": 7
+  },
+  "hooks": {
+    "live": "0x8405C506 <- bl 0x847C0F00 (original is BL)",
+    "still": "0x8405C99E <- b.w 0x847C0F40 (original is a tail branch; MUST be a branch)",
+    "ui": "0x847F0034 <- bl 0x847C0F80 (0x6D101 Playback event); the installer also replaces the stale diagnostic word bl 0x847C0F00 left by ui_event_probe/ram_snapshot",
+    "shared_stub": "0x847D0600 (both trampolines call the same stub)",
+    "apply": "0x847D04E0 (active section only: flags/mode/table/trailer)"
+  },
+  "behavior": {
+    "fresh_load": "wrapper sets index=1 / pointer=table[0] / init=0; the first image after loading uses Acros 100",
+    "first_event": "the Playback event that loads the plugin also reaches the new UI hook; init=0 makes it re-affirm look 1 instead of advancing to look 2 (this was the 30013ad2 bug: first press showed Velvia)",
+    "cycle": "each later 0x6D101 advances 2..24, then wraps to 1; no stock index in this batch",
+    "stock": "not captured/restored; the previous stock/5-slot code was removed",
+    "state_magic": "MLT8 (0x38544C4D), distinct from the old MLT6/MLT7 state",
+    "hot_path": "UI hook only writes RAM pointers; the image-path stub copies the table"
+  },
+  "why_no_5_slots": {
+    "incident": "research/evidence/incident_2026-12-10_card_error_runtime_slot.json",
+    "reason": "section+0xC28 is not a stable 5-slot array; 5 x 2916 B writes hit unrelated camera/FS buffers and caused a card error"
+  },
+  "checks": {
+    "address_gate": "python g95-tools/g95_addr.py PASS",
+    "static_audit": "g95-tools/g95_lut_multilook_audit.py PASS; still hook decoded as b.w, BL high-half rejected, no 5-slot/stock addresses",
+    "plugin_sim": "g95-tools/g95_lut_multilook_sim.py PASS; 24 tables on BOTH live and still sections, 24->1 wrap, bank1 untouched, r0-r3 and caller LR preserved",
+    "loader_sim": "g95-tools/g95_lut_multilook_loader_sim.py PASS; real base payload c0f66cfc..., guard 0x600D0001, all three hooks installed, look 1 and look 2 on both paths",
+    "output_log": "archive/experiments/lut_multilook2/offline_checks_2026-12-11.txt"
+  },
+  "cross_build_swap": {
+    "risk": "selector2 and the old multi-look use the same hook BL/branch targets (0x847C0F00 / 0x847C0F40 / 0x847C0F80)",
+    "fix": "each installer force-refreshes its trampoline when the hook word is original OR already has the same target; covered by the plugin sim's old-trampoline regression",
+    "test_order": "replace A:\\G95LDR.BIN, battery pull 10 s, boot, first Playback"
+  },
+  "next": {
+    "step": "write archive/experiments/lut_multilook2/G95LDR.BIN to A:\\G95LDR.BIN (G95LUT.BIN is not needed), battery pull 10 s, one boot, 24 photos",
+    "workflow": "first Playback loads and activates Acros; then repeat: Playback (next look) -> half-press shutter -> photo",
+    "note": "the 24 tables are embedded in the plugin; the old G95LUT.BIN is not read by this build"
+  }
+}

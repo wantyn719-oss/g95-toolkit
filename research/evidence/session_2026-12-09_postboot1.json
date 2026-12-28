@@ -1,0 +1,43 @@
+{
+  "session": "2026-12-09 postboot1 normal-mode loader attempts",
+  "camera": "Panasonic DC-G95 (MC381), official V1.2",
+  "status": "camera frozen after second postboot1 test; official MC381.upd written back to card; rescue pending user confirmation",
+  "tests": [
+    {
+      "name": "postboot1 v1",
+      "image_sha256": "231f2e0c1c1f52f005226808e0fc4cfeb01e40ae61c853bbe0fb28e323bd0a66",
+      "plugin_sha256": "aa83a6349bf9ac9e627c86ca4c36dbb80b6ab6ab84c3a71e21b405ea9b4995ca",
+      "result": "froze; no UILOAD",
+      "rescue": "official MC381.upd, playback/channel 4 -> recovered"
+    },
+    {
+      "name": "postboot1 v2 (FS readiness + UI-call order)",
+      "image_sha256": "e5275117a03acfbed0e220433e4b8981df55937000aaa23496c16134f25c0f60",
+      "plugin_sha256": "aa83a6349bf9ac9e627c86ca4c36dbb80b6ab6ab84c3a71e21b405ea9b4995ca",
+      "procedure": "write card -> service mode -> arm2 (policy=1, gate=1) -> playback update -> boot",
+      "result": "froze; A:\\G95W.TXT remained old G95WRITE (mtime 2026-12-08 22:28:27); no UILOAD",
+      "rescue": "g95_rescue_card.py wrote MC381.upd (b9a1511d...); user rescue pending"
+    }
+  ],
+  "root_cause": {
+    "id": "hook-target-bias",
+    "detail": "postboot1 hook encoded program link 0x04940000; postboot1 base 0x047F0000 with +0x80000000 bias made the runtime target 0x84940000, not the bridge at 0x847C0000. The payload never executed in either test.",
+    "fix": "encode_bl(0x047F0030, 0x047C0000); disassembly now shows bl 0x47c0000, runtime 0x847C0000.",
+    "audit": "bridge entry 0x847C0000; bl 0x8424285E correct; bx 0x847C0801 (Thumb); all 8 payload FS call deltas correct; program tail windows 0x940000/0x940800/0x940E00/0x941000/0x941400 all 0xFF."
+  },
+  "corrected_offline_image": {
+    "path": "artifacts/base/postboot1_probe/G95__V13.bin",
+    "sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+    "payload_sha256": "1303ff06c9a3c9308a8563f6b08ae64daa0c08c30d5955e93f0588c9ee2b1cd2",
+    "hook_disasm": "047f0030: bl #0x47c0000 (runtime 0x847C0000)",
+    "raw_cache": "0x8434AF3C / 0x8434B110",
+    "audit": "g95-tools/g95_addr_audit.py PASS; builder refuses to bless FAIL images",
+    "status": "built offline, 10/10 checks true, NOT written to card, NOT flashed"
+  },
+  "postboot2_candidate": {
+    "mount_chain": "0x04C6D148 -> 0x04E1978C -> 0x04C42A3E -> fs_mount 0x04C42A72 (and 0x04C42B16)",
+    "read_only_dump": "0x08031A00 1 KiB + 0x08030000-0x08034000 16 KiB; 0x08031A88 is an event-handler table (0x04C6E5D4...), but 0x04C6D148 is absent; event handlers do not call mount_all/mount_one/fs_mount",
+    "conclusion": "postboot2 event-table route falsified; direct-RPC possibility has no static/read-only evidence; deprioritized"
+  },
+  "next": "Camera recovered to official V1.2 via channel 4 after the 942f510c freeze. Root cause: raw ARM cache target used 0x844CB110 instead of runtime 0x8434B110 (+0x180000 bias). Corrected image 68eb2f0a (raw cache 0x8434AF3C/0x8434B110) passes the mandatory g95_addr_audit.py gate; it is offline only, NOT written to card, NOT flashed. No further camera action without explicit authorization."
+}

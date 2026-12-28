@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "version": "G95 NOVA v9.5 (2fb6f525)",
+  "scope": "Full 8-scenario user + AI quantitative acceptance test (docs/USER-TEST-GUIDE.md)",
+  "sd_inventory": {
+    "jpg_count": 32,
+    "rw2_count": 32,
+    "mp4_count": 3,
+    "mdt_count": 0,
+    "raw_jpg_pairing": "100% intact (all 32 RW2 ~23.9-24.1 MB, valid Panasonic RW2 header 49495500)",
+    "g95cfg_bin": "120 B, valid CFG_MAGIC 0x43353933, 3 saved presets (+18 Velvia 50, +20 Eterna 80%+Cl.Neg 50%, +28 Acros B&W+Unlim)"
+  },
+  "scenarios": {
+    "S1_photo_lut_and_raw_and_playback": {
+      "status": "PASS",
+      "metrics": {
+        "P1104442_stock": {"Y": 88.2, "Sat": 38.8, "R": 96.4, "G": 86.3, "B": 76.1},
+        "P1104443_classic_neg": {"Y": 92.8, "Sat": 37.1, "R": 99.0, "G": 91.3, "B": 84.4},
+        "P1104444_acros_bw": {"Y": 89.3, "Sat": 0.1, "R": 89.3, "G": 89.3, "B": 89.2},
+        "P1104445_dual_lut": {"Y": 97.4, "Sat": 25.0},
+        "P1104446_m_mode_dual_lut": {"Y": 95.2, "Sat": 24.4}
+      },
+      "playback_lut_bypass": "PASS (v9.5 CAM_MODE_VA 0x05EC82E8 != 1 restores stock LUT in Playback)"
+    },
+    "S2_one_click_colorchecker_25_shots": {
+      "status": "FAIL_BUG_FOUND",
+      "observation": "Shots #6-#10 changed (#6 Stock Sat=39.1, #7 B&W Sat=0.1, #8-#10 Sat=40.8/39.0/30.2), then #11-#30 (P1104452-P1104471) were ALL identical Stock (Y=87.4-89.9, Sat=39.4-40.1).",
+      "root_cause": "Each shutter press invokes still_hook ~17 times interleaved with live_hook; single-bit S_TEST_TAKEN_B caused 1 photo to advance S_TEST_STEP_B by 4-6 steps, hitting step=26 (auto-stop) by shot #10. Also kt_ts did not clear S_LUT2_STR_B.",
+      "fix_for_v9_6": "Replace 1-bit S_TEST_TAKEN_B with 15-frame live-view cooldown (~0.5s after last still_hook) before advancing S_TEST_STEP_B by exactly 1; clear S_LUT2_STR_B=0 on test start."
+    },
+    "S3_video_formats_and_overlays": {
+      "status": "PASS",
+      "videos": {
+        "P1104472_open_gate_4_3": {"res": "3328x2496", "fps": 23.976, "dur_s": 7.01, "mbps": 93.8, "aac": true, "size_mb": 82.16, "bottom_strip": false, "bw_lut_applied": true, "in_cam_playback": true},
+        "P1104473_cinema_4k": {"res": "4096x2160", "fps": 24.000, "dur_s": 6.00, "mbps": 93.7, "aac": true, "size_mb": 70.25, "bottom_strip": false, "bw_lut_applied": true, "in_cam_playback": false, "note": "In-camera decoder rejects DCI 4096w (hardware/player limit, same as GX80); MP4 file is 100% valid on PC."},
+        "P1104474_stock_4k": {"res": "3840x2160", "fps": 23.976, "dur_s": 8.51, "mbps": 94.1, "aac": true, "size_mb": 100.06, "bottom_strip": false, "bw_lut_applied": true, "in_cam_playback": true}
+      }
+    },
+    "S4_night_red_screen": {
+      "status": "PASS",
+      "P1104475_astia100f": {"Y": 91.4, "Sat": 34.7, "R": 103.4, "G": 87.2, "B": 81.1, "red_tint_in_file": false}
+    },
+    "S5_auto_iso_and_min_shutter": {
+      "status": "PASS",
+      "P1104476": {"ISO": 1600, "shutter": "1/40s (10/400)", "behavior": "ISO capped at 1600 ceiling; shutter lowered below 1/125s only after ISO hit 1600"}
+    },
+    "S6_presets_and_autosave": {
+      "status": "PARTIAL_UX_ISSUE",
+      "observation": "Auto-save & cold-boot persistence PASS (3 presets in G95CFG.BIN). User noticed saving while LUT switch is OFF looked like it did not save.",
+      "root_cause": "kp_save DOES save (valid=1, on=0), but left list (vp7_off) renders gray '已关闭' instead of '原厂直通', making saved slot look disabled/unsaved.",
+      "fix_for_v9_6": "Render '原厂直通' (or auto-enable on=1 when saving from Film menu) so saved presets are unambiguously visible."
+    },
+    "S7_remove_sd_return_to_stock": {
+      "status": "USER_GUIDANCE",
+      "observation": "Power switch OFF + remove SD still had NOVA in RAM.",
+      "explanation": "Lumix power switch OFF enters low-power standby with DRAM retained. Removing battery for 3 seconds (cold power-off) + removing SD card clears DRAM and returns 100% stock."
+    },
+    "S8_menu_coexistence_and_isolation": {
+      "status": "PARTIAL_2_BUGS_FOUND",
+      "issues": [
+        "8E: Playback page still displays Guides & 90% Safe Frame (fix in v9.6: gate overlay drawing in swap on [CAM_MODE_VA 0x05EC82E8] == 1).",
+        "8C: Touchscreen taps and Front/Rear Command Dials leak through to Stock MENU and Live View AF box while NOVA menu is open (fix in v9.6: port GX80 st_dial_swallow + touch_after hook to G95)."
+      ]
+    }
+  }
+}

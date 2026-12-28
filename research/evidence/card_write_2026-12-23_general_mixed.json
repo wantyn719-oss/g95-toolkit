@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-23",
+  "card": "F:/",
+  "purpose": "First hardware test of v13.15 general per-slot names + mixed 24 LUT pack",
+  "status": "written_pending_camera_test",
+  "backup": {
+    "dir": "firmware/dumps/card_backups/card_backup_2026-12-23/",
+    "G95LDR.BIN": "2a465e059785f6ae2ba416bb34bfe87f538f18b225cc779be982d447244cab02",
+    "G95FONT.BIN": "7f706a1be4931d4fe0f59e0551dd3d06e012f98fdf9fa1e7f8c49c543eab74fe",
+    "G95LUTS.BIN": "1d38b1832100f6c4e3b6ccda70ac9fc8d3745977e8d982e765b29cf3961a7812",
+    "G95CFG.BIN": "30a28fbf4d2597701098af94db4cab1ae33928febe90fe58d3578228ccb3b0fb",
+    "G95REC.BIN": "192b4182e3bbf83c29f04b57cc2757f3bb4a69d1bc50522046b0aa16503176d7"
+  },
+  "written": {
+    "G95LDR.BIN": {
+      "sha256": "2e663929de3048877314d7692985e2ca0492aaa0f5cc48a901240ba2b8107c7e",
+      "size": 131024,
+      "role": "v13.15 general names plugin"
+    },
+    "G95FONT.BIN": {
+      "sha256": "38313daacff0c30f7bde74f01f6cc01527407ef1f1aa585c364b07d8879a757d",
+      "size": 46432,
+      "role": "v13.15 font (319 glyphs)"
+    },
+    "G95LUTS.BIN": {
+      "sha256": "5aea83b0825cfc9de20c2dd28e0452edac74ceec742ebb4ab76141e82eae2b82",
+      "size": 73093,
+      "crc32": "4ad0c819",
+      "role": "mixed 24: 12 NOVA Fuji + 12 Film-Luts (Kodak/Portra/Ektar/Agfa/Ilford)"
+    },
+    "G95NAMES.BIN": {
+      "sha256": "4aa8960dc3424c56dbbc172374018d721d09ba5b2c881a49563aa9dcc04bced4",
+      "size": 1168,
+      "role": "24 glyph-id names matching the mixed pack"
+    }
+  },
+  "mixed_slots": [
+    "富士 Velvia 50", "富士 Provia 100F", "经典正片 Cl.Chrome", "经典负片 Cl.Neg",
+    "黑白 Acros 100", "电影 Eterna", "柔和 Astia 100F", "富士 Pro 400H",
+    "富士 Pro 160C", "富士 Pro 800Z", "富士 Reala 100", "Superia 100",
+    "Kodak 2383", "Kodak 2393", "Fuji 3510", "Portra 160", "Portra 400",
+    "Portra 800", "Ektar 100", "Agfa Vista 200", "Lomo Redscale",
+    "Kodachrome 64", "Ilford HP5 400", "Kodak Tri-X 400"
+  ],
+  "camera_test_steps": [
+    "Safely eject F:/, insert card into camera",
+    "Pull battery 10 s, power on, press Playback once to let the plugin load",
+    "Open the NOVA menu and check the 24 names match mixed_slots",
+    "Select Kodak 2383 and take one photo; confirm color",
+    "If anything is wrong, restore the backup trio from firmware/dumps/card_backups/card_backup_2026-12-23/"
+  ],
+  "rollback": "Write backup G95LDR.BIN + G95FONT.BIN + G95LUTS.BIN with g95_sdcard.py --keep --confirm, cold boot."
+}

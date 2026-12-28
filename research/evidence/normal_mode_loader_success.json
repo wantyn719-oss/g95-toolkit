@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-09",
+  "result": "normal-mode SD-card loader works on hardware",
+  "camera": "Panasonic DC-G95 (MC381)",
+  "image": {
+    "path": "artifacts/base/postboot1_probe/G95__V13.bin",
+    "sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+    "shell_version": "0x0131",
+    "body_version": "0x0101",
+    "hook": "postboot1 file 0x30: bl 0x047C0000 (runtime 0x847C0000)",
+    "raw_cache": "0x8434AF3C (dcache clean+invalidate), 0x8434B110 (icache invalidate all)",
+    "address_audit": "g95-tools/g95_addr_audit.py PASS"
+  },
+  "plugin": {
+    "path": "archive/experiments/ui_loader_probe/G95LDR.BIN",
+    "sha256": "aa83a6349bf9ac9e627c86ca4c36dbb80b6ab6ab84c3a71e21b405ea9b4995ca",
+    "action": "write 32-byte UILOAD record to A:\\G95W.TXT"
+  },
+  "evidence": {
+    "file": "A:\\G95W.TXT",
+    "size": 32,
+    "mtime": "2026-12-09 19:28:21",
+    "first_bytes_hex": "55494c4f41440000000000000000000000000000000000000000000000000000",
+    "ascii": "UILOAD"
+  },
+  "chain": "postboot1 UI loop hook 0x047F0030 -> bridge 0x847C0000 -> payload 0x847C0800 -> wait for A: handle 0x05EC78C4 -> fs_open/read A:\\G95LDR.BIN -> CRC -> raw cache ops -> plugin entry 0x847D0020 -> write A:\\G95W.TXT",
+  "notes": [
+    "Three earlier failures were address-bias bugs, not firmware limits: hook target 0x04940000 (jumped to 0x84940000) and raw ARM cache target 0x844CB110 (correct runtime 0x8434B110).",
+    "The user validated the A: handle semantics from firmware: fs_mount 0x042E986E calls 0x0411D3BA after a successful mount, which stores the handle at 0x05EC789C+0x28+drive*4 (A: = 0x05EC78C4); 0x0411D3F8 clears it.",
+    "The UI task stack was checked at the task descriptor 0x040E341C (entry 0x047F0025, stack top 0x06C25FF0, ~24-26 KB inferred), far larger than the payload frame.",
+    "The bridge must avoid the 0x8424285E cache-flush wrapper (spinlock at 0x60440 with IRQs disabled); raw ARM cache functions work in the UI task context."
+  ],
+  "next": [
+    "Loader infrastructure is proven; next build real plugins (LUT/film simulation, settings, hidden video modes) as G95P payloads.",
+    "Test card removal: with A:\\G95LDR.BIN absent, the camera should boot stock (payload open fails, guard cleared) while the base hook remains inert.",
+    "Decide whether to keep the test base or restore official V1.2 for daily use; official rescue package is at firmware/official/MC381.upd (b9a1511d...)."
+  ]
+}

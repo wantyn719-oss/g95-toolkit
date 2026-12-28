@@ -1,0 +1,48 @@
+{
+  "ts": "2026-12-10",
+  "event": "normal-mode loader base 08f5dc3c installed via the Playback update; camera displays 1.0",
+  "before": "official V1.2 (body 0x0122), camera booted normally",
+  "after": "base 08f5dc3c (body 0x0100, shell 0x0130) in flash; version displays 1.0; loader hook active; card has no G95LDR.BIN so the plugin open is skipped and the camera boots stock with the hook inert",
+  "base": {
+    "path": "artifacts/base/postboot1_probe/G95__V13.bin",
+    "sha256": "08f5dc3c9dfa97eb1cdd0de0c321d423f5d62ad13a4ddb1d9cd85a12ec51fd34",
+    "body_version": "0x0100",
+    "shell_version": "0x0130",
+    "address_audit": "PASS",
+    "bridge": "postboot1 file 0x30 -> 0x847C0000; payload at 0x847C0800; UI tail-jump"
+  },
+  "card": {
+    "drive": "F:",
+    "capacity": "117.0 GB",
+    "filesystem": "exFAT",
+    "cluster_bytes": 131072,
+    "formatted": "2026-12-10 quick format",
+    "contents_at_install": [
+      "DCIM",
+      "G95__V13.bin"
+    ],
+    "note": "freshly formatted; single contiguous write of the 103,067,136 B base; SHA read back matched"
+  },
+  "steps": [
+    "format F: exFAT (quick), create DCIM",
+    "write G95__V13.bin 08f5dc3c in one pass; SHA-256 verified",
+    "camera: service mode (DISP+AF/AE LOCK), USB PC",
+    "arm2: 0x83F1801A=1, 0x83F1801C=1 (read back, control 0x2BFE)",
+    "unplug USB without power off; press Playback (normal pace)",
+    "prompt appeared: version upgrade 1.2 -> 1.3",
+    "confirm; progress bar completed; camera rebooted; version displays 1.0"
+  ],
+  "root_cause_fixed": "the old card's exFAT allocation had degraded after many rewrites/deletes and a 1 MiB write EINVAL/drop. The PC SHA was correct but the camera-side scanner could not read the 103 MB file, so no prompt appeared. A fresh exFAT format plus a single contiguous write fixed file discovery immediately.",
+  "ruled_out": [
+    "shell version 0x0133: changed to the known-good 0x0130, but the old card still produced no prompt",
+    "G95LDR.BIN on the card: removed, old card still produced no prompt",
+    "battery-full gate: the scanner did not reach the battery check; no OSD at all",
+    "press timing: user confirms slow Playback presses also worked before; not a factor"
+  ],
+  "next": [
+    "write archive/experiments/site_probe/G95LDR.BIN (SHA 32a61bb4..., 8-site counters) to the card",
+    "boot normally, use live view/shutter, then enter service mode and read SITE magic/counters at 0x847C0D80/0x847C0D90+",
+    "then build the LUT plugin against the live image path"
+  ],
+  "rescue": "firmware/official/MC381.upd SHA b9a1511d... on the PC; channel 4 blind flash verified"
+}

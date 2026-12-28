@@ -1,0 +1,133 @@
+{
+  "ts": "2026-12-07 18:19:04",
+  "probe": "probe10",
+  "call_count": 9,
+  "image_sha256": "d89c41caad9d28bc81970d3a494580693f5e6bdbeaab7bd889aea89671fdc4b0",
+  "events": [
+    {
+      "i": 0,
+      "drive_h": "0x18d7de70",
+      "buf": "0x6407380",
+      "len": "0x1f8",
+      "out": "0x6df4a04",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 1,
+      "drive_h": "0x18d7de70",
+      "buf": "0x642fb80",
+      "len": "0x48",
+      "out": "0x6df4a44",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 2,
+      "drive_h": "0x18d7de70",
+      "buf": "0xfd78800",
+      "len": "0x200",
+      "out": "0x6b8dd00",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x426b1bb",
+      "cpu_site": "0x426b1b6",
+      "linked_site_guess": "0x43eb1b6",
+      "is_our_site": true
+    },
+    {
+      "i": 3,
+      "drive_h": "0x18d7de70",
+      "buf": "0x8780290",
+      "len": "0x20000",
+      "out": "0x6dff37c",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 4,
+      "drive_h": "0x18d7de70",
+      "buf": "0x87a0290",
+      "len": "0x20000",
+      "out": "0x6dff354",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 5,
+      "drive_h": "0x18d7de70",
+      "buf": "0x87c0290",
+      "len": "0x20000",
+      "out": "0x6dff404",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 6,
+      "drive_h": "0x18d7de70",
+      "buf": "0x87e0290",
+      "len": "0x20000",
+      "out": "0x6dff37c",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 7,
+      "drive_h": "0x18d7de70",
+      "buf": "0x8800290",
+      "len": "0x20000",
+      "out": "0x6dff354",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    },
+    {
+      "i": 8,
+      "drive_h": "0x18d7de70",
+      "buf": "0x8820290",
+      "len": "0x20000",
+      "out": "0x6dff404",
+      "sync": "0x0",
+      "mode_ptr": "0x0",
+      "lr": "0x411010d",
+      "cpu_site": "0x4110108",
+      "linked_site_guess": "0x4290108",
+      "is_our_site": true
+    }
+  ],
+  "conclusions": [
+    "9 次调用全部命中，相机正常，无卡死 —— probe10 的调用点 hook 设计正确",
+    "所有调用 sync=0, mode_ptr=NULL → 方向码 0",
+    "len 呈 0x20000 分块序列（buf 每次 +0x20000）→ 大文件顺序读取",
+    "LR 减去 0x180000 = 我们 patch 的调用点（0x04290108 / 0x043EB1B6）→ CPU 实际执行基址 = 文件偏移+0x03E80000",
+    "地址模型修正：CPU VA = file_offset + 0x03E80000；service/physical = file_offset + 0x83E80000；CPU VA + 0x80000000 = physical",
+    "BL 相对跳转不受基址平移影响，所以 patch 依然命中（probe10 实锤）"
+  ]
+}

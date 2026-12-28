@@ -1,0 +1,80 @@
+{
+  "version": "NOVA v13.3-zh",
+  "date": "2026-12-21",
+  "sha256": "693e1a73914342af8200b3e3a30f8f2a33d9cb762addffe7645c794df82de2e8",
+  "font_sha256": "bf08049e2a759dbc4068e473d8835743b4c29b0d83e9291bde555c6c8cb12e57",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": "self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 1 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": "crc=5f250ce7"
+    },
+    {
+      "name": "font_v2_hdr_crc32",
+      "pass": true,
+      "detail": "301/846 glyphs, crc=06b09a9d"
+    },
+    {
+      "name": "data_relocated",
+      "pass": true,
+      "detail": "9124/12288 B (free 3164)"
+    },
+    {
+      "name": "ps_fam_rom_exact",
+      "pass": true,
+      "detail": "3498 B"
+    },
+    {
+      "name": "ps_desc_rom_exact",
+      "pass": true,
+      "detail": "1080 B"
+    },
+    {
+      "name": "gyro_buf_guards",
+      "pass": true,
+      "detail": "lo=256 B, hi=2816 B, cmp_max=1200"
+    },
+    {
+      "name": "gyro_bss_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ps_cbuf_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "widths_legacy_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": "free=8784 B"
+    },
+    {
+      "name": "gyro_path_nul",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "scope": "offline (selector v1 simulator)",
+  "symptom": "g95_lut_selector_sim.py stopped with UC_ERR_FETCH_UNMAPPED, PC=0x0, LR=0x847D040F, SP=0x847DEFDC; the log function's FS_PARSE ran with the installer's stack pointer (0x847DEF88) instead of its own frame",
+  "evidence": [
+    "installer 0x847D0342: bl #0x847D03C8, but the log function entry is 0x847D03C0 (push {r4-r7,lr}; sub sp,#0x40; mov r7,r0; mov r6,r1 at 0x3C0..0x3C7)",
+    "same shift on every external call: FS_OPEN +2, FS_READ +4, FS_CLOSE +8, SYNC +8, LOG +8",
+    "Keystone standalone: bl #0x84168268 at 0x847D006E encodes as 98f5fbf0 (target 0x84168268); the full installer source encodes 98f5fcf0 (target 0x8416826A)",
+    "the log's pop therefore popped the installer frame, returned to 0 and faulted"
+  ],
+  "root_cause": "Keystone resolves absolute BL immediates before its branch-relaxation pass. When an earlier conditional branch is widened from 2 to 4 bytes, the BL instruction moves forward but its immediate is not recomputed, so the call lands 2/4/8 bytes past the callee entry, skipping the prologue.",
+  "fix": "g95_lut_selector_build.py: fix_external_bls() decodes every BL that leaves the assembled block and re-encodes it at its final address; main() applies it to both the installer and the log function and asserts the resulting targets.",
+  "regression": [
+    "python g95-tools/g95_lut_selector_sim.py -> LUT SELECTOR V1 SIM PASS (Acros/Velvia/ClassicNeg/OFF/missing/badCRC; A6 second install)",
+    "python g95-tools/g95_lut_selector_audit.py -> LUT SELECTOR STATIC AUDIT PASS (all external BL targets are exact entries)",
+    "python g95-tools/g95_lut_selector_loader_sim.py -> FULL CHAIN (loader + selector + trampoline) SIM PASS",
+    "second FS_PARSE (log) SP=0x847DEF34 (log's own frame), not 0x847DEF88 (installer frame)",
+    "final selector SHA-256 7df4e71a7f1a297e5451f1b5a435bbe738237d7167292151dbcd5d088fdb2191 (after the separate HDR label fix)"
+  ],
+  "prevention": "Any builder emitting bl #<absolute> in a block that also contains label branches must re-encode those BLs after assembly (or emit raw words). Simulators must assert callee stack frames, not only final memory state."
+}

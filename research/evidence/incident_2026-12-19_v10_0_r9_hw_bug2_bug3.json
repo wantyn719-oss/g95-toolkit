@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-19",
+  "id": "incident_2026-12-19_v10_0_r9_hw_bug2_bug3",
+  "kind": "hardware_test_partial_fail_analysis",
+  "severity": "P1_feature_bugs_no_crash_no_flash_write",
+  "camera": "Panasonic DC-G95, base flash unchanged 68eb2f0a…",
+  "plugin": {
+    "version": "v10.0-zh-r9",
+    "path": "artifacts/plugins/nova_v10_0_zh_r9/G95LDR.BIN",
+    "sha256": "52d9426ecba3deff601dbece10186afeb168bf7d9a6d276f315bef3e5d598137",
+    "size": 131024,
+    "snapshot": "archive/snapshots/2026-12-18_52d9426e_nova_v10_0_zh/",
+    "card_written": true,
+    "card_write": "g95_sdcard.py write --keep --confirm, F:/G95LDR.BIN sha256 verified"
+  },
+  "user_test_report": {
+    "verbatim": "bug没问题了，bug2还是不行，还是会闪现之前拍的照片，bug3在胶片与色彩这里面叠加强度这个选项里面，按方向键右它会把 自动把叠加 lut从已关闭改为“富士velvia ”并且叠加lut强度改为10，然后我一直按右，这个强度一路上涨到100%，然后再按方向键右，叠加lut就会改为已关闭。这个问题没解决",
+    "interpretation": {
+      "prior_ok": "用户确认上一轮先前的预览沙盒/交互问题已通过（原话“bug没问题了”，文案未带编号，推测为上一轮第一项或已确认的预览沙盒）。",
+      "bug2": "普通 NOVA 菜单按 Playback 仍会闪现之前拍的照片（不是实时画面）；菜单本身不退出。r8 与 r9 现象相同，r9 的共享邮箱先存后恢复没有解决。",
+      "bug3": "Path: 普通 NOVA 菜单（非 Peek 预览）→ 胶片与色彩（Page 1）→ 叠加强度（Row 4）。叠加 LUT=关闭叠加（S_LUT2_STR_B=0）时按右：S_LUT2_STR_B 0→1，显示回退到 S_LUT2_FILM_B 默认 0（富士 Velvia）即“富士 Velvia 10%”；继续按右 10→…→100→0（关闭叠加）。"
+    }
+  },
+  "bug3_analysis": {
+    "status": "confirmed root cause (r9 fixed only Peek dual-tab path; normal menu path missed)",
+    "root_cause": "V82.build_key_stub_v82 k_film fallback row (Row 4 叠加强度) increments S_LUT2_STR_B from 0 to 1 without checking OFF and calls dirty_lut (increments S_LUT_VER + bump_cfg_gen). Display for Page 1 Row 4 uses S_LUT2_FILM_B when strength != 0; S_LUT2_FILM_B defaults to 0 = Fujifilm Velvia 50, so OFF+Right appears as Velvia 10% and also marks config dirty/auto-save. r9's io_pk_d_str guard at build_r9.py only guards the Peek dual-tab handler.",
+    "code_refs": [
+      "g95-tools/g95_nova_v8_2_zh_build.py:626-630 (k_film row4 fallback: ldrb r2,[r3,S_LUT2_STR_B]; adds r2,#1; ...; b dirty_lut)",
+      "g95-tools/g95_nova_v10_0_zh_build_r9.py:888-894 (io_pk_d_str Peek-only guard added in r9)"
+    ],
+    "reproduced_offline": {
+      "tool": "g95-tools/g95_off_stack_strength_regress.py",
+      "command": "python g95-tools/g95_off_stack_strength_regress.py r9",
+      "exit_code": 1,
+      "output": [
+        "normal_menu_row4 off+RIGHT: got (str,film,on,ver)=(1, 0, 1, 2) want=(0, 0, 1, 1)",
+        "peek_dual_tab off+RIGHT: got (str,film,on,ver)=(0, 0, 1, 2) want=(0, 0, 1, 2)",
+        "FAIL: normal menu Page1 Row4 叠加强度 OFF+RIGHT changed state (str=1, film=0, on=1, ver=2, ver0=1)"
+      ]
+    },
+    "required_fix_for_next_version": [
+      "In the normal menu k_film Row4 handler, check S_LUT2_STR_B == 0 first and make RIGHT/SET a strict no-op (do not touch S_LUT2_STR_B, S_LUT2_FILM_B, S_LUT_ON, S_LUT_VER, cfg-gen).",
+      "When active, cycle 10..100 -> 0; 0 branch must NOT call dirty_lut/bump_cfg_gen (config dirty only on real setting changes; confirm desired save semantics for strength change).",
+      "Enumerate every writer of S_LUT2_STR_B (Page 1 Row4, Page 6 picker, preset load, ColorChecker start) and keep preview/real-menu semantics consistent.",
+      "Add both normal-menu Row4 and Peek dual-tab no-op regressions to the next version verify gates; g95_off_stack_strength_regress.py must pass; render WYSIWYG PNG of Page 1 Row4 with OFF and verify text does not show Velvia/10%.",
+      "Do not reuse r9 builder in place; create a new r10 builder/verify/preflight + snapshot per rule 13."
+    ]
+  },
+  "bug2_analysis": {
+    "status": "unresolved; r9 mailbox snapshot/restore hypothesis insufficient",
+    "symptom": "Normal NOVA menu open, press Playback: menu does not exit (KEY_STATE word3 0x20 clear works for menu-close path), but screen still flashes the previously captured photo frame (user: ‘还是会闪现之前拍的照片’).",
+    "r9_change_review": "r9 key stub snapshots shared mailbox 0x03EA9210 into STATE_VA+0xE0 before KEY_TARGET and restores it after KEY_TARGET when menu open and KEY_STATE+0x0C & 0x20 appeared. Offline mock test passed, but real hardware still flashes => either the mailbox is not the flash trigger, the trigger happens before/independent of the mailbox write, or the restore window is still observed by the actual consumer.",
+    "disproven_or_weakened": [
+      "Shared key mailbox 0x03EA9210 restore alone does not stop the previous-photo flash.",
+      "KEY_STATE event payload suppression is already effective for keeping the NOVA menu open, so the flash path is outside the 0x000EC001 KEY_STATE payload."
+    ],
+    "next_investigation": [
+      "Trace the stock photo-playback/display switch path statically: who consumes Playback before display mode switches? Look for photo playback surface/plane/EGL path and any direct raw-key/companion/APU path that bypasses key-stub KEY_STATE clearing.",
+      "Check whether FCE4's write to 0x03EA9000+0x208/+0x20c/+0x210 is consumed synchronously/early by another core (restore after KEY_TARGET may be too late), or whether another mailbox/offset/word carries Playback; verify actual consumer address from firmware/preflight evidence, not assumption.",
+      "Check all other readers/producers of Playback word3 0x20 / raw button state (including keycode path 0x04270CFA/0x042711B0, consumer 0x042D114E pre-decoders, companion/APU direct reads, display/AVP registers).",
+      "Before next card write: produce firmware-corresponding preflight evidence for the identified Playback flash path; keep r9 regressions (menu stays open, menu-closed Playback works) and add a test that the actual flash path is blocked."
+    ],
+    "safe_current_behavior": "r9 does not crash/hang and does not write flash; menu-closed Playback remains normal stock pass-through (per offline verify and earlier hardware behavior)."
+  },
+  "archive_requirements": {
+    "incident_json": "this file",
+    "stage_archive": "research/stages/P2_v10_0_r9_2026-12-19.md",
+    "status_summary": "research/docs/STATUS-2026-12-19.md",
+    "snapshot": "archive/snapshots/2026-12-18_52d9426e_nova_v10_0_zh/",
+    "regression_tool_added": "g95-tools/g95_off_stack_strength_regress.py",
+    "prior_art_check": "Checked prior-art-g85-nova.md / prior-art-gx9.md / prior-art-luminol-s5.md quick tables; no new external mechanism for this G95 Playback-photo-flash or Page1 Row4 path. Existing prior-art docs remain valid (no new entry required).",
+    "no_code_changes_after_r9_test": true
+  }
+}

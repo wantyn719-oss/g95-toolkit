@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-12",
+  "kind": "negative_gfx_plane_cpu_write",
+  "test": {
+    "plugin": "archive/experiments/display_probe/G95LDR.BIN",
+    "sha256": "10ad13c79d44ed499bf9bf2fbcd3c549d648b4dbb690b99d824c41390ecfb240",
+    "action": "at the first Playback, wrote a white 64x64 block at 0x80030000 + (88*2880 + 328*4), using the GFX record geometry 720x240/32bpp/stride 2880",
+    "observed": "no white block appeared; the camera showed only the playback photo",
+    "log": {
+      "path": "A:\\G95DSP.BIN",
+      "size": 896,
+      "sha256": "86cb109f7e96beba4155bfb1452feda05fc239522b4048f0affc4f702fb3e9f9",
+      "sample_at_test_addr": "256/256 bytes non-zero, high entropy; looks like image/compressed data, not an OSD pixel buffer"
+    }
+  },
+  "root_cause": {
+    "bus_address_vs_cpu_alias": "0x80030000 is the display-engine bus address from the SetGfx shadow record 0x05F910C0. The CPU high-VA 0x80000000 range is a cached alias of physical Bank 0, not the display buffer.",
+    "setgfx_conversion": "postboot1 0x048377AC converts a CPU source buffer to a bus address; CPU 0xC0030000 (cached) and 0xD0030000 (uncached) both map to bus 0x80030000. The correct CPU alias was not 0x80030000.",
+    "ownership": "the playback UI surface is EGL/GPU-owned. The playback present path is 0x0483788C -> 0x048DE41E -> eglSwapBuffers 0x049111AA. A raw CPU write to a guessed linear buffer is not a valid menu surface."
+  },
+  "static_evidence": {
+    "playback_present": {
+      "caller": "0x0483787E: ldr r0,[r4,#0x2c]; ldr r0,[r0,#4]; bl 0x048DE41E",
+      "present": "0x048DE41E: ldr r2,[pc,#0x100]; push; subs r2,#0x14; ... bl 0x049111AA (eglSwapBuffers)",
+      "literal": "0x048DE520 = 0x07DF5BBC; display = [0x07DF5BBC-0x14+4] = [0x07DF5BAC]",
+      "meaning": "playback uses the EGL swap path, not the live-view present wrapper 0x848F1AD0 (which had zero hits)"
+    },
+    "gfx_shadow": "record 0x05F910C0: 720x240, 32 bpp, stride/64=45 (2880), bus addr 0x80030000",
+    "plane_table": "entry 0: 0xD0030000/0xD0000000, 512x384, stride 512; this is a different plane/geometry"
+  },
+  "conclusion": {
+    "draw_gfx_bus_address_directly": false,
+    "next": "do not write guessed framebuffer addresses; statically trace the playback EGL/GL draw path or find a CPU-writable OSD/text buffer; no hardware test until a target is proven",
+    "user_impact": "the playback menu surface is GPU/EGL, a larger port than NOVA's linear OSD band",
+    "draw_gfx_cpu_alias_directly": false,
+    "playback_menu_needs": "GPU/OpenVG integration in the playback present path; a linear CPU framebuffer is not available"
+  },
+  "safety": {
+    "flash_touched": false,
+    "hooks": "none",
+    "camera_responsive": true,
+    "shooting_settings_changed": false
+  },
+  "correction": {
+    "date": "2026-12-12",
+    "reason": "0x80030000 is the bus address; the CPU alias of the same plane table buffer is 0xD0030000 (uncached; 0xC0030000 cached).",
+    "new_plugin_sha256": "dbc0d69f526b978ee869b44cddda3aac0a5c8de6497ed835b6a251d420dda735",
+    "new_test": "write the white 64x64 block at 0xD0030000 + (88*2880 + 328*4) using the uncached alias; no cache clean required",
+    "status": "card written; awaiting one Playback observation (white block or not)"
+  },
+  "second_test": {
+    "date": "2026-12-12",
+    "plugin_sha256": "dbc0d69f526b978ee869b44cddda3aac0a5c8de6497ed835b6a251d420dda735",
+    "action": "white 64x64 at 0xD0030000 + (88*2880 + 328*4), uncached CPU alias",
+    "observed": "no white block",
+    "log": {
+      "path": "A:\\G95DSP.BIN",
+      "sha256": "ef8f8b036d58450a48995f26010ec39037c1e924e4d3d78908f361fb55355aa5",
+      "size": 896
+    },
+    "sample": "256/256 bytes non-zero, high entropy at 0xD0030000; consistent with image/photo data, not an OSD pixel buffer",
+    "record_change": "0x05F910C0 +0x0C changed from 0x80030000 to 0x80000000 between runs; the record is a transient/display-plane descriptor, not a stable OSD buffer"
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-13",
+  "plugin": "C:/g95\\archive/experiments/menu_text_lut\\G95LDR.BIN",
+  "checks": {
+    "stub_bounds": {
+      "order": "stock capture@14 < sel read@31 < sel==0 test@32 < first section write@52",
+      "unit_untouched": "no store with [r4] / [r4, #0] anywhere",
+      "nodes": "729 (movw r3, #0x2d9) copied to section+0xC",
+      "signature": "stored at r0 == section+0xB70 after the 729-word copy",
+      "beyond": "nothing at or after +0xB78 is written",
+      "first_frames": "sel starts at 0 (LUT OFF) and the state is zeroed on the first load, so no look is written before the user selects one"
+    },
+    "installer": {
+      "restore_before_patch": [
+        "live stale 0x847C0F00 -> original",
+        "still stale 0x847C0F40 -> original",
+        "UI 0x847C0F00/0x847C0F80 -> original",
+        "event old words -> original"
+      ],
+      "patches": {
+        "key": "bl",
+        "funnel": "b.w",
+        "live": "bl",
+        "still": "b.w"
+      },
+      "first_load": "state magic + zero 0x04..0x88, S_FLAGS=2, serial 0->1",
+      "reload": "serial++ on every load so the imaging unit re-uploads"
+    },
+    "tables": {
+      "source": "third_party/repos/nova_dl/extracted/NOVALUTS.BIN, NOVA lut3d_pack",
+      "hardware_log_2026_12_12": "0x847E4000 (Velvia table)",
+      "velvia_va": "0x847e4000",
+      "tables": [
+        {
+          "name": "Velvia 50",
+          "pack_name": "Fuji Velvia 50",
+          "novaluts_index": 122,
+          "flags": 7,
+          "va": "0x847e4000",
+          "file_offset": "0x14000",
+          "crc32": "b9886f33",
+          "sha256": "4872ef9fb408d714dd25bbf53c3983eef967d29e3f04051cce015da9bd70ee2c"
+        },
+        {
+          "name": "Acros 100",
+          "pack_name": "Fuji Acros 100",
+          "novaluts_index": 289,
+          "flags": 5,
+          "va": "0x847e4b64",
+          "file_offset": "0x14b64",
+          "crc32": "c1f8c1cc",
+          "sha256": "8060d4b424f7c779917ed9820a69e35999dd7b3aa2f37c6639c1f24b72bc7f92"
+        }
+      ],
+      "flags_table": {
+        "LUT OFF": 0,
+        "VELVIA 50": 7,
+        "ACROS": 5
+      },
+      "flags_caveat": "flags=5 for Acros and 7 for Velvia were measured with a fixed signature; after this serial fix they must be re-verified on hardware. If Acros stays colour, suspect flags first, not the LUT chain."
+    },
+    "serial": {
+      "field": "0x78",
+      "bump": [
+        "installer: every load",
+        "stub: applied table change",
+        "stub: leaving a look"
+      ],
+      "word0": "(serial & 0xFFFFFF) | 0x4c000000",
+      "word1": "(serial >> 24) | 0x4C335800",
+      "spec": "byte0..2 serial[23:0] compared; byte3 'L' ignored; byte4..5 0x5800|serial[31:24]; byte6..7 0x4C33",
+      "comparator": "0x0437F20C called from 0x041DBA92",
+      "why": "a constant signature freezes the saved JPEG on the first look of a session (gx9 finding 2026-12-12)"
+    },
+    "layout": {
+      "load": "0x847d0000",
+      "size": 87752,
+      "end": "0x847e56c8",
+      "window_limit": "0x847F0000 (128 KiB)",
+      "stock_buffers": {
+        "base": "0x847e8000",
+        "per_unit": 2936,
+        "end": "0x847e96f0"
+      },
+      "budget": {
+        "installer": {
+          "used": 578,
+          "offset": "0x20",
+          "max": 704,
+          "free": 126
+        },
+        "log": {
+          "used": 78,
+          "offset": "0x2e0",
+          "max": 192,
+          "free": 114
+        },
+        "sync": {
+          "used": 222,
+          "offset": "0x3a0",
+          "max": 288,
+          "free": 66
+        },
+        "stub": {
+          "used": 194,
+          "offset": "0x4c0",
+          "max": 320,
+          "free": 126
+        },
+        "helper": {
+          "used": 24,
+          "offset": "0x620",
+          "max": 32,
+          "free": 8
+        },
+        "tramp": {
+          "used": 32,
+          "offset": "0x640",
+          "max": 64,
+          "free": 32
+        },
+        "swap": {
+          "used": 210,
+          "offset": "0x680",
+          "max": 288,
+          "free": 78
+        },
+        "draw": {
+          "used": 556,
+          "offset": "0x7a0",
+          "max": 640,
+          "free": 84
+        },
+        "text": {
+          "used": 134,
+          "offset": "0xa20",
+          "max": 288,
+          "free": 154
+        },
+        "font": {
+          "used": 208,
+          "offset": "0xb40",
+          "max": 224,
+          "free": 16
+        },
+        "strings": {
+          "used": 24,
+          "offset": "0xc40",
+          "max": 192,
+          "free": 168
+        },
+        "live_tramp": {
+          "used": 20,
+          "offset": "0xd00",
+          "max": 64,
+          "free": 44
+        },
+        "still_tramp": {
+          "used": 20,
+          "offset": "0xd40",
+          "max": 64,
+          "free": 44
+        },
+        "lut_stub": {
+          "used": 328,
+          "offset": "0xd80",
+          "max": 384,
+          "free": 56
+        },
+        "flags": {
+          "used": 16,
+          "offset": "0x3ff0",
+          "max": 16,
+          "free": 0
+        },
+        "tables": {
+          "used": 5832,
+          "offset": "0x14000",
+          "max": 5832,
+          "free": 0
+        }
+      }
+    }
+  },
+  "hooks": {
+    "key_scan": {
+      "site_runtime": "0x83f78ef6",
+      "file_offset": "0x0f8ef6",
+      "original": "0xfe84f177",
+      "mode": "Thumb BL",
+      "context": [
+        "bl #0x4270c02",
+        "bl #0x43d8900",
+        "bl #0x435b7b2",
+        "bl #0x41c9aa8"
+      ],
+      "replacement": "bl key stub (frozen f1b1c80f)",
+      "read_only_state": "0x06258348"
+    },
+    "swap_funnel": {
+      "site_runtime": "0x848de420",
+      "file_offset": "0x0de420",
+      "original": "0x3a14b570",
+      "mode": "Thumb (4-byte prologue)",
+      "continuation": "0x848de424",
+      "context": [
+        "mov r4, r1",
+        "mov r5, r0",
+        "mov r1, r0",
+        "ldr r0, [r2, #4]"
+      ],
+      "replacement": "b.w trampoline (frozen f1b1c80f display half)"
+    },
+    "lut_live": {
+      "site_link": "0x041dc506",
+      "site_runtime": "0x8405c506",
+      "file": "03_program.bin",
+      "file_offset": "0x1dc506",
+      "original_word": "0xfb37f7ff",
+      "original_kind": "bl",
+      "original_target_link": "0x041dbb78",
+      "context": [
+        "movw r0, #0x14e4",
+        "add r0, r4",
+        "bl #0x41dbb78"
+      ],
+      "calling_context": "live-view / movie image pipeline commit, low cadence (not the ISP per-frame commit)",
+      "replacement": "bl 0x847d0d00 (live trampoline)",
+      "replacement_word": "0xf3fbf374",
+      "r0_at_entry": "active LUT section = image + 0x14E4"
+    },
+    "lut_still": {
+      "site_link": "0x041dc99e",
+      "site_runtime": "0x8405c99e",
+      "file": "03_program.bin",
+      "file_offset": "0x1dc99e",
+      "original_word": "0xb8ebf7ff",
+      "original_kind": "b.w",
+      "original_target_link": "0x041dbb78",
+      "context": [
+        "movw r0, #0x14e4",
+        "add r0, r4",
+        "pop {r4, r5, r6, lr}",
+        "b #0x41dbb78"
+      ],
+      "lr_semantics": "the pop before the tail branch restores LR from the stack, so LR is the caller's return address; a BL here would overwrite it (2026-12-10 freeze)",
+      "caller_of_function": {
+        "runtime": "0x043891c2",
+        "context": [
+          "movs r0, #0",
+          "bl #0x41dc594",
+          "mov r0, sp"
+        ]
+      },
+      "replacement": "b.w 0x847d0d40 (still trampoline)",
+      "replacement_word": "0xb1cff374",
+      "rule": "b.w only; the audit refuses a BL encoding"
+    },
+    "live_tramp": {
+      "va": "0x847d0d00",
+      "bytes": 20,
+      "body": [
+        "push {r0, r1, r2, r3, lr}",
+        "movw r12, #0xd81",
+        "movt r12, #0x847d",
+        "blx r12",
+        "pop {r0, r1, r2, r3, lr}",
+        "b #0x8405bb78"
+      ],
+      "lr": "pushed and popped by the trampoline",
+      "tail_target": "0x8405bb78 (runtime of the firmware commit)"
+    },
+    "still_tramp": {
+      "va": "0x847d0d40",
+      "bytes": 20,
+      "body": [
+        "push {r0, r1, r2, r3, lr}",
+        "movw r12, #0xd81",
+        "movt r12, #0x847d",
+        "blx r12",
+        "pop {r0, r1, r2, r3, lr}",
+        "b #0x8405bb78"
+      ],
+      "lr": "pushed and popped by the trampoline",
+      "tail_target": "0x8405bb78 (runtime of the firmware commit)"
+    }
+  },
+  "firmware_functions": {
+    "lut_commit": {
+      "source": "branch targets decoded from both sites (call chain), not a project constant",
+      "link": "0x041dbb78",
+      "runtime": "0x8405bb78",
+      "prologue": [
+        "push {r4, lr}",
+        "sub sp, #0x20",
+        "mov r4, r0",
+        "ldr r0, [r0]",
+        "str r0, [sp]",
+        "ldrh r0, [r4, #6]",
+        "strh r0, [sp, #4]",
+        "ldrb r0, [r4, #4]",
+        "and r0, r0, #1",
+        "str r0, [sp, #8]"
+      ],
+      "signature_path": [
+        "push {r4, r5, r6, r7, r8, lr}",
+        "mov r4, r0",
+        "ldr r0, [r0]",
+        "movs r6, #0",
+        "sub sp, #0x60",
+        "cbz r0, #0x41dba78",
+        "cmp r0, #1",
+        "beq #0x41dba7c",
+        "movs r5, #0",
+        "b #0x41dba7e",
+        "movs r5, #1",
+        "ldr r0, [r4, #8]",
+        "cmp r0, #7",
+        "bne #0x41dbaa6",
+        "ldr r0, [pc, #0x3f8]",
+        "add r7, r0, r5, lsl #3",
+        "add r0, r4, #0xb70",
+        "mov r1, r7",
+        "mov r8, r0",
+        "bl #0x437f20c",
+        "cmp r0, #1",
+        "bne #0x41dbaa6",
+        "movs r2, #8",
+        "mov r0, r7",
+        "mov r1, r8",
+        "blx #0x4328f64",
+        "movs r6, #1",
+        "ldr r2, [pc, #0x3dc]",
+        "ldr r0, [r4, #8]",
+        "ldr r1, [r2, r5, lsl #2]"
+      ],
+      "mode7_path": [
+        "beq #0x41dbb26",
+        "cmp r6, #0",
+        "beq #0x41dbb72",
+        "ldr r0, [r4, #8]",
+        "cmp r0, #0",
+        "beq #0x41dbb72",
+        "cmp r0, #7",
+        "add r1, r4, #0xc"
+      ],
+      "section": {
+        "unit": "+0x00",
+        "flags": "+0x04",
+        "zero": "+0x06",
+        "mode": "+0x08",
+        "nodes": "+0x0c (729 u32)",
+        "signature": "+0xb70 (8 B)",
+        "bytes": 2936
+      },
+      "abi": "r0 = section pointer; called from the imaging pipeline; the unit is 0 (live/movie) or 1 (stills)",
+      "prerequisite": "mode 7 for the 729-node path; the signature compare decides whether the unit is uploaded",
+      "reload_rule": "signature or mode change -> upload; flags are always pushed (NOVA/GX9, prior-art-g85-nova.md 5.4)"
+    },
+    "eglWaitClient": {
+      "source": "postboot1 EGL export table {name, func}",
+      "even_entry": "0x490f872",
+      "runtime": "0x8490f872",
+      "not_used": {
+        "eglWaitGL": "0x84911102"
+      },
+      "cross_check": "funnel 0x048DE42C BL == eglSwapBuffers"
+    }
+  },
+  "gaps": [
+    "not tested on hardware",
+    "flags=5 (Acros) and flags=7 (Velvia) must be re-verified now that the signature serial changes; if Acros is not black and white, suspect flags before the LUT chain",
+    "stock is captured per unit (0/1) with one buffer each; if the camera uses a third unit value the stub treats it as 0",
+    "LUT OFF restores the frozen stock bytes; a stock capture taken while another plugin's look was active would preserve that look (the installer restores hooks but cannot know the section)",
+    "the 729-node copy runs on every live frame (proven safe by selector2, per-frame cost not measured)",
+    "24 looks, Strength, persistence, d-pad navigation are later steps"
+  ],
+  "reproduce": {
+    "commands": [
+      "python g95-tools/g95_addr.py",
+      "python g95-tools/g95_addr_lint.py g95-tools/g95_menu_text_lut_build.py",
+      "python g95-tools/g95_menu_text_lut_build.py",
+      "python g95-tools/g95_menu_text_lut_audit.py",
+      "python g95-tools/g95_menu_text_lut_sim.py",
+      "python g95-tools/g95_menu_text_lut_preflight.py"
+    ],
+    "plugin_sha256": "92e8ad7a17dc455b16b07c93340c69f8c05a09e94f4c3fa815d9c985da15d4fb",
+    "plugin_size": 87752,
+    "base_snapshot": "archive/snapshots/2026-12-13_f1b1c80f_menu_text"
+  }
+}

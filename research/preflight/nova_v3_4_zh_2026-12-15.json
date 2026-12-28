@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-15",
+  "plugin": "C:\\g95\\artifacts/plugins/nova_v3_4_zh\\G95LDR.BIN",
+  "sha256": "44f0387a142108e3373a5ac58181fea5d701c382d9ad46c970565d82939e47e1",
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "key_site_orig",
+      "pass": true,
+      "detail": "0x840f0c3e"
+    },
+    {
+      "name": "vis_site_orig",
+      "pass": true,
+      "detail": "0x8404fc5e"
+    },
+    {
+      "name": "funnel_orig",
+      "pass": true,
+      "detail": "0x848de420"
+    },
+    {
+      "name": "eglWaitClient_export",
+      "pass": true,
+      "detail": "0x8490f872"
+    },
+    {
+      "name": "lut_live_orig",
+      "pass": true,
+      "detail": "0x8405c506"
+    },
+    {
+      "name": "lut_still_orig",
+      "pass": true,
+      "detail": "0x8405c99e"
+    },
+    {
+      "name": "enc_4k_0",
+      "pass": true,
+      "detail": "0x4503218"
+    },
+    {
+      "name": "enc_4k_1",
+      "pass": true,
+      "detail": "0x450328c"
+    },
+    {
+      "name": "enc_4k_2",
+      "pass": true,
+      "detail": "0x45036a0"
+    },
+    {
+      "name": "enc_4k_3",
+      "pass": true,
+      "detail": "0x45038e4"
+    },
+    {
+      "name": "enc_4k_4",
+      "pass": true,
+      "detail": "0x4505000"
+    },
+    {
+      "name": "enc_4k_5",
+      "pass": true,
+      "detail": "0x4505074"
+    },
+    {
+      "name": "enc_4k_6",
+      "pass": true,
+      "detail": "0x4505488"
+    },
+    {
+      "name": "enc_4k_7",
+      "pass": true,
+      "detail": "0x45056cc"
+    },
+    {
+      "name": "rec_limit_2959_orig",
+      "pass": true,
+      "detail": "0x84c35a8c"
+    },
+    {
+      "name": "ram_within_window",
+      "pass": true,
+      "detail": "0x847ee6f0"
+    },
+    {
+      "name": "state_below_guard",
+      "pass": true,
+      "detail": "0x847c0dc8"
+    },
+    {
+      "name": "viewport_calibrated_864x480",
+      "pass": true,
+      "detail": "864x480"
+    },
+    {
+      "name": "mute_mask_0x45f",
+      "pass": true,
+      "detail": "0x45f"
+    },
+    {
+      "name": "state_magic_versioned",
+      "pass": true,
+      "detail": "0x4e4f5638"
+    }
+  ]
+}

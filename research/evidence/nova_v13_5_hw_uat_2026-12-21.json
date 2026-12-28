@@ -1,0 +1,23 @@
+{
+  "version": "NOVA v13.5-zh",
+  "date": "2026-12-21",
+  "verdict": "PARTIAL_PASS_DIAGNOSTIC_COMPLETE",
+  "plugin_sha256": "189d121e86d5d0e64a32b9c85fe9a7a8c499c317e892b57c666748a27a6d59d3",
+  "font_sha256": "ebc3c6e6b6054c7f6a5ce5900c417ffd7a655a4c861fd3cf8352f50b465801d2",
+  "state_magic": "N13J",
+  "artifacts": {
+    "dbg_bin": "firmware/dumps/hwlogs/G95DBG_2026-12-21_v135_1f69a330.BIN",
+    "gyro_bin": "firmware/dumps/hwlogs/G95GYRO_2026-12-21_v135_f08f1549.BIN",
+    "menu_bin": "firmware/dumps/hwlogs/G95MENU_2026-12-21_v135_bd47f744.BIN",
+    "stills": ["P1104626.JPG (RGB 107.7/105.1/101.4)", "P1104627.JPG (RGB 109.0/105.5/100.0, diff=+1.30/+0.41/-1.40, matching white 8:52 diff +0.27/+0.28/-1.82)"],
+    "video": "P1104628.MP4 (269,148,218 B, 23.03 s gyro capture)"
+  },
+  "key_findings": {
+    "dbg_worked": "Lower-pad DBG1 v2 dumped 747 non-zero bytes cleanly! Confirmed apply_cnt=2, ft=[3,3,3,3,4], MakerNote 0x0089=1 (Standard=fam[0]), post_fam0 edited 124 bytes in +0x40..+0xBF, AND dirty_now stayed set=0x0000 req=0x0001 (0x03EA05F6 never consumed!).",
+    "bis_live_ring": "0x7C1C5944 dereferenced cleanly with 0 freeze (75,712 B, 64 full + 1200 compact, 23.03 s)! f0 (+0x6F4) = 2..108 and f1 (+0x7B4) = 36..1,007,513 updated ~200 Hz across 3 independent ring indices — unsigned variance/energy rings, NOT signed angular velocity. rt434 & rt874 stayed (0,0,0) with stabilizer OFF (fa=0x0000).",
+    "bis_ptrs_discovered": {
+      "ptr54": "0x7c1c4df4", "ptr58": "0x7c1c5944", "ptr5c": "0x7c1c0710",
+      "ptr60": "0x7c1c5534", "ptr64": "0x7c1c573c", "ptr68": "0x7c1c0860", "ptr6c": "0x7c1c2068"
+    }
+  }
+}

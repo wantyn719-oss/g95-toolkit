@@ -1,0 +1,815 @@
+{
+  "program_sha256": "3f49b8826e968b58c24a682f202497093bd42a5138cba4d97e3197d91b5b7597",
+  "boot_entry": "0x40f8910",
+  "dispatcher": "0x40f8b3c",
+  "scan_len": "0x1000",
+  "calls_before_and_including_dispatcher": [
+    {
+      "at": "0x40f8910",
+      "target": "0x40f8b3c",
+      "bytes": "00 f0 14 f9"
+    }
+  ],
+  "calls_after_dispatcher_count": 78,
+  "candidates": [
+    {
+      "rank": 1,
+      "hook_at": "0x40f8914",
+      "original_bl": "ff f7 70 fb",
+      "callee": "0x40f7ff8",
+      "callee_file_off": "0xf7ff8",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 2,
+      "hook_at": "0x40f8918",
+      "original_bl": "c0 f2 11 fc",
+      "callee": "0x43b913e",
+      "callee_file_off": "0x3b913e",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 3,
+      "hook_at": "0x40f891e",
+      "original_bl": "67 f2 29 f9",
+      "callee": "0x435fb74",
+      "callee_file_off": "0x35fb74",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 4,
+      "hook_at": "0x40f8922",
+      "original_bl": "67 f2 57 f9",
+      "callee": "0x435fbd4",
+      "callee_file_off": "0x35fbd4",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 5,
+      "hook_at": "0x40f8926",
+      "original_bl": "30 f2 39 fd",
+      "callee": "0x432939c",
+      "callee_file_off": "0x32939c",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 6,
+      "hook_at": "0x40f892c",
+      "original_bl": "4f f2 0d fe",
+      "callee": "0x434854a",
+      "callee_file_off": "0x34854a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 7,
+      "hook_at": "0x40f893a",
+      "original_bl": "d2 f0 8c fe",
+      "callee": "0x41cb656",
+      "callee_file_off": "0x1cb656",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 8,
+      "hook_at": "0x40f893e",
+      "original_bl": "f9 f7 8f fa",
+      "callee": "0x40f1e60",
+      "callee_file_off": "0xf1e60",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 9,
+      "hook_at": "0x40f8942",
+      "original_bl": "00 f0 e2 f8",
+      "callee": "0x40f8b0a",
+      "callee_file_off": "0xf8b0a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 10,
+      "hook_at": "0x40f8946",
+      "original_bl": "98 f0 15 f8",
+      "callee": "0x4190974",
+      "callee_file_off": "0x190974",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 11,
+      "hook_at": "0x40f894c",
+      "original_bl": "97 f0 ed ff",
+      "callee": "0x419092a",
+      "callee_file_off": "0x19092a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 12,
+      "hook_at": "0x40f8952",
+      "original_bl": "97 f0 93 ff",
+      "callee": "0x419087c",
+      "callee_file_off": "0x19087c",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 13,
+      "hook_at": "0x40f895a",
+      "original_bl": "30 f2 b8 f8",
+      "callee": "0x4328ace",
+      "callee_file_off": "0x328ace",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 14,
+      "hook_at": "0x40f895e",
+      "original_bl": "97 f0 8d ff",
+      "callee": "0x419087c",
+      "callee_file_off": "0x19087c",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 15,
+      "hook_at": "0x40f8962",
+      "original_bl": "97 f0 85 ff",
+      "callee": "0x4190870",
+      "callee_file_off": "0x190870",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 16,
+      "hook_at": "0x40f896a",
+      "original_bl": "57 f2 16 fd",
+      "callee": "0x435039a",
+      "callee_file_off": "0x35039a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 17,
+      "hook_at": "0x40f8972",
+      "original_bl": "57 f2 12 fd",
+      "callee": "0x435039a",
+      "callee_file_off": "0x35039a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 18,
+      "hook_at": "0x40f8976",
+      "original_bl": "c0 f2 3a f9",
+      "callee": "0x43b8bee",
+      "callee_file_off": "0x3b8bee",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 19,
+      "hook_at": "0x40f897a",
+      "original_bl": "c7 f0 43 ff",
+      "callee": "0x41c0804",
+      "callee_file_off": "0x1c0804",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 20,
+      "hook_at": "0x40f8980",
+      "original_bl": "4f f2 e3 fd",
+      "callee": "0x434854a",
+      "callee_file_off": "0x34854a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 21,
+      "hook_at": "0x40f8984",
+      "original_bl": "6a f3 67 fa",
+      "callee": "0x4462e56",
+      "callee_file_off": "0x462e56",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 22,
+      "hook_at": "0x40f898a",
+      "original_bl": "00 f0 79 f8",
+      "callee": "0x40f8a80",
+      "callee_file_off": "0xf8a80",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 23,
+      "hook_at": "0x40f8998",
+      "original_bl": "9b f2 d8 fe",
+      "callee": "0x439474c",
+      "callee_file_off": "0x39474c",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 24,
+      "hook_at": "0x40f89a2",
+      "original_bl": "41 f0 a6 f8",
+      "callee": "0x4139af2",
+      "callee_file_off": "0x139af2",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 25,
+      "hook_at": "0x40f89aa",
+      "original_bl": "30 f2 df fd",
+      "callee": "0x432956c",
+      "callee_file_off": "0x32956c",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 26,
+      "hook_at": "0x40f89b2",
+      "original_bl": "5a f2 32 fd",
+      "callee": "0x435341a",
+      "callee_file_off": "0x35341a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 27,
+      "hook_at": "0x40f89ba",
+      "original_bl": "36 f2 e9 fb",
+      "callee": "0x432f190",
+      "callee_file_off": "0x32f190",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 28,
+      "hook_at": "0x40f89be",
+      "original_bl": "83 f2 db fa",
+      "callee": "0x437bf78",
+      "callee_file_off": "0x37bf78",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 29,
+      "hook_at": "0x40f89c2",
+      "original_bl": "c7 f0 07 fd",
+      "callee": "0x41c03d4",
+      "callee_file_off": "0x1c03d4",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 30,
+      "hook_at": "0x40f89c6",
+      "original_bl": "f9 f1 f6 fc",
+      "callee": "0x42f23b6",
+      "callee_file_off": "0x2f23b6",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 31,
+      "hook_at": "0x40f89d6",
+      "original_bl": "4b f2 55 fd",
+      "callee": "0x4344484",
+      "callee_file_off": "0x344484",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 32,
+      "hook_at": "0x40f89da",
+      "original_bl": "a2 f0 8d fd",
+      "callee": "0x419b4f8",
+      "callee_file_off": "0x19b4f8",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 33,
+      "hook_at": "0x40f89de",
+      "original_bl": "00 f0 66 fa",
+      "callee": "0x40f8eae",
+      "callee_file_off": "0xf8eae",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 34,
+      "hook_at": "0x40f89e2",
+      "original_bl": "ff f7 52 fa",
+      "callee": "0x40f7e8a",
+      "callee_file_off": "0xf7e8a",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 35,
+      "hook_at": "0x40f89f2",
+      "original_bl": "6a f1 3b fe",
+      "callee": "0x426366c",
+      "callee_file_off": "0x26366c",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 36,
+      "hook_at": "0x40f8a0c",
+      "original_bl": "ac f1 30 fc",
+      "callee": "0x42a5270",
+      "callee_file_off": "0x2a5270",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 37,
+      "hook_at": "0x40f8a14",
+      "original_bl": "ad f1 80 fa",
+      "callee": "0x42a5f18",
+      "callee_file_off": "0x2a5f18",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 38,
+      "hook_at": "0x40f8a18",
+      "original_bl": "53 f2 3a ff",
+      "callee": "0x434c890",
+      "callee_file_off": "0x34c890",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 39,
+      "hook_at": "0x40f8a5e",
+      "original_bl": "ff f7 e2 ff",
+      "callee": "0x40f8a26",
+      "callee_file_off": "0xf8a26",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 40,
+      "hook_at": "0x40f8a84",
+      "original_bl": "30 f2 e8 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 41,
+      "hook_at": "0x40f8a8a",
+      "original_bl": "30 f2 e5 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 42,
+      "hook_at": "0x40f8a90",
+      "original_bl": "30 f2 e2 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 43,
+      "hook_at": "0x40f8a96",
+      "original_bl": "30 f2 df f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 44,
+      "hook_at": "0x40f8a9c",
+      "original_bl": "30 f2 dc f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 45,
+      "hook_at": "0x40f8aa2",
+      "original_bl": "30 f2 d9 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 46,
+      "hook_at": "0x40f8aa8",
+      "original_bl": "30 f2 d6 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 47,
+      "hook_at": "0x40f8aae",
+      "original_bl": "30 f2 d3 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 48,
+      "hook_at": "0x40f8ab4",
+      "original_bl": "30 f2 d0 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 49,
+      "hook_at": "0x40f8aba",
+      "original_bl": "30 f2 cd f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 50,
+      "hook_at": "0x40f8ac0",
+      "original_bl": "30 f2 ca f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 51,
+      "hook_at": "0x40f8ac6",
+      "original_bl": "30 f2 c7 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 52,
+      "hook_at": "0x40f8acc",
+      "original_bl": "30 f2 c4 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 53,
+      "hook_at": "0x40f8ad2",
+      "original_bl": "30 f2 c1 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 54,
+      "hook_at": "0x40f8ad8",
+      "original_bl": "30 f2 be f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 55,
+      "hook_at": "0x40f8ade",
+      "original_bl": "30 f2 bb f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 56,
+      "hook_at": "0x40f8ae4",
+      "original_bl": "30 f2 b8 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 57,
+      "hook_at": "0x40f8aea",
+      "original_bl": "30 f2 b5 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 58,
+      "hook_at": "0x40f8af0",
+      "original_bl": "30 f2 b2 f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 59,
+      "hook_at": "0x40f8af6",
+      "original_bl": "30 f2 af f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 60,
+      "hook_at": "0x40f8afc",
+      "original_bl": "30 f2 ac f9",
+      "callee": "0x4328e58",
+      "callee_file_off": "0x328e58",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 61,
+      "hook_at": "0x40f8b3e",
+      "original_bl": "78 f1 28 f9",
+      "callee": "0x4270d92",
+      "callee_file_off": "0x270d92",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 62,
+      "hook_at": "0x40f8b54",
+      "original_bl": "78 f1 33 f9",
+      "callee": "0x4270dbe",
+      "callee_file_off": "0x270dbe",
+      "notes": [
+        "inside boot-mode decision chain - avoid"
+      ],
+      "usable": false,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 63,
+      "hook_at": "0x40f8b5c",
+      "original_bl": "c0 f2 47 f8",
+      "callee": "0x43b8bee",
+      "callee_file_off": "0x3b8bee",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 64,
+      "hook_at": "0x40f8b60",
+      "original_bl": "62 f2 e6 fc",
+      "callee": "0x435b530",
+      "callee_file_off": "0x35b530",
+      "notes": [
+        "inside boot-mode decision chain - avoid"
+      ],
+      "usable": false,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 65,
+      "hook_at": "0x40f8b6a",
+      "original_bl": "3a f1 29 f9",
+      "callee": "0x4232dc0",
+      "callee_file_off": "0x232dc0",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 66,
+      "hook_at": "0x40f8b72",
+      "original_bl": "3a f1 d5 f8",
+      "callee": "0x4232d20",
+      "callee_file_off": "0x232d20",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 67,
+      "hook_at": "0x40f8b78",
+      "original_bl": "91 f2 04 fd",
+      "callee": "0x438a584",
+      "callee_file_off": "0x38a584",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 68,
+      "hook_at": "0x40f8b7c",
+      "original_bl": "03 f0 86 f8",
+      "callee": "0x40fbc8c",
+      "callee_file_off": "0xfbc8c",
+      "notes": [
+        "inside boot-mode decision chain - avoid"
+      ],
+      "usable": false,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 69,
+      "hook_at": "0x40f8b80",
+      "original_bl": "91 f2 3f fd",
+      "callee": "0x438a602",
+      "callee_file_off": "0x38a602",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 70,
+      "hook_at": "0x40f8b86",
+      "original_bl": "30 f2 7f f8",
+      "callee": "0x4328c88",
+      "callee_file_off": "0x328c88",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 71,
+      "hook_at": "0x40f8b92",
+      "original_bl": "78 f1 93 f9",
+      "callee": "0x4270ebc",
+      "callee_file_off": "0x270ebc",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 72,
+      "hook_at": "0x40f8b98",
+      "original_bl": "79 f2 5a fb",
+      "callee": "0x4372250",
+      "callee_file_off": "0x372250",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 73,
+      "hook_at": "0x40f8b9c",
+      "original_bl": "78 f1 48 f9",
+      "callee": "0x4270e30",
+      "callee_file_off": "0x270e30",
+      "notes": [
+        "inside boot-mode decision chain - avoid"
+      ],
+      "usable": false,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 74,
+      "hook_at": "0x40f8ba4",
+      "original_bl": "78 f1 5c f9",
+      "callee": "0x4270e60",
+      "callee_file_off": "0x270e60",
+      "notes": [
+        "inside boot-mode decision chain - avoid"
+      ],
+      "usable": false,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 75,
+      "hook_at": "0x40f8bae",
+      "original_bl": "3a f1 07 f9",
+      "callee": "0x4232dc0",
+      "callee_file_off": "0x232dc0",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 76,
+      "hook_at": "0x40f8bb6",
+      "original_bl": "3a f1 b3 f8",
+      "callee": "0x4232d20",
+      "callee_file_off": "0x232d20",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 77,
+      "hook_at": "0x40f8bd4",
+      "original_bl": "30 f2 14 f9",
+      "callee": "0x4328e00",
+      "callee_file_off": "0x328e00",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    },
+    {
+      "rank": 78,
+      "hook_at": "0x40f8bf0",
+      "original_bl": "6a f1 55 fd",
+      "callee": "0x426369e",
+      "callee_file_off": "0x26369e",
+      "notes": [],
+      "usable": true,
+      "method": "B: rewrite this BL to 'bl stub'; stub tail-jumps to callee"
+    }
+  ],
+  "usable_count": 73,
+  "criteria": [
+    "runs once at boot, AFTER the boot mode dispatcher",
+    "outside the boot-mode decision chain",
+    "not a periodic / high-frequency task",
+    "method B: only one 4-byte BL is rewritten, callee untouched",
+    "loader itself must wait until the system is stable (NOVA: UI app 1 / live-view 0x18 / postboot1 / 0.6 s)",
+    "crash-loop breaker + hold-DISP-to-skip + no-card zero-side-effect return"
+  ]
+}

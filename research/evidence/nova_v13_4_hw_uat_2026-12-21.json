@@ -1,0 +1,28 @@
+{
+  "version": "NOVA v13.4-zh",
+  "date": "2026-12-21",
+  "verdict": "PARTIAL_PASS_BREAKTHROUGH",
+  "plugin_sha256": "73f09015f5858c606acb4a978de104170ac8f8e95638163bab26febb7947f3a2",
+  "font_sha256": "ebc3c6e6b6054c7f6a5ce5900c417ffd7a655a4c861fd3cf8352f50b465801d2",
+  "state_magic": "N13I",
+  "artifacts": {
+    "dbg_bin": "firmware/dumps/hwlogs/G95DBG_2026-12-21_v134_5f70bf18.BIN",
+    "gyro_bin": "firmware/dumps/hwlogs/G95GYRO_2026-12-21_v134_843d712a.BIN",
+    "menu_bin": "firmware/dumps/hwlogs/G95MENU_2026-12-21_v134_3654ff67.BIN",
+    "cfg_bin": "firmware/dumps/hwlogs/G95CFG_2026-12-21_v134_08b7cbcd.BIN",
+    "stills": [
+      "P1104619.JPG (19:44:40, mean RGB 150.5/162.2/164.8, RW2 WB=569/256/490)",
+      "P1104620.JPG (19:44:49, mean RGB 148.8/160.6/163.1, RW2 WB=569/256/490, 复古青橙 selected, natural whites, zero green cast)"
+    ],
+    "video": "P1104621.MP4 (19:45:06, 112,369,651 B, ~10.075 s gyro capture)"
+  },
+  "user_observations": {
+    "live_view": "normal (NOT dark)",
+    "still_color": "normal (NO neon green cast), user selected 复古青橙"
+  },
+  "key_findings": {
+    "green_cast_fixed": "Limiting PS_FAM edits to 0..4 and removing unpaired [0x06393CD0]|=0x40 (plus sum_y>16384 tone scaling) completely eliminated the dark live view and neon-green still cast seen in v13.3-zh.",
+    "bis_ptr_found": "GYP1 v2 captured 10.075 s (64 full + 820 compact, 60,512 B, rec0=1, fa=0x0000, fb=0xFFFF) and revealed raw_ptr58=0x7C1C5944 and raw_ptr5c=0x7C1C0710 across all 64 Phase-1 samples — confirming G95 BIS heap lives at 0x7Cxxxxxx (previously rejected by gt_bad_ptr!).",
+    "dbg_bin_all_zero": "G95DBG.BIN (1,024 B, mtime 19:45:06) was all zeros; v13.5-zh moves DB_STAGE_VA + DBG_BSS_VA into proven-working lower pad (0x847B4A00..0x847B4E40) with NVF2 guard and DCACHE_CLEAN on LOWBUF."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-16",
+  "id": "incident_2026-12-16_v83_playback_reboot",
+  "severity": "P0_reboot_recoverable",
+  "plugin": "artifacts/plugins/nova_v8_3_zh/G95LDR.BIN",
+  "plugin_sha256": "f0c9d4e5a08cc6c8f32e5eb59a6e8275a312315f3c8622e3628b92f09e5807f34",
+  "base_flash_sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+  "symptom": "Pressing Playback immediately caused a mechanical shutter/IBIS vibration, black screen for 1-2s, and clean hardware watchdog reboot back to stock. New menu could not be entered. Flash remained intact and camera recovered cleanly.",
+  "root_cause": {
+    "summary": "ARM/Thumb ISA mode mismatch on 4 call sites to DCACHE_CLEAN (0x8434AFFC).",
+    "detail": "G95 DCACHE_CLEAN at runtime 0x8434AFFC (03_program.bin link 0x044CAFFC) is an ARM-mode function (e92d4030: push {r4, r5, lr}; sub sp, sp, #0xc). Hardware-verified v7.3 only ever invoked it via 'movw/movt r12, #0x8434affc; blx r12' (which clears CPSR.T to switch to ARM mode). In v8.0/v8.2/v8.3, 4 new call sites (swap_v82 @ 0x847D0AD8, vid_apply_v83 @ 0x847D252C & 0x847D259E, ae_night_v80 @ 0x847D2668) used Thumb 'bl #0x8434affc', which keeps CPSR.T=1 and executes ARM opcodes in Thumb mode -> Undefined Instruction exception -> instant watchdog reboot on Playback load.",
+    "why_missed_by_unicorn": "The Unicorn verifier stubbed 0x8434AFFC with Thumb 'bx lr' (0x4770) instead of ARM 'bx lr' (0xE12FFF1E) and did not assert CPSR.T==0 on ARM-mode external targets."
+  },
+  "fix_in_v8_4": [
+    "Replaced all 4 'bl #DCACHE_CLEAN' sites in swap_v84, vid_apply_v84, and ae_night_apply_v84 with '*S.mm(\"r12\", DCACHE_CLEAN), \"blx r12\"' (exact same ARM interworking pattern as hardware-verified sync_v40/redraw_v42/erase_v31).",
+    "Added cold-boot zero-write skip in vid_apply_v84 (skips strh + DCACHE_CLEAN + SYNC_VA when target halfword already matches) and ae_night_apply_v84 (skips strh + DCACHE_CLEAN when AE table already holds desired values).",
+    "Upgraded g95_nova_v8_4_zh_verify.py with two permanent Shift-Left regression gates: (1) Static Binary ISA Disassembly Audit that verifies EVERY external 'bl'/'b.w' target is Thumb and FORBIDS 'bl #0x8434AFFC'; (2) Unicorn ARM-mode stub at 0x8434AFFC (ARM 0xE12FFF1E bx lr) + runtime CPSR.T==0 assertion on every DCACHE_CLEAN call."
+  ],
+  "recovery": "Camera self-recovered cleanly after 1-2s watchdog reboot; flash untouched."
+}

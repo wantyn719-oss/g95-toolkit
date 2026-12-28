@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-20",
+  "version": "NOVA v11.1-zh",
+  "plugin_sha256": "666d0b0bec883e9be813365709ed3433313cd3ce30de29a8a7c98c9133c3f016",
+  "font_sha256": "56a0e86902a45e645fb0d31227d3887006c5c6050a693028ac5bd3fbabb14fec",
+  "summary": "HARDWARE BREAKTHROUGH: First verified clean wide-readout 4K 24p on Panasonic DC-G95! Tier 1 (1.12X = 4608x2592, 286.4 Mpx/s) recorded cleanly for 18.02s (P1104556.MP4, 432 frames, 95.3 Mbps, 204.7 MB) with ZERO white bar, ZERO flicker, ZERO dropped frames, clean in-camera playback, and visibly wider FOV than stock 1.26X (4128x2322). Tier 2 (4800) showed a ~4% (192px = 4800-4608) right-edge white/zebra bar; Tier 3 (5184) showed an ~11% (576px = 5184-4608) right-edge white/zebra bar + purple glitch + FIFO overflow cancel after 2-3s (misreported by stock UI as SD speed limit on a 140 MB/s Lexar V30 card). Proves Venus Engine 9 (pvc02v-brb) 4K video ISP has an exact 4608-pixel (9x512) horizontal SRAM line-buffer ceiling.",
+  "findings": {
+    "tier1_1_12x_4608": "PASS — 100% clean recording (18.02s, 95.3M) & playback, zero right-edge bar, +25% sensor area / +11.6% wider FOV vs stock 1.256x.",
+    "tier2_1_08x_4800": "SILICON LIMIT — exact 192px (4.0% width = 4800 - 4608) white/zebra bar on right edge; drop in v12.0.",
+    "tier3_1_00x_5184": "SILICON LIMIT — exact 576px (11.1% width = 5184 - 4608) white/zebra bar on right edge + purple corruption + 2-3s FIFO overflow cancel; drop in v12.0.",
+    "live_view_framing": "Standby Live View stayed 1.26X and widened to 1.12X upon recording because standby Live View runs a 60p Mode-5 LVM != 33; fixable in v12.0 by allowing 4K 24p Live View LVM to also use 4608x2592 crop.",
+    "synchro_scan_observation": "User photos show plain red movie icon (no 'M') and '40 F10 +-0' = Creative Video P mode, where sscan_hook intentionally bypasses for safety (CV-M/S only). Switch Menu -> Motion Picture -> Exposure Mode -> M to engage."
+  },
+  "clips": [
+    {"file": "P1104554.MP4", "time": "16:22:35", "res": "3840x2160", "fps": 23.976, "dur_s": 3.50, "mbps": 94.1, "samples": 84},
+    {"file": "P1104555.MP4", "time": "16:23:09", "res": "3840x2160", "fps": 23.976, "dur_s": 3.00, "mbps": 94.7, "samples": 72},
+    {"file": "P1104556.MP4", "time": "16:23:38", "res": "3840x2160", "fps": 23.976, "dur_s": 18.02, "mbps": 95.3, "samples": 432},
+    {"file": "P1104557.MP4", "time": "16:24:13", "res": "3840x2160", "fps": 23.976, "dur_s": 4.50, "mbps": 93.8, "samples": 108},
+    {"file": "P1104558.MP4", "time": "16:24:27", "res": "3840x2160", "fps": 23.976, "dur_s": 4.50, "mbps": 94.9, "samples": 108},
+    {"file": "P1104559.MP4", "time": "16:24:40", "res": "3840x2160", "fps": 23.976, "dur_s": 4.50, "mbps": 93.8, "samples": 108},
+    {"file": "P1104560.MP4", "time": "16:24:48", "res": "3840x2160", "fps": 23.976, "dur_s": 4.50, "mbps": 95.2, "samples": 108}
+  ]
+}

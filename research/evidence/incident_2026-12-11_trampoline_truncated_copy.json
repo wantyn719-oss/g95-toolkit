@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_trampoline_truncated_copy",
+  "plugin": {
+    "bad_sha256": "b06311cc1d5400b7681ae76bacb7f6aec5ece771c217674362f25fc05c1bbd31",
+    "fixed_sha256": "94304afb56f7a24d25c9968adee558998b2ecfa38322a1cb5381daa405b93fe1"
+  },
+  "symptom": {
+    "test": "24 JPEG-only photos, photo-driven build",
+    "observed": "all 24 JPEGs the same stock colour; RAW embedded preview matched the JPEG (sat 0.561 vs 0.564, chroma 0.157 vs 0.158), so no LUT was applied",
+    "diagnostic": "a shared-still build whose still trampoline was only 20 bytes produced a B&W JPEG (sat 0.052, chroma 0.006), proving the still hook itself executes"
+  },
+  "root_cause": {
+    "summary": "The live and still trampolines grew from 20 to 34 bytes when the ML_PATH flag was added, but both installer copy loops still copied 5 words (20 bytes). The truncated trampoline lost `movt ip,#0x847d`, so `blx ip` used 0x601 instead of 0x847D0601; execution fell through into the padding / the next trampoline and the shared stub was never called.",
+    "why_diagnostic_worked": "The diagnostic still trampoline had no ML_PATH write and was exactly 20 bytes, so the 5-word copy was complete.",
+    "why_audit_missed_it": "The audit checked the trampoline bytes in the plugin blob, not the installer's copy length; the sim's cross-build check compared runtime bytes but the truncated trampoline still matched the first 20 bytes of the blob."
+  },
+  "fix": {
+    "installer": "both site1 and still trampoline copies now copy 9 words (36 bytes), covering the 34-byte trampoline",
+    "audit": "asserts `movs r0,#9` in both installers",
+    "sim": "runtime trampoline must byte-match the full blob; photo-driven sim applies all 24 looks on live+still",
+    "new_sha256": "94304afb56f7a24d25c9968adee558998b2ecfa38322a1cb5381daa405b93fe1"
+  },
+  "lesson": "When a trampoline grows, update every copy length. The audit must check the installer's copy count, not only the source bytes."
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-12",
+  "kind": "valid_negative_ring_call_site_is_not_playback_path",
+  "plugin": {
+    "path": "archive/experiments/key_drop/G95LDR.BIN",
+    "sha256": "68a67a1c7eada391a9eacb4f2a92f10fd7762eff73011101d25786a9bbe2f1fe",
+    "hook": "ring call site link 0x042D11C8 -> runtime 0x841511C8; original 0xFACBF061; drop Playback (ks word3 0x20)",
+    "audit": "g95-tools/g95_key_drop_audit.py PASS",
+    "sim": "g95-tools/g95_key_drop_sim.py PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback load; half-press to live view; press Playback once",
+    "observed": "the camera still entered playback; the dropped ring event did not suppress the stock Playback action"
+  },
+  "log": {
+    "path": "A:\\G95DROP.BIN",
+    "size": 128,
+    "sha256": "7d504e753cb567aea62d981d2d6a9110f0a2799a7bfbd499dc20619fa3b4d3ab",
+    "fields": {
+      "key_site_word": "0xFACBF061 (original)",
+      "install_status": 1,
+      "drops": 0
+    }
+  },
+  "finding": {
+    "test_valid": true,
+    "hook_installed": true,
+    "ring_drop_insufficient": true,
+    "conclusion": "the shared-event ring write at 0x841511C8 is not the stock Playback action path",
+    "where_the_action_likely_is": [
+      "the consumer 0x042D114E calls state decoders before the ring: 0x042D9136 and 0x042D91C2 are the remaining candidates",
+      "or the GUI/APU reads the 0x54B key state directly and never uses this ring for Playback"
+    ]
+  },
+  "next": {
+    "reject": "do not use the ring call site 0x841511C8 for key suppression",
+    "static_targets": [
+      "0x042D9136: checks a global mode byte and state bits 0x1800000; trace its callers and side effects",
+      "0x042D91C2: calls 0x042CE4E6/0x0430338C/0x04302FC2 and a state table; trace for Playback/mode switch",
+      "GUI/APU direct ks reader: search for consumers of 0x06258348 in postboot/APU; if found, a different suppression point is needed"
+    ],
+    "gate": "static call chain + sim before any further key test"
+  },
+  "safety": {
+    "flash_touched": false,
+    "card_restored_to": "no-op 1e84ff29"
+  }
+}

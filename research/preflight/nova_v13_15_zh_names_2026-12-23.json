@@ -1,0 +1,69 @@
+{
+  "version": "NOVA v13.15-zh custom names",
+  "sha256": "001217f0d5b25ac6feb8db1ae674938512e9b4192dac9f139f8565966a821eec",
+  "font_sha256": "bc78378105b463147a9c60ca2aefac941f0096921f70d89fd24c3075d8e100ef",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "font_guard",
+      "pass": true,
+      "detail": "1472 B"
+    },
+    {
+      "name": "dirty_set_banned",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "names_defaults",
+      "pass": true,
+      "detail": "24 default name buffers"
+    },
+    {
+      "name": "film_ptrs_redirect",
+      "pass": true,
+      "detail": "film_ptrs -> NAMES_VA"
+    },
+    {
+      "name": "names_reader_present",
+      "pass": true,
+      "detail": "reader code"
+    },
+    {
+      "name": "names_wrap_present",
+      "pass": true,
+      "detail": "wrapper code"
+    },
+    {
+      "name": "rec_no_overlap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ft_worst_px",
+      "pass": true,
+      "detail": "192/240 px"
+    }
+  ]
+}

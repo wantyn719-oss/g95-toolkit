@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-10",
+  "kind": "incident_hardware_freeze_direct_lut_write",
+  "symptom": {
+    "test": "24-in-1 flags=5 plugin with Playback direct-write into the active LUT section",
+    "observed": "pressing Playback froze the camera; battery pull 5-10 s restored normal boot",
+    "flash_touched": false,
+    "recovery": "battery pull; camera boots normally"
+  },
+  "root_cause": {
+    "summary": "The UI event hook (0x847F0034 context) copied the full 2916-byte LUT table plus flags/mode/trailer into the active image LUT section on every Playback.",
+    "why_bad": [
+      "The imaging pipeline reads/writes the same section concurrently; a 3 KB write from the UI event context is a data race.",
+      "The UI hook is a hot, latency-sensitive path; heavy table writes/cache work there can deadlock or fault the image task.",
+      "This violated the project rule that the UI hook may only write small RAM flags/pointers; table/section work belongs to the image stub or loader context."
+    ],
+    "previous_safe_design": "The event hook only set ML_CUR; the site1 stub (image context) applied the table on its next call. That did not freeze, but the look did not visibly change because the stub/commit was not re-run."
+  },
+  "fix": {
+    "safe_build": "archive/experiments/lut_multilook_flags5_safe/G95LDR.BIN",
+    "sha256": "f5b88a683d1acce3f40778e8aa58a7bdeff0ae2891250316d7ffb273f9d5c56a",
+    "flags": 5,
+    "direct_write": false,
+    "behavior": "UI hook only updates ML_INDEX/ML_CUR; the site1 stub applies the selected table in image context; no UI-context section writes.",
+    "builder_default": "G95_MULTI_DIRECT now defaults to 0; direct section writes require an explicit opt-in and are considered unsafe until proven otherwise."
+  },
+  "verification": {
+    "static_audit": "PASS",
+    "plugin_sim": "PASS",
+    "loader_sim": "PASS",
+    "card_written": "G95LDR.BIN SHA f5b88a683d1acce3f40778e8aa58a7bdeff0ae2891250316d7ffb273f9d5c56a"
+  },
+  "regression_check": "Never write the LUT section or copy a table from a UI/postboot1 event hook. The hook may only set RAM flags/pointers; table application must stay in the image stub or loader. Any future direct-write build must be behind an explicit env flag and needs a hardware freeze test.",
+  "camera_state": "recovered by battery pull; firmware/flash unchanged; official rescue package still available"
+}

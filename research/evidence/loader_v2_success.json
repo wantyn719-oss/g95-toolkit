@@ -1,0 +1,19 @@
+{
+  "ts": "2026-12-08",
+  "stage": "36a",
+  "item": "loader v2 offline build + simulation",
+  "image": "archive/probes/loader_v2/G95__V13.bin",
+  "image_sha256": "3dc7adccfb33014ad8ba5575e271afff2d78f7af4c86595b585a6cec5a9c28d9",
+  "plugin": "artifacts/misc/G95LDR.BIN",
+  "plugin_sha256": "a56850e2f4b2c4010a4069f41882ed077c92f41489baf434808fe3e79c7ae67c",
+  "plugin_size": 54,
+  "design": {
+    "guard": "0x847C0E00 high16 0x600D loaded / 0xBAD0 crashed, low16 flags",
+    "header": "G95P v1 0x20 bytes: size, entry, load_addr 0x847D0000, crc32, api 1, flags",
+    "crc": "CRC32 IEEE over whole file with crc field zeroed, table generated at 0x847C1000",
+    "chunks": "0x148 via low buffer 0x0639A140",
+    "layout": "code 0x2C6 < path 0x380 < window 0x400"
+  },
+  "simulation": "g95-tools/g95_loader_v2_sim.py: 5 scenarios PASS (flags0 reload, flags1 skip, bad CRC)",
+  "next": "hardware test via RAM payload 0x400, then flash a v2 base"
+}

@@ -1,0 +1,5004 @@
+[
+ {
+  "id": "menu_item_id_connection_settings",
+  "title_id": "title_connection_settings",
+  "func_type": "sp_embeded_connection_settings",
+  "path": [
+   "mainmenu"
+  ],
+  "title_en": "Set connect. dest.",
+  "title_zh": "连接目的地设置"
+ },
+ {
+  "id": "menu_item_id_liveview_settings",
+  "title_id": "title_liveview_settings",
+  "func_type": "submenu",
+  "path": [
+   "mainmenu"
+  ],
+  "title_en": "Live Control Settings",
+  "title_zh": "实时控制设置"
+ },
+ {
+  "id": "menu_item_id_self_shot",
+  "title_id": "title_self_shot",
+  "func_type": "sp_embeded_self_shot",
+  "path": [
+   "mainmenu",
+   "menu_item_id_liveview_settings"
+  ],
+  "title_en": "Self shot mode",
+  "title_zh": "自拍模式"
+ },
+ {
+  "id": "menu_item_id_liveview_quality",
+  "title_id": "title_liveview_quality",
+  "func_type": "select",
+  "path": [
+   "mainmenu",
+   "menu_item_id_liveview_settings"
+  ],
+  "title_en": "Live Control quality",
+  "title_zh": "实时控制画质"
+ },
+ {
+  "id": "menu_item_id_liveviewsize_vga",
+  "title_id": "title_liveviewsize_vga",
+  "cmd_mode": "setsetting",
+  "cmd_type": "liveviewsize",
+  "cmd_value": "vga",
+  "path": [
+   "mainmenu",
+   "menu_item_id_liveview_settings",
+   "menu_item_id_liveview_quality"
+  ],
+  "title_en": "VGA",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_liveviewsize_qvga",
+  "title_id": "title_liveviewsize_qvga",
+  "cmd_mode": "setsetting",
+  "cmd_type": "liveviewsize",
+  "cmd_value": "qvga",
+  "path": [
+   "mainmenu",
+   "menu_item_id_liveview_settings",
+   "menu_item_id_liveview_quality"
+  ],
+  "title_en": "QVGA",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_jump_rec",
+  "title_id": "title_jump_rec",
+  "func_type": "sp_embeded_jump_rec",
+  "path": [
+   "mainmenu",
+   "menu_item_id_liveview_settings"
+  ],
+  "title_en": "Jump Snap",
+  "title_zh": "跳跃快照"
+ },
+ {
+  "id": "menu_item_id_playview_settings",
+  "title_id": "title_playview_settings",
+  "func_type": "sp_embeded_playview_settings",
+  "path": [
+   "mainmenu"
+  ],
+  "title_en": "Playback settings",
+  "title_zh": "回放设置"
+ },
+ {
+  "id": "menu_item_id_appset",
+  "title_id": "title_appset",
+  "func_type": "submenu",
+  "path": [
+   "mainmenu"
+  ],
+  "title_en": "Application function",
+  "title_zh": "应用程序功能"
+ },
+ {
+  "id": "menu_item_id_netname",
+  "title_id": "title_netname",
+  "func_type": "sp_embeded_netname",
+  "path": [
+   "mainmenu",
+   "menu_item_id_appset"
+  ],
+  "title_en": "Network name",
+  "title_zh": "网络名称"
+ },
+ {
+  "id": "menu_item_id_appset_scnguide",
+  "title_id": "title_appset_scnguide",
+  "func_type": "submenu",
+  "path": [
+   "mainmenu",
+   "menu_item_id_appset"
+  ],
+  "title_en": "Scene Guide",
+  "title_zh": "场景指南"
+ },
+ {
+  "id": "menu_item_id_scnguid_disp_smpl",
+  "title_id": "title_scnguid_disp_smpl",
+  "func_type": "sp_embeded_scnguid_disp_smpl",
+  "path": [
+   "mainmenu",
+   "menu_item_id_appset",
+   "menu_item_id_appset_scnguide"
+  ],
+  "title_en": "Sample display",
+  "title_zh": "样本显示"
+ },
+ {
+  "id": "menu_item_id_help",
+  "title_id": "title_help",
+  "func_type": "sp_embeded_help",
+  "path": [
+   "mainmenu"
+  ],
+  "title_en": "Help",
+  "title_zh": "帮助"
+ },
+ {
+  "id": "menu_item_id_tou",
+  "title_id": "title_tou",
+  "func_type": "sp_embeded_tou",
+  "path": [
+   "mainmenu"
+  ],
+  "title_en": "Terms of use",
+  "title_zh": "使用条款"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl",
+  "title_id": "title_crtv_ctrl",
+  "func_type": "sp_embeded_crtv_ctrl",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Creative Control",
+  "title_zh": "创意控制"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_pop",
+  "title_id": "title_crtv_ctrl_pop",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "pop",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Expressive",
+  "title_zh": "富有表现力"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_retro",
+  "title_id": "title_crtv_ctrl_retro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "retro",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Retro",
+  "title_zh": "乡愁怀旧"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_old_days",
+  "title_id": "title_crtv_ctrl_old_days",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "old_days",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Old Days",
+  "title_zh": "旧时光滤镜"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_high_key",
+  "title_id": "title_crtv_ctrl_high_key",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "high_key",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "High Key",
+  "title_zh": "高基调"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_low_key",
+  "title_id": "title_crtv_ctrl_low_key",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "low_key",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Low Key",
+  "title_zh": "暗色调"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_sepia",
+  "title_id": "title_crtv_ctrl_sepia",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "sepia",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Sepia",
+  "title_zh": "深棕色"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_monochro",
+  "title_id": "title_crtv_ctrl_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Monochrome",
+  "title_zh": "单色"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_dynamic_monochro",
+  "title_id": "title_crtv_ctrl_dynamic_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "dynamic_monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Dynamic Monochrome",
+  "title_zh": "动态单色"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_rough_monochro",
+  "title_id": "title_crtv_ctrl_rough_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "rough_monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Rough Monochrome",
+  "title_zh": "颗粒单色"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_silky_monochro",
+  "title_id": "title_crtv_ctrl_silky_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "silky_monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Silky Monochrome",
+  "title_zh": "柔滑单色"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_impressive_art",
+  "title_id": "title_crtv_ctrl_impressive_art",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "impressive_art",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Impressive Art",
+  "title_zh": "印象艺术"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_high_dynamic",
+  "title_id": "title_crtv_ctrl_high_dynamic",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "high_dynamic",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "High Dynamic",
+  "title_zh": "高动态"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_cross_proc",
+  "title_id": "title_crtv_ctrl_cross_proc",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "cross_proc",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Cross Process",
+  "title_zh": "正片负冲"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_toy_photo",
+  "title_id": "title_crtv_ctrl_toy_photo",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "toy_photo",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Toy Effect",
+  "title_zh": "玩具相机效果"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_toy_pop",
+  "title_id": "title_crtv_ctrl_toy_pop",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "toy_pop",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Toy Pop",
+  "title_zh": "鲜艳玩具相机滤镜"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_bleach_bypass",
+  "title_id": "title_crtv_ctrl_bleach_bypass",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "bleach_bypass",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Bleach Bypass",
+  "title_zh": "漂白效果滤镜"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_diorama",
+  "title_id": "title_crtv_ctrl_diorama",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "diorama",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Miniature Effect",
+  "title_zh": "微型画效果"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_soft_focus",
+  "title_id": "title_crtv_ctrl_soft_focus",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "soft_focus",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Soft Focus",
+  "title_zh": "柔焦"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_fantasy",
+  "title_id": "title_crtv_ctrl_fantasy",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "fantasy",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Fantasy",
+  "title_zh": "幻觉滤镜"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_cross_filter",
+  "title_id": "title_crtv_ctrl_cross_filter",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "cross_filter",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Star Filter",
+  "title_zh": "星光滤镜"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_one_point_color",
+  "title_id": "title_crtv_ctrl_one_point_color",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "one_point_color",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "One Point Color",
+  "title_zh": "单点色彩"
+ },
+ {
+  "id": "menu_item_id_crtv_ctrl_sunshine",
+  "title_id": "title_crtv_ctrl_sunshine",
+  "cmd_mode": "setsetting",
+  "cmd_type": "creativectrl",
+  "cmd_value": "sunshine",
+  "path": [
+   "photosettings",
+   "menu_item_id_crtv_ctrl"
+  ],
+  "title_en": "Sunshine",
+  "title_zh": "阳光滤镜"
+ },
+ {
+  "id": "menu_item_id_scn_gid",
+  "title_id": "title_scn_gid",
+  "func_type": "sp_embeded_scn_gid",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Scene Guide",
+  "title_zh": "场景指南"
+ },
+ {
+  "id": "menu_item_id_scn_gid_portrait",
+  "title_id": "title_scn_gid_portrait",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "portrait",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Clear Portrait",
+  "title_zh": "清晰肖像"
+ },
+ {
+  "id": "menu_item_id_scn_gid_clear_skin",
+  "title_id": "title_scn_gid_clear_skin",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "clear_skin",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Silky Skin",
+  "title_zh": "柔肤"
+ },
+ {
+  "id": "menu_item_id_scn_gid_backlight_portrait",
+  "title_id": "title_scn_gid_backlight_portrait",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "backlight_portrait",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Backlit Softness",
+  "title_zh": "背光柔和"
+ },
+ {
+  "id": "menu_item_id_scn_gid_fixflush_backlight_strobe",
+  "title_id": "title_scn_gid_fixflush_backlight_strobe",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "backlight_strobe",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Clear in Backlight",
+  "title_zh": "背光清晰"
+ },
+ {
+  "id": "menu_item_id_scn_gid_warm_portrait",
+  "title_id": "title_scn_gid_warm_portrait",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "warm_portrait",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Relaxing Tone",
+  "title_zh": "轻松氛围"
+ },
+ {
+  "id": "menu_item_id_scn_gid_kids",
+  "title_id": "title_scn_gid_kids",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "kids",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Sweet Child&apos;s Face",
+  "title_zh": "可爱孩子的脸部"
+ },
+ {
+  "id": "menu_item_id_scn_gid_landscape",
+  "title_id": "title_scn_gid_landscape",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "landscape",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Distinct Scenery",
+  "title_zh": "独特风景"
+ },
+ {
+  "id": "menu_item_id_scn_gid_blue_sky",
+  "title_id": "title_scn_gid_blue_sky",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "blue_sky",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Bright Blue Sky",
+  "title_zh": "蔚蓝天空"
+ },
+ {
+  "id": "menu_item_id_scn_gid_magic_hour",
+  "title_id": "title_scn_gid_magic_hour",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "magic_hour",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Romantic Sunset Glow",
+  "title_zh": "浪漫晚霞"
+ },
+ {
+  "id": "menu_item_id_scn_gid_sunset",
+  "title_id": "title_scn_gid_sunset",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "sunset",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Vivid Sunset Glow",
+  "title_zh": "生动晚霞"
+ },
+ {
+  "id": "menu_item_id_scn_gid_shimmering_water",
+  "title_id": "title_scn_gid_shimmering_water",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "shimmering_water",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Glistening Water",
+  "title_zh": "闪光水面"
+ },
+ {
+  "id": "menu_item_id_scn_gid_night",
+  "title_id": "title_scn_gid_night",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "night",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Clear Nightscape",
+  "title_zh": "清晰夜景"
+ },
+ {
+  "id": "menu_item_id_scn_gid_cool_night",
+  "title_id": "title_scn_gid_cool_night",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "cool_night",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Cool Night Sky",
+  "title_zh": "酷炫夜空"
+ },
+ {
+  "id": "menu_item_id_scn_gid_warm_night",
+  "title_id": "title_scn_gid_warm_night",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "warm_night",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Warm Glowing Nightscape",
+  "title_zh": "温暖夜景"
+ },
+ {
+  "id": "menu_item_id_scn_gid_longexpo_night",
+  "title_id": "title_scn_gid_longexpo_night",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "longexpo_night",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Artistic Nightscape",
+  "title_zh": "艺术夜景"
+ },
+ {
+  "id": "menu_item_id_scn_gid_illumination",
+  "title_id": "title_scn_gid_illumination",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "illumination",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Glittering Illuminations",
+  "title_zh": "闪亮灯饰"
+ },
+ {
+  "id": "menu_item_id_scn_gid_handheld_night",
+  "title_id": "title_scn_gid_handheld_night",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "handheld_night",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Handheld Night Shot",
+  "title_zh": "手持夜景拍摄"
+ },
+ {
+  "id": "menu_item_id_scn_gid_fixflush_night_portrait",
+  "title_id": "title_scn_gid_fixflush_night_portrait",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "night_portrait",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Clear Night Portrait",
+  "title_zh": "清晰夜间肖像"
+ },
+ {
+  "id": "menu_item_id_scn_gid_flower",
+  "title_id": "title_scn_gid_flower",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "flower",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Soft Image of a Flower",
+  "title_zh": "花卉柔焦"
+ },
+ {
+  "id": "menu_item_id_scn_gid_cooking",
+  "title_id": "title_scn_gid_cooking",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "cooking",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Appetizing Food",
+  "title_zh": "美味食物"
+ },
+ {
+  "id": "menu_item_id_scn_gid_sweets",
+  "title_id": "title_scn_gid_sweets",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "sweets",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Cute Dessert",
+  "title_zh": "可爱甜品"
+ },
+ {
+  "id": "menu_item_id_scn_gid_pet",
+  "title_id": "title_scn_gid_pet",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "pet",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Freeze Animal Motion",
+  "title_zh": "移动宠物拍摄"
+ },
+ {
+  "id": "menu_item_id_scn_gid_sports",
+  "title_id": "title_scn_gid_sports",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "sports",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Clear Sports Shot",
+  "title_zh": "清晰运动拍摄"
+ },
+ {
+  "id": "menu_item_id_scn_gid_monochrome",
+  "title_id": "title_scn_gid_monochrome",
+  "cmd_mode": "setsetting",
+  "cmd_type": "sceneguide",
+  "cmd_value": "monochrome",
+  "path": [
+   "photosettings",
+   "menu_item_id_scn_gid"
+  ],
+  "title_en": "Monochrome",
+  "title_zh": "单色"
+ },
+ {
+  "id": "menu_item_id_asprat",
+  "title_id": "title_asprat",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Aspect Ratio",
+  "title_zh": "高宽比"
+ },
+ {
+  "id": "menu_item_id_asprat_4:3",
+  "title_id": "title_asprat_4:3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "aspectratio",
+  "cmd_value": "4:3",
+  "path": [
+   "photosettings",
+   "menu_item_id_asprat"
+  ],
+  "title_en": "4:3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_asprat_3:2",
+  "title_id": "title_asprat_3:2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "aspectratio",
+  "cmd_value": "3:2",
+  "path": [
+   "photosettings",
+   "menu_item_id_asprat"
+  ],
+  "title_en": "3:2",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_asprat_16:9",
+  "title_id": "title_asprat_16:9",
+  "cmd_mode": "setsetting",
+  "cmd_type": "aspectratio",
+  "cmd_value": "16:9",
+  "path": [
+   "photosettings",
+   "menu_item_id_asprat"
+  ],
+  "title_en": "16:9",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_asprat_1:1",
+  "title_id": "title_asprat_1:1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "aspectratio",
+  "cmd_value": "1:1",
+  "path": [
+   "photosettings",
+   "menu_item_id_asprat"
+  ],
+  "title_en": "1:1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz",
+  "title_id": "title_pctsiz",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Picture Size",
+  "title_zh": "图像尺寸"
+ },
+ {
+  "id": "menu_item_id_pctsiz_20m",
+  "title_id": "title_pctsiz_20mL",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "20m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "L 20M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_17m",
+  "title_id": "title_pctsiz_17mL",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "17m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "L 17M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_14.5m",
+  "title_id": "title_pctsiz_14.5mL",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "14.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "L 14.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_10m",
+  "title_id": "title_pctsiz_10mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "10m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "M 10M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex10m",
+  "title_id": "title_pctsiz_ex10mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "10m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX M 10M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_9m",
+  "title_id": "title_pctsiz_9mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "9m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "M 9M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex9m",
+  "title_id": "title_pctsiz_ex9mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "9m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX M 9M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_8m",
+  "title_id": "title_pctsiz_8mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "8m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "M 8M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex8m",
+  "title_id": "title_pctsiz_ex8mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "8m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX M 8M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_7.5m",
+  "title_id": "title_pctsiz_7.5mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "7.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "M 7.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex7.5m",
+  "title_id": "title_pctsiz_ex7.5mM",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "7.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX M 7.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_5m",
+  "title_id": "title_pctsiz_5mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "S 5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex5m",
+  "title_id": "title_pctsiz_ex5mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX S 5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_4.5m",
+  "title_id": "title_pctsiz_4.5mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "4.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "S 4.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex4.5m",
+  "title_id": "title_pctsiz_ex4.5mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "4.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX S 4.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_3.5m",
+  "title_id": "title_pctsiz_3.5mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "3.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "S 3.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex3.5m",
+  "title_id": "title_pctsiz_ex3.5mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "3.5m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX S 3.5M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_2m",
+  "title_id": "title_pctsiz_2mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "2m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "S 2M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_pctsiz_ex2m",
+  "title_id": "title_pctsiz_ex2mS",
+  "cmd_mode": "setsetting",
+  "cmd_type": "pictsize",
+  "cmd_value": "2m",
+  "path": [
+   "photosettings",
+   "menu_item_id_pctsiz"
+  ],
+  "title_en": "EX S 2M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_quality",
+  "title_id": "title_quality",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Quality",
+  "title_zh": "质量"
+ },
+ {
+  "id": "menu_item_id_quality_fine",
+  "title_id": "title_quality_fine",
+  "cmd_mode": "setsetting",
+  "cmd_type": "quality",
+  "cmd_value": "fine",
+  "path": [
+   "photosettings",
+   "menu_item_id_quality"
+  ],
+  "title_en": "Fine",
+  "title_zh": "精细"
+ },
+ {
+  "id": "menu_item_id_quality_standard",
+  "title_id": "title_quality_standard",
+  "cmd_mode": "setsetting",
+  "cmd_type": "quality",
+  "cmd_value": "standard",
+  "path": [
+   "photosettings",
+   "menu_item_id_quality"
+  ],
+  "title_en": "Standard",
+  "title_zh": "标准"
+ },
+ {
+  "id": "menu_item_id_quality_raw_fine",
+  "title_id": "title_quality_raw_fine",
+  "cmd_mode": "setsetting",
+  "cmd_type": "quality",
+  "cmd_value": "raw_fine",
+  "path": [
+   "photosettings",
+   "menu_item_id_quality"
+  ],
+  "title_en": "RAW+Fine",
+  "title_zh": "RAW+精细"
+ },
+ {
+  "id": "menu_item_id_quality_raw_standard",
+  "title_id": "title_quality_raw_standard",
+  "cmd_mode": "setsetting",
+  "cmd_type": "quality",
+  "cmd_value": "raw_standard",
+  "path": [
+   "photosettings",
+   "menu_item_id_quality"
+  ],
+  "title_en": "RAW+Standard",
+  "title_zh": "RAW+标准"
+ },
+ {
+  "id": "menu_item_id_quality_raw",
+  "title_id": "title_quality_raw",
+  "cmd_mode": "setsetting",
+  "cmd_type": "quality",
+  "cmd_value": "raw",
+  "path": [
+   "photosettings",
+   "menu_item_id_quality"
+  ],
+  "title_en": "RAW",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_videoformat",
+  "title_id": "title_videoformat",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Rec Format",
+  "title_zh": "录像格式"
+ },
+ {
+  "id": "menu_item_id_videoformat_avchd",
+  "title_id": "title_videoformat_avchd",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoformat",
+  "cmd_value": "avchd",
+  "path": [
+   "photosettings",
+   "menu_item_id_videoformat"
+  ],
+  "title_en": "AVCHD",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_videoformat_mp4",
+  "title_id": "title_videoformat_mp4",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoformat",
+  "cmd_value": "mp4",
+  "path": [
+   "photosettings",
+   "menu_item_id_videoformat"
+  ],
+  "title_en": "MP4",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality",
+  "title_id": "title_v_quality",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Rec Quality",
+  "title_zh": "录制质量"
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_60p_28mbps",
+  "title_id": "title_v_quality_avchd_60p_28mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_60p_28mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD Progressive 1920x1080 60p 28Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_50p_28mbps",
+  "title_id": "title_v_quality_avchd_50p_28mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_50p_28mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD Progressive 1920x1080 50p 28Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_60i_17mbps",
+  "title_id": "title_v_quality_avchd_60i_17mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_60i_17mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD 1920x1080 60i 17Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_50i_17mbps",
+  "title_id": "title_v_quality_avchd_50i_17mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_50i_17mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD 1920x1080 50i 17Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_60i_24mbps",
+  "title_id": "title_v_quality_avchd_60i_24mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_60i_24mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD 1920x1080 30p 24Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_50i_24mbps",
+  "title_id": "title_v_quality_avchd_50i_24mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_50i_24mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD 1920x1080 25p 24Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_avchd_24p_24mbps",
+  "title_id": "title_v_quality_avchd_24p_24mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "avchd_24p_24mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "AVCHD 1920x1080 24p 24Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_30p_100mbps_4k",
+  "title_id": "title_v_quality_mp4_30p_100mbps_4k_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_30p_100mbps_4k",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 3840x2160 30p 100Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_25p_100mbps_4k",
+  "title_id": "title_v_quality_mp4_25p_100mbps_4k_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_25p_100mbps_4k",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 3840x2160 25p 100Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_24p_100mbps_4k",
+  "title_id": "title_v_quality_mp4_24p_100mbps_4k_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_24p_100mbps_4k",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 3840x2160 24p 100Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_60p_28mbps",
+  "title_id": "title_v_quality_mp4_60p_28mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_60p_28mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 1920x1080 60p 28Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_50p_28mbps",
+  "title_id": "title_v_quality_mp4_50p_28mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_50p_28mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 1920x1080 50p 28Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_30p_20mbps",
+  "title_id": "title_v_quality_mp4_30p_20mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_30p_20mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 1920x1080 30p 20Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_25p_20mbps",
+  "title_id": "title_v_quality_mp4_25p_20mbps_c",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_25p_20mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 1920x1080 25p 20Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_30p_10mbps",
+  "title_id": "title_v_quality_mp4_30p_10mbps",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_30p_10mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 1280x720 30p 10Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_v_quality_mp4_25p_10mbps",
+  "title_id": "title_v_quality_mp4_25p_10mbps",
+  "cmd_mode": "setsetting",
+  "cmd_type": "videoquality",
+  "cmd_value": "mp4_25p_10mbps",
+  "path": [
+   "photosettings",
+   "menu_item_id_v_quality"
+  ],
+  "title_en": "MP4 1280x720 25p 10Mbps",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_ph_sty",
+  "title_id": "title_ph_sty",
+  "func_type": "sp_embeded_ph_sty5",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Photo Style",
+  "title_zh": "照片格调"
+ },
+ {
+  "id": "menu_item_id_ph_sty_standard",
+  "title_id": "title_ph_sty_standard",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "standard",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Standard",
+  "title_zh": "标准"
+ },
+ {
+  "id": "menu_item_id_ph_sty_vivid",
+  "title_id": "title_ph_sty_vivid",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "vivid",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Vivid",
+  "title_zh": "生动"
+ },
+ {
+  "id": "menu_item_id_ph_sty_natural",
+  "title_id": "title_ph_sty_natural",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "natural",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Natural",
+  "title_zh": "自然"
+ },
+ {
+  "id": "menu_item_id_ph_sty_bw",
+  "title_id": "title_ph_sty_bw",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "bw",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Monochrome",
+  "title_zh": "单色"
+ },
+ {
+  "id": "menu_item_id_ph_sty_l_bw",
+  "title_id": "title_ph_sty_l_bw",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "l_bw",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "L.Monochrome",
+  "title_zh": "L.单色"
+ },
+ {
+  "id": "menu_item_id_ph_sty_l_bw_d",
+  "title_id": "title_ph_sty_l_bw_d",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "l_bw_d",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "L.Monochrome D",
+  "title_zh": "L.单色 D"
+ },
+ {
+  "id": "menu_item_id_ph_sty_scenery",
+  "title_id": "title_ph_sty_scenery",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "scenery",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Scenery",
+  "title_zh": "风景"
+ },
+ {
+  "id": "menu_item_id_ph_sty_portrait",
+  "title_id": "title_ph_sty_portrait",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "portrait",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Portrait",
+  "title_zh": "肖像"
+ },
+ {
+  "id": "menu_item_id_ph_sty_custom_detail",
+  "title_id": "title_ph_sty_custom_detail",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "custom_detail",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Custom",
+  "title_zh": "自定义"
+ },
+ {
+  "id": "menu_item_id_ph_sty_cinelike_d",
+  "title_id": "title_ph_sty_cinelike_d",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "cinelike_d",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Cinelike D",
+  "title_zh": "电影模式动态范围"
+ },
+ {
+  "id": "menu_item_id_ph_sty_cinelike_v",
+  "title_id": "title_ph_sty_cinelike_v",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "cinelike_v",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "Cinelike V",
+  "title_zh": "电影模式视频"
+ },
+ {
+  "id": "menu_item_id_ph_sty_vlog_l",
+  "title_id": "title_ph_sty_vlog_l",
+  "cmd_mode": "setsetting",
+  "cmd_type": "colormode",
+  "cmd_value": "vlog_gamma",
+  "cmd_value2": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_ph_sty"
+  ],
+  "title_en": "V-Log L",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_filter_set",
+  "title_id": "title_filter_set",
+  "func_type": "sp_embeded_filter_set",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Filter Settings",
+  "title_zh": "滤镜设置"
+ },
+ {
+  "id": "menu_item_id_filter_set_noeffect",
+  "title_id": "title_filter_set_noeffect",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "noeffect",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "No Effect",
+  "title_zh": "无效果"
+ },
+ {
+  "id": "menu_item_id_filter_set_pop",
+  "title_id": "title_crtv_ctrl_pop",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "pop",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Expressive",
+  "title_zh": "富有表现力"
+ },
+ {
+  "id": "menu_item_id_filter_set_retro",
+  "title_id": "title_crtv_ctrl_retro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "retro",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Retro",
+  "title_zh": "乡愁怀旧"
+ },
+ {
+  "id": "menu_item_id_filter_set_old_days",
+  "title_id": "title_crtv_ctrl_old_days",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "old_days",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Old Days",
+  "title_zh": "旧时光滤镜"
+ },
+ {
+  "id": "menu_item_id_filter_set_high_key",
+  "title_id": "title_crtv_ctrl_high_key",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "high_key",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "High Key",
+  "title_zh": "高基调"
+ },
+ {
+  "id": "menu_item_id_filter_set_low_key",
+  "title_id": "title_crtv_ctrl_low_key",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "low_key",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Low Key",
+  "title_zh": "暗色调"
+ },
+ {
+  "id": "menu_item_id_filter_set_sepia",
+  "title_id": "title_crtv_ctrl_sepia",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "sepia",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Sepia",
+  "title_zh": "深棕色"
+ },
+ {
+  "id": "menu_item_id_filter_set_monochro",
+  "title_id": "title_crtv_ctrl_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Monochrome",
+  "title_zh": "单色"
+ },
+ {
+  "id": "menu_item_id_filter_set_dynamic_monochro",
+  "title_id": "title_crtv_ctrl_dynamic_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "dynamic_monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Dynamic Monochrome",
+  "title_zh": "动态单色"
+ },
+ {
+  "id": "menu_item_id_filter_set_rough_monochro",
+  "title_id": "title_crtv_ctrl_rough_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "rough_monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Rough Monochrome",
+  "title_zh": "颗粒单色"
+ },
+ {
+  "id": "menu_item_id_filter_set_silky_monochro",
+  "title_id": "title_crtv_ctrl_silky_monochro",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "silky_monochro",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Silky Monochrome",
+  "title_zh": "柔滑单色"
+ },
+ {
+  "id": "menu_item_id_filter_set_impressive_art",
+  "title_id": "title_crtv_ctrl_impressive_art",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "impressive_art",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Impressive Art",
+  "title_zh": "印象艺术"
+ },
+ {
+  "id": "menu_item_id_filter_set_high_dynamic",
+  "title_id": "title_crtv_ctrl_high_dynamic",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "high_dynamic",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "High Dynamic",
+  "title_zh": "高动态"
+ },
+ {
+  "id": "menu_item_id_filter_set_cross_proc",
+  "title_id": "title_crtv_ctrl_cross_proc",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "cross_proc",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Cross Process",
+  "title_zh": "正片负冲"
+ },
+ {
+  "id": "menu_item_id_filter_set_toy_photo",
+  "title_id": "title_crtv_ctrl_toy_photo",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "toy_photo",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Toy Effect",
+  "title_zh": "玩具相机效果"
+ },
+ {
+  "id": "menu_item_id_filter_set_toy_pop",
+  "title_id": "title_crtv_ctrl_toy_pop",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "toy_pop",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Toy Pop",
+  "title_zh": "鲜艳玩具相机滤镜"
+ },
+ {
+  "id": "menu_item_id_filter_set_bleach_bypass",
+  "title_id": "title_crtv_ctrl_bleach_bypass",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "bleach_bypass",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Bleach Bypass",
+  "title_zh": "漂白效果滤镜"
+ },
+ {
+  "id": "menu_item_id_filter_set_diorama",
+  "title_id": "title_crtv_ctrl_diorama",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "diorama",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Miniature Effect",
+  "title_zh": "微型画效果"
+ },
+ {
+  "id": "menu_item_id_filter_set_soft_focus",
+  "title_id": "title_crtv_ctrl_soft_focus",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "soft_focus",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Soft Focus",
+  "title_zh": "柔焦"
+ },
+ {
+  "id": "menu_item_id_filter_set_fantasy",
+  "title_id": "title_crtv_ctrl_fantasy",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "fantasy",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Fantasy",
+  "title_zh": "幻觉滤镜"
+ },
+ {
+  "id": "menu_item_id_filter_set_cross_filter",
+  "title_id": "title_crtv_ctrl_cross_filter",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "cross_filter",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Star Filter",
+  "title_zh": "星光滤镜"
+ },
+ {
+  "id": "menu_item_id_filter_set_one_point_color",
+  "title_id": "title_crtv_ctrl_one_point_color",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "one_point_color",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "One Point Color",
+  "title_zh": "单点色彩"
+ },
+ {
+  "id": "menu_item_id_filter_set_sunshine",
+  "title_id": "title_crtv_ctrl_sunshine",
+  "cmd_mode": "setsetting",
+  "cmd_type": "filter_setting",
+  "cmd_value": "sunshine",
+  "path": [
+   "photosettings",
+   "menu_item_id_filter_set"
+  ],
+  "title_en": "Sunshine",
+  "title_zh": "阳光滤镜"
+ },
+ {
+  "id": "menu_item_id_lightmet",
+  "title_id": "title_lightmet",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Metering Mode",
+  "title_zh": "测光模式"
+ },
+ {
+  "id": "menu_item_id_lightmet_multi",
+  "title_id": "title_lightmet_multi",
+  "cmd_mode": "setsetting",
+  "cmd_type": "lightmetering",
+  "cmd_value": "multi",
+  "path": [
+   "photosettings",
+   "menu_item_id_lightmet"
+  ],
+  "title_en": "Multi Metering",
+  "title_zh": "多点测光"
+ },
+ {
+  "id": "menu_item_id_lightmet_center",
+  "title_id": "title_lightmet_center",
+  "cmd_mode": "setsetting",
+  "cmd_type": "lightmetering",
+  "cmd_value": "center",
+  "path": [
+   "photosettings",
+   "menu_item_id_lightmet"
+  ],
+  "title_en": "Center Weighted",
+  "title_zh": "中央重点测光"
+ },
+ {
+  "id": "menu_item_id_lightmet_spot",
+  "title_id": "title_lightmet_spot",
+  "cmd_mode": "setsetting",
+  "cmd_type": "lightmetering",
+  "cmd_value": "spot",
+  "path": [
+   "photosettings",
+   "menu_item_id_lightmet"
+  ],
+  "title_en": "Spot",
+  "title_zh": "定点"
+ },
+ {
+  "id": "menu_item_id_flash",
+  "title_id": "title_flash",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Flash Mode",
+  "title_zh": "闪光模式"
+ },
+ {
+  "id": "menu_item_id_flash_iauto",
+  "title_id": "title_flash_iauto",
+  "cmd_mode": "setsetting",
+  "cmd_type": "flash",
+  "cmd_value": "iauto",
+  "path": [
+   "photosettings",
+   "menu_item_id_flash"
+  ],
+  "title_en": "iAuto",
+  "title_zh": "智能自动"
+ },
+ {
+  "id": "menu_item_id_flash_forcedflashon",
+  "title_id": "title_flash_forcedflashon",
+  "cmd_mode": "setsetting",
+  "cmd_type": "flash",
+  "cmd_value": "forcedflashon",
+  "path": [
+   "photosettings",
+   "menu_item_id_flash"
+  ],
+  "title_en": "Forced Flash On",
+  "title_zh": "强制闪光开"
+ },
+ {
+  "id": "menu_item_id_flash_forced_on_redeye",
+  "title_id": "title_flash_forced_on_redeye",
+  "cmd_mode": "setsetting",
+  "cmd_type": "flash",
+  "cmd_value": "forced_on_redeye",
+  "path": [
+   "photosettings",
+   "menu_item_id_flash"
+  ],
+  "title_en": "Forced On/Red-Eye",
+  "title_zh": "强制闪光开/红眼降低"
+ },
+ {
+  "id": "menu_item_id_flash_slowsync",
+  "title_id": "title_flash_slowsync",
+  "cmd_mode": "setsetting",
+  "cmd_type": "flash",
+  "cmd_value": "slowsync",
+  "path": [
+   "photosettings",
+   "menu_item_id_flash"
+  ],
+  "title_en": "Slow Sync.",
+  "title_zh": "慢速同步"
+ },
+ {
+  "id": "menu_item_id_flash_slowsyncredeye",
+  "title_id": "title_flash_slowsyncredeye",
+  "cmd_mode": "setsetting",
+  "cmd_type": "flash",
+  "cmd_value": "slowsyncredeye",
+  "path": [
+   "photosettings",
+   "menu_item_id_flash"
+  ],
+  "title_en": "Slow Sync./Red-Eye",
+  "title_zh": "慢速同步/红眼降低"
+ },
+ {
+  "id": "menu_item_id_flash_forcedflashoff",
+  "title_id": "title_flash_forcedflashoff",
+  "cmd_mode": "setsetting",
+  "cmd_type": "flash",
+  "cmd_value": "forcedflashoff",
+  "path": [
+   "photosettings",
+   "menu_item_id_flash"
+  ],
+  "title_en": "Forced Flash Off",
+  "title_zh": "强制闪光关"
+ },
+ {
+  "id": "menu_item_id_4k_photo",
+  "title_id": "title_4k_photo",
+  "func_type": "submenu",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "4K PHOTO",
+  "title_zh": "4K照片"
+ },
+ {
+  "id": "menu_item_id_6k4k_photo_prerec",
+  "title_id": "title_6k4k_photo_prerec",
+  "func_type": "on_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "prerec",
+  "cmd_value": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_4k_photo"
+  ],
+  "title_en": "Pre-Burst Recording",
+  "title_zh": "预连拍录制"
+ },
+ {
+  "id": "menu_item_id_4kphoto_looprec",
+  "title_id": "title_4kphoto_looprec",
+  "func_type": "on_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "4k_photo_loop_rec",
+  "cmd_value": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_4k_photo"
+  ],
+  "title_en": "Loop Recording",
+  "title_zh": "循环录制"
+ },
+ {
+  "id": "menu_item_id_bracket",
+  "title_id": "title_bracket",
+  "func_type": "submenu",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "Bracket",
+  "title_zh": "括弧式"
+ },
+ {
+  "id": "menu_item_id_bracket_type",
+  "title_id": "title_bracket_type",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Bracket Type",
+  "title_zh": "括弧式类型"
+ },
+ {
+  "id": "menu_item_id_bracket_exposure",
+  "title_id": "title_bracket_exposure",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket",
+  "cmd_value": "exposure",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_type"
+  ],
+  "title_en": "Exposure",
+  "title_zh": "曝光"
+ },
+ {
+  "id": "menu_item_id_bracket_focal",
+  "title_id": "title_bracket_focal",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket",
+  "cmd_value": "focal",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_type"
+  ],
+  "title_en": "Aperture Value",
+  "title_zh": "光圈值"
+ },
+ {
+  "id": "menu_item_id_bracket_focus",
+  "title_id": "title_bracket_focus",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket",
+  "cmd_value": "focus",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_type"
+  ],
+  "title_en": "Focus",
+  "title_zh": "对焦"
+ },
+ {
+  "id": "menu_item_id_bracket_wb",
+  "title_id": "title_bracket_wb",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket",
+  "cmd_value": "wb",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_type"
+  ],
+  "title_en": "WB (fine-tuning)",
+  "title_zh": "WB（微调）"
+ },
+ {
+  "id": "menu_item_id_bracket_off",
+  "title_id": "title_bracket_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket",
+  "cmd_value": "off",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_type"
+  ],
+  "title_en": "Off",
+  "title_zh": "OFF"
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step",
+  "title_id": "title_bracket_exposure_step",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Step",
+  "title_zh": "调整幅度"
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_3shot_1/3ev",
+  "title_id": "title_bracket_exposure_step_3shot_1/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "3shot_1/3ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "3・1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_3shot_2/3ev",
+  "title_id": "title_bracket_exposure_step_3shot_2/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "3shot_2/3ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "3・2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_3shot_1ev",
+  "title_id": "title_bracket_exposure_step_3shot_1ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "3shot_1ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "3・1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_5shot_1/3ev",
+  "title_id": "title_bracket_exposure_step_5shot_1/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "5shot_1/3ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "5・1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_5shot_2/3ev",
+  "title_id": "title_bracket_exposure_step_5shot_2/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "5shot_2/3ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "5・2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_5shot_1ev",
+  "title_id": "title_bracket_exposure_step_5shot_1ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "5shot_1ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "5・1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_7shot_1/3ev",
+  "title_id": "title_bracket_exposure_step_7shot_1/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "7shot_1/3ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "7・1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_7shot_2/3ev",
+  "title_id": "title_bracket_exposure_step_7shot_2/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "7shot_2/3ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "7・2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_step_7shot_1ev",
+  "title_id": "title_bracket_exposure_step_7shot_1ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "7shot_1ev",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_step"
+  ],
+  "title_en": "7・1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_sequence",
+  "title_id": "title_bracket_exposure_sequence",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Sequence",
+  "title_zh": "顺序"
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_sequence_center",
+  "title_id": "title_bracket_exposure_sequence_center",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_sequence",
+  "cmd_value": "center",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_sequence"
+  ],
+  "title_en": "0/-/+",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_sequence_asc",
+  "title_id": "title_bracket_exposure_sequence_asc",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_sequence",
+  "cmd_value": "asc",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_sequence"
+  ],
+  "title_en": "-/0/+",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_shoot_type",
+  "title_id": "title_bracket_exposure_shoot_type",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Single Shot Setting",
+  "title_zh": "单拍设置"
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_shoot_type_single",
+  "title_id": "title_bracket_exposure_shoot_type_single",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_shoot_type",
+  "cmd_value": "single",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_shoot_type"
+  ],
+  "title_en": "ONE BY ONE",
+  "title_zh": "逐一"
+ },
+ {
+  "id": "menu_item_id_bracket_exposure_shoot_type_burst",
+  "title_id": "title_bracket_exposure_shoot_type_burst",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_shoot_type",
+  "cmd_value": "burst",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_exposure_shoot_type"
+  ],
+  "title_en": "ONE TAP",
+  "title_zh": "一次轻触"
+ },
+ {
+  "id": "menu_item_id_bracket_focal_shoot_num",
+  "title_id": "title_bracket_focal_shoot_num",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Shot Count",
+  "title_zh": "拍摄张数"
+ },
+ {
+  "id": "menu_item_id_bracket_focal_shoot_num_3",
+  "title_id": "title_bracket_focal_shoot_num_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focal_shoot_num",
+  "cmd_value": "3",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focal_shoot_num"
+  ],
+  "title_en": "3 pic.",
+  "title_zh": "3张照片"
+ },
+ {
+  "id": "menu_item_id_bracket_focal_shoot_num_5",
+  "title_id": "title_bracket_focal_shoot_num_5",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focal_shoot_num",
+  "cmd_value": "5",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focal_shoot_num"
+  ],
+  "title_en": "5 pic.",
+  "title_zh": "5张照片"
+ },
+ {
+  "id": "menu_item_id_bracket_focal_shoot_num_all",
+  "title_id": "title_bracket_focal_shoot_num_all",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focal_shoot_num",
+  "cmd_value": "all",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focal_shoot_num"
+  ],
+  "title_en": "ALL",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step",
+  "title_id": "title_bracket_focus_step",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Step",
+  "title_zh": "调整幅度"
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_1",
+  "title_id": "title_bracket_focus_step_1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "1",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_2",
+  "title_id": "title_bracket_focus_step_2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "2",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+2",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_3",
+  "title_id": "title_bracket_focus_step_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "3",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_4",
+  "title_id": "title_bracket_focus_step_4",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "4",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+4",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_5",
+  "title_id": "title_bracket_focus_step_5",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "5",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+5",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_6",
+  "title_id": "title_bracket_focus_step_6",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "6",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+6",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_7",
+  "title_id": "title_bracket_focus_step_7",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "7",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+7",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_8",
+  "title_id": "title_bracket_focus_step_8",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "8",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+8",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_9",
+  "title_id": "title_bracket_focus_step_9",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "9",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+9",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_step_10",
+  "title_id": "title_bracket_focus_step_10",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_step",
+  "cmd_value": "10",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_step"
+  ],
+  "title_en": "+10",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_shoot_num",
+  "title_id": "title_bracket_focus_shoot_num",
+  "func_type": "sp_embeded_bracket_focus_shoot_num",
+  "min_val": "1",
+  "max_val": "999",
+  "step_val": "1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_shoot_num",
+  "cmd_value": "__value__",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Shot Count",
+  "title_zh": "拍摄张数"
+ },
+ {
+  "id": "menu_item_id_bracket_focus_sequence",
+  "title_id": "title_bracket_focus_sequence",
+  "func_type": "select",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket"
+  ],
+  "title_en": "Sequence",
+  "title_zh": "顺序"
+ },
+ {
+  "id": "menu_item_id_bracket_focus_sequence_center",
+  "title_id": "title_bracket_focus_sequence_center",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_sequence",
+  "cmd_value": "center",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_sequence"
+  ],
+  "title_en": "0/-/+",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_bracket_focus_sequence_asc",
+  "title_id": "title_bracket_focus_sequence_asc",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_focus_sequence",
+  "cmd_value": "asc",
+  "path": [
+   "photosettings",
+   "menu_item_id_bracket",
+   "menu_item_id_bracket_focus_sequence"
+  ],
+  "title_en": "0/+",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_4kcrop",
+  "title_id": "title_4kcrop",
+  "func_type": "select",
+  "path": [
+   "photosettings"
+  ],
+  "title_en": "4K Live Cropping",
+  "title_zh": "4K 实时裁剪"
+ },
+ {
+  "id": "menu_item_id_4kcrop_40",
+  "title_id": "title_4kcrop_40",
+  "cmd_mode": "setsetting",
+  "cmd_type": "4kcrop",
+  "cmd_value": "40",
+  "path": [
+   "photosettings",
+   "menu_item_id_4kcrop"
+  ],
+  "title_en": "40 sec.",
+  "title_zh": "40 秒"
+ },
+ {
+  "id": "menu_item_id_4kcrop_20",
+  "title_id": "title_4kcrop_20",
+  "cmd_mode": "setsetting",
+  "cmd_type": "4kcrop",
+  "cmd_value": "20",
+  "path": [
+   "photosettings",
+   "menu_item_id_4kcrop"
+  ],
+  "title_en": "20 sec.",
+  "title_zh": "20 秒"
+ },
+ {
+  "id": "menu_item_id_4kcrop_off",
+  "title_id": "title_4kcrop_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "4kcrop",
+  "cmd_value": "off",
+  "path": [
+   "photosettings",
+   "menu_item_id_4kcrop"
+  ],
+  "title_en": "Off",
+  "title_zh": "OFF"
+ },
+ {
+  "id": "menu_item_id_tch_shtr",
+  "title_id": "title_tch_shtr",
+  "func_type": "sp_embeded_tch_shtr",
+  "cmd_mode": "setsetting",
+  "cmd_type": "touch_type",
+  "cmd_value": "__value__",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Touch Shutter",
+  "title_zh": "触摸快门"
+ },
+ {
+  "id": "menu_item_id_tch_ae",
+  "title_id": "title_tch_ae",
+  "func_type": "sp_embeded_tch_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "touch_type",
+  "cmd_value": "__value__",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Touch AE",
+  "title_zh": "触摸AE"
+ },
+ {
+  "id": "menu_item_id_f_and_ss",
+  "title_id": "title_f_and_ss",
+  "func_type": "sp_embeded_f_and_ss",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Aperture/Shutter Speed",
+  "title_zh": "光圈/快门速度"
+ },
+ {
+  "id": "menu_item_id_aperture",
+  "title_id": "title_aperture",
+  "func_type": "sp_embeded_aperture",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Aperture",
+  "title_zh": "光圈"
+ },
+ {
+  "id": "menu_item_id_shutter_speed",
+  "title_id": "title_shutter_speed",
+  "func_type": "sp_embeded_shutter_speed",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Shutter Speed",
+  "title_zh": "快门速度"
+ },
+ {
+  "id": "menu_item_id_program_shift",
+  "title_id": "title_program_shift",
+  "func_type": "sp_embeded_program_shift",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Program Shift",
+  "title_zh": "程序切换"
+ },
+ {
+  "id": "menu_item_id_f",
+  "title_id": "title_f",
+  "func_type": "sp_embeded_f",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "F",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_ss",
+  "title_id": "title_ss",
+  "func_type": "sp_embeded_ss",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "SS",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3",
+  "title_id": "title_exposure3",
+  "func_type": "sp_embeded_exposure3",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Exposure Comp.",
+  "title_zh": "曝光补偿"
+ },
+ {
+  "id": "menu_item_id_exposure_m5",
+  "title_id": "title_exposure_m5",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-5",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-5",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m14_3",
+  "title_id": "title_exposure_m14_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-14/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-4 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m13_3",
+  "title_id": "title_exposure_m13_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-13/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-4 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m4",
+  "title_id": "title_exposure_m4",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-4",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-4",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m11_3",
+  "title_id": "title_exposure_m11_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-11/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-3 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m10_3",
+  "title_id": "title_exposure_m10_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-10/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-3 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m3",
+  "title_id": "title_exposure_m3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m8_3",
+  "title_id": "title_exposure_m8_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-8/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-2 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m7_3",
+  "title_id": "title_exposure_m7_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-7/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-2 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m2",
+  "title_id": "title_exposure_m2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-2",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-2",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m5_3",
+  "title_id": "title_exposure_m5_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-5/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-1 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m4_3",
+  "title_id": "title_exposure_m4_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-4/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-1 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m1",
+  "title_id": "title_exposure_m1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-1",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m2_3",
+  "title_id": "title_exposure_m2_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-2/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_m1_3",
+  "title_id": "title_exposure_m1_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "-1/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "-1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_0",
+  "title_id": "title_exposure_0",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "0",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "0",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p1_3",
+  "title_id": "title_exposure_p1_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "1/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p2_3",
+  "title_id": "title_exposure_p2_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "2/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p1",
+  "title_id": "title_exposure_p1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "1",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p4_3",
+  "title_id": "title_exposure_p4_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "4/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+1 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p5_3",
+  "title_id": "title_exposure_p5_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "5/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+1 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p2",
+  "title_id": "title_exposure_p2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "2",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+2",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p7_3",
+  "title_id": "title_exposure_p7_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "7/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+2 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p8_3",
+  "title_id": "title_exposure_p8_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "8/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+2 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p3",
+  "title_id": "title_exposure_p3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p10_3",
+  "title_id": "title_exposure_p10_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "10/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+3 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p11_3",
+  "title_id": "title_exposure_p11_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "11/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+3 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p12_3",
+  "title_id": "title_exposure_p12_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "4",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+4",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p13_3",
+  "title_id": "title_exposure_p13_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "13/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+4 1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p14_3",
+  "title_id": "title_exposure_p14_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "14/3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+4 2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure_p15_3",
+  "title_id": "title_exposure_p15_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "exposure",
+  "cmd_value": "5",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3"
+  ],
+  "title_en": "+5",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step",
+  "title_id": "title_exposure3_step",
+  "func_type": "sp_embeded_exposure3_step",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Step",
+  "title_zh": "调整幅度"
+ },
+ {
+  "id": "menu_item_id_exposure3_step_off",
+  "title_id": "title_exposure3_step_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket",
+  "cmd_value": "off",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "Off",
+  "title_zh": "OFF"
+ },
+ {
+  "id": "menu_item_id_exposure3_step_3shot_1/3ev",
+  "title_id": "title_exposure3_step_3shot_1/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "3shot_1/3ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "3・1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_3shot_2/3ev",
+  "title_id": "title_exposure3_step_3shot_2/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "3shot_2/3ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "3・2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_3shot_1ev",
+  "title_id": "title_exposure3_step_3shot_1ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "3shot_1ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "3・1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_5shot_1/3ev",
+  "title_id": "title_exposure3_step_5shot_1/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "5shot_1/3ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "5・1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_5shot_2/3ev",
+  "title_id": "title_exposure3_step_5shot_2/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "5shot_2/3ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "5・2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_5shot_1ev",
+  "title_id": "title_exposure3_step_5shot_1ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "5shot_1ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "5・1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_7shot_1/3ev",
+  "title_id": "title_exposure3_step_7shot_1/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "7shot_1/3ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "7・1/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_7shot_2/3ev",
+  "title_id": "title_exposure3_step_7shot_2/3ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "7shot_2/3ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "7・2/3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_exposure3_step_7shot_1ev",
+  "title_id": "title_exposure3_step_7shot_1ev",
+  "cmd_mode": "setsetting",
+  "cmd_type": "bracket_exposure_step",
+  "cmd_value": "7shot_1ev",
+  "path": [
+   "qmenu2",
+   "menu_item_id_exposure3_step"
+  ],
+  "title_en": "7・1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_afmode",
+  "title_id": "title_afmode",
+  "func_type": "sp_embeded_afmode",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "AF Mode",
+  "title_zh": "AF 模式"
+ },
+ {
+  "id": "menu_item_id_afmode_facedetection",
+  "title_id": "title_afmode_facedetection",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "facedetection",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode"
+  ],
+  "title_en": "Face/Eye Detection",
+  "title_zh": "人脸/眼睛探测"
+ },
+ {
+  "id": "menu_item_id_afmode_aftracking",
+  "title_id": "title_afmode_aftracking",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "aftracking",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode"
+  ],
+  "title_en": "Tracking",
+  "title_zh": "追踪"
+ },
+ {
+  "id": "menu_item_id_afmode_49area",
+  "title_id": "title_afmode_49area",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "49area",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode"
+  ],
+  "title_en": "49-Area",
+  "title_zh": "49点"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi",
+  "title_id": "title_afmode_custom_multi",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode"
+  ],
+  "title_en": "Custom Multi",
+  "title_zh": "多种自定义设置"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi_horizontal",
+  "title_id": "title_afmode_custom_multi_horizontal",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "cmd_value2": "horizontal",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode",
+   "menu_item_id_afmode_custom_multi"
+  ],
+  "title_en": "Horizontal Pattern",
+  "title_zh": "水平样式"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi_vertical",
+  "title_id": "title_afmode_custom_multi_vertical",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "cmd_value2": "vertical",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode",
+   "menu_item_id_afmode_custom_multi"
+  ],
+  "title_en": "Vertical Pattern",
+  "title_zh": "垂直样式"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi_center",
+  "title_id": "title_afmode_custom_multi_center",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "cmd_value2": "center",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode",
+   "menu_item_id_afmode_custom_multi"
+  ],
+  "title_en": "Central Pattern",
+  "title_zh": "中央样式"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi_custom_1",
+  "title_id": "title_afmode_custom_multi_custom_1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "cmd_value2": "custom_1",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode",
+   "menu_item_id_afmode_custom_multi"
+  ],
+  "title_en": "Custom1",
+  "title_zh": "自定义1"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi_custom_2",
+  "title_id": "title_afmode_custom_multi_custom_2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "cmd_value2": "custom_2",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode",
+   "menu_item_id_afmode_custom_multi"
+  ],
+  "title_en": "Custom2",
+  "title_zh": "自定义2"
+ },
+ {
+  "id": "menu_item_id_afmode_custom_multi_custom_3",
+  "title_id": "title_afmode_custom_multi_custom_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "custom_multi",
+  "cmd_value2": "custom_3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode",
+   "menu_item_id_afmode_custom_multi"
+  ],
+  "title_en": "Custom3",
+  "title_zh": "自定义3"
+ },
+ {
+  "id": "menu_item_id_afmode_1area",
+  "title_id": "title_afmode_1area",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "1area",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode"
+  ],
+  "title_en": "1-Area",
+  "title_zh": "1点"
+ },
+ {
+  "id": "menu_item_id_afmode_pinpoint",
+  "title_id": "title_afmode_pinpoint",
+  "cmd_mode": "setsetting",
+  "cmd_type": "afmode",
+  "cmd_value": "pinpoint",
+  "path": [
+   "qmenu2",
+   "menu_item_id_afmode"
+  ],
+  "title_en": "Pinpoint",
+  "title_zh": "精确定点"
+ },
+ {
+  "id": "menu_item_id_sensitivity",
+  "title_id": "title_sensitivity",
+  "func_type": "sp_embeded_sensitivity",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Sensitivity",
+  "title_zh": "感光度"
+ },
+ {
+  "id": "menu_item_id_sensitivity_auto",
+  "title_id": "title_sensitivity_auto",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "auto",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "i.Auto",
+  "title_zh": "i.AUTO"
+ },
+ {
+  "id": "menu_item_id_sensitivity_i_iso",
+  "title_id": "title_sensitivity_i_iso",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "i_iso",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "i.ISO",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_L100",
+  "title_id": "title_sensitivity_L100",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "100",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "L.100",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_L125",
+  "title_id": "title_sensitivity_L125",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "125",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "L.125",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_L160",
+  "title_id": "title_sensitivity_L160",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "160",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "L.160",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_200",
+  "title_id": "title_sensitivity_200",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "200",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "200",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_250",
+  "title_id": "title_sensitivity_250",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "250",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "250",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_320",
+  "title_id": "title_sensitivity_320",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "320",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "320",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_400",
+  "title_id": "title_sensitivity_400",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "400",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "400",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_500",
+  "title_id": "title_sensitivity_500",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "500",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "500",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_640",
+  "title_id": "title_sensitivity_640",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "640",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "640",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_800",
+  "title_id": "title_sensitivity_800",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "800",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "800",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_1000",
+  "title_id": "title_sensitivity_1000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "1000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "1000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_1250",
+  "title_id": "title_sensitivity_1250",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "1250",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "1250",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_1600",
+  "title_id": "title_sensitivity_1600",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "1600",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "1600",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_2000",
+  "title_id": "title_sensitivity_2000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "2000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "2000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_2500",
+  "title_id": "title_sensitivity_2500",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "2500",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "2500",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_3200",
+  "title_id": "title_sensitivity_3200",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "3200",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "3200",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_4000",
+  "title_id": "title_sensitivity_4000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "4000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "4000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_5000",
+  "title_id": "title_sensitivity_5000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "5000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "5000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_6400",
+  "title_id": "title_sensitivity_6400",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "6400",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "6400",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_8000",
+  "title_id": "title_sensitivity_8000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "8000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "8000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_10000",
+  "title_id": "title_sensitivity_10000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "10000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "10000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_12800",
+  "title_id": "title_sensitivity_12800",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "12800",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "12800",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_16000",
+  "title_id": "title_sensitivity_16000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "16000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "16000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_20000",
+  "title_id": "title_sensitivity_20000",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "20000",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "20000",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_sensitivity_25600",
+  "title_id": "title_sensitivity_25600",
+  "cmd_mode": "setsetting",
+  "cmd_type": "iso",
+  "cmd_value": "25600",
+  "path": [
+   "qmenu2",
+   "menu_item_id_sensitivity"
+  ],
+  "title_en": "25600",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_whitebalance",
+  "title_id": "title_whitebalance",
+  "func_type": "sp_embeded_whitebalance",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "White Balance",
+  "title_zh": "白平衡"
+ },
+ {
+  "id": "menu_item_id_whitebalance_auto",
+  "title_id": "title_whitebalance_auto",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "auto",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Auto White Balance",
+  "title_zh": "自动白平衡"
+ },
+ {
+  "id": "menu_item_id_whitebalance_auto_cool",
+  "title_id": "title_whitebalance_auto_cool",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "auto_cool",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "AWB(Cool)",
+  "title_zh": "AWB（冷色）"
+ },
+ {
+  "id": "menu_item_id_whitebalance_auto_warm",
+  "title_id": "title_whitebalance_auto_warm",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "auto_warm",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "AWB(Warm)",
+  "title_zh": "AWB（暖色）"
+ },
+ {
+  "id": "menu_item_id_whitebalance_daylight",
+  "title_id": "title_whitebalance_daylight",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "daylight",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Daylight",
+  "title_zh": "晴天"
+ },
+ {
+  "id": "menu_item_id_whitebalance_cloudy",
+  "title_id": "title_whitebalance_cloudy",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "cloudy",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Cloudy",
+  "title_zh": "阴天"
+ },
+ {
+  "id": "menu_item_id_whitebalance_shade",
+  "title_id": "title_whitebalance_shade",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "shade",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Shade",
+  "title_zh": "阴影"
+ },
+ {
+  "id": "menu_item_id_whitebalance_halogen",
+  "title_id": "title_whitebalance_halogen",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "halogen",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Incandescent",
+  "title_zh": "白炽灯"
+ },
+ {
+  "id": "menu_item_id_whitebalance_flash",
+  "title_id": "title_whitebalance_flash",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "flash",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Flash",
+  "title_zh": "闪光"
+ },
+ {
+  "id": "menu_item_id_whitebalance_white_set1",
+  "title_id": "title_whitebalance_white_set1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "white_set1",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "White Set 1",
+  "title_zh": "白色设置 1"
+ },
+ {
+  "id": "menu_item_id_whitebalance_white_set2",
+  "title_id": "title_whitebalance_white_set2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "white_set2",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "White Set 2",
+  "title_zh": "白色设置 2"
+ },
+ {
+  "id": "menu_item_id_whitebalance_white_set3",
+  "title_id": "title_whitebalance_white_set3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "white_set3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "White Set 3",
+  "title_zh": "白色设置 3"
+ },
+ {
+  "id": "menu_item_id_whitebalance_white_set4",
+  "title_id": "title_whitebalance_white_set4",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "white_set4",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "White Set 4",
+  "title_zh": "白色设置 4"
+ },
+ {
+  "id": "menu_item_id_whitebalance_color_temp1",
+  "title_id": "title_whitebalance_color_temp1",
+  "min_val": "2500",
+  "max_val": "10000",
+  "step_val": "100",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "color_temp1",
+  "cmd_value2": "__value__",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Color Temperature 1",
+  "title_zh": "色温 1"
+ },
+ {
+  "id": "menu_item_id_whitebalance_color_temp2",
+  "title_id": "title_whitebalance_color_temp2",
+  "min_val": "2500",
+  "max_val": "10000",
+  "step_val": "100",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "color_temp2",
+  "cmd_value2": "__value__",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Color Temperature 2",
+  "title_zh": "色温 2"
+ },
+ {
+  "id": "menu_item_id_whitebalance_color_temp3",
+  "title_id": "title_whitebalance_color_temp3",
+  "min_val": "2500",
+  "max_val": "10000",
+  "step_val": "100",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "color_temp3",
+  "cmd_value2": "__value__",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Color Temperature 3",
+  "title_zh": "色温 3"
+ },
+ {
+  "id": "menu_item_id_whitebalance_color_temp4",
+  "title_id": "title_whitebalance_color_temp4",
+  "min_val": "2500",
+  "max_val": "10000",
+  "step_val": "100",
+  "cmd_mode": "setsetting",
+  "cmd_type": "whitebalance",
+  "cmd_value": "color_temp4",
+  "cmd_value2": "__value__",
+  "path": [
+   "qmenu2",
+   "menu_item_id_whitebalance"
+  ],
+  "title_en": "Color Temperature 4",
+  "title_zh": "色温 4"
+ },
+ {
+  "id": "menu_item_id_drivemode",
+  "title_id": "title_drivemode",
+  "func_type": "sp_embeded_drivemode",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Drive Mode",
+  "title_zh": "驱动模式"
+ },
+ {
+  "id": "menu_item_id_drivemode_1shoot",
+  "title_id": "title_1shoot",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "normal",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "Single",
+  "title_zh": "单张"
+ },
+ {
+  "id": "menu_item_id_drivemode_burst",
+  "title_id": "title_burst",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "Burst Shooting",
+  "title_zh": "连拍"
+ },
+ {
+  "id": "menu_item_id_drivemode_burst_h",
+  "title_id": "title_burst_h",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "cmd_value2": "h",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_burst"
+  ],
+  "title_en": "H",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_drivemode_burst_m",
+  "title_id": "title_burst_m",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "cmd_value2": "m",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_burst"
+  ],
+  "title_en": "M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_drivemode_burst_l",
+  "title_id": "title_burst_l",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "cmd_value2": "l",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_burst"
+  ],
+  "title_en": "L",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_drivemode_4kphoto",
+  "title_id": "title_4k_photo",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "4K PHOTO",
+  "title_zh": "4K照片"
+ },
+ {
+  "id": "menu_item_id_drivemode_4kphoto_burst",
+  "title_id": "title_4kphoto_burst",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "cmd_value2": "burst",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_4kphoto"
+  ],
+  "title_en": "4K Burst",
+  "title_zh": "4K 连拍"
+ },
+ {
+  "id": "menu_item_id_drivemode_4kphoto_start_stop",
+  "title_id": "title_4kphoto_start_stop",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "cmd_value2": "start_stop",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_4kphoto"
+  ],
+  "title_en": "4K Burst(S/S)",
+  "title_zh": "4K 连拍(S/S)"
+ },
+ {
+  "id": "menu_item_id_drivemode_4kphoto_pre_burst",
+  "title_id": "title_4kphoto_pre_burst",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "cmd_value2": "pre_burst",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_4kphoto"
+  ],
+  "title_en": "4K Pre-Burst",
+  "title_zh": "4K 快门前连拍"
+ },
+ {
+  "id": "menu_item_id_drivemode_focusselect",
+  "title_id": "title_focus_select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "focusselect",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "Post Focus",
+  "title_zh": "后对焦"
+ },
+ {
+  "id": "menu_item_id_drivemode_selftimer",
+  "title_id": "title_selftimer",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "Self Timer",
+  "title_zh": "自拍定时器"
+ },
+ {
+  "id": "menu_item_id_drivemode_selftimer_10sec",
+  "title_id": "title_selftimer_10sec",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "cmd_value2": "10sec",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_selftimer"
+  ],
+  "title_en": "10sec.",
+  "title_zh": "10秒钟"
+ },
+ {
+  "id": "menu_item_id_drivemode_selftimer_10sec3shot",
+  "title_id": "title_selftimer_10sec3shot",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "cmd_value2": "10sec3shot",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_selftimer"
+  ],
+  "title_en": "10s / 3pictures",
+  "title_zh": "10秒/3张"
+ },
+ {
+  "id": "menu_item_id_drivemode_selftimer_2sec",
+  "title_id": "title_selftimer_2sec",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "cmd_value2": "2sec",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_selftimer"
+  ],
+  "title_en": "2sec.",
+  "title_zh": "2秒钟"
+ },
+ {
+  "id": "menu_item_id_drivemode_stopmotion_interval",
+  "title_id": "title_stopmotion_interval",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "stopmotion_interval",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "Time Lapse/Animation",
+  "title_zh": "定时拍摄/动画"
+ },
+ {
+  "id": "menu_item_id_drivemode_stopmotion_interval_interval",
+  "title_id": "title_stopmotion_interval_interval",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "stopmotion_interval",
+  "cmd_value2": "interval",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_stopmotion_interval"
+  ],
+  "title_en": "Time Lapse Shot",
+  "title_zh": "定时拍摄"
+ },
+ {
+  "id": "menu_item_id_drivemode_stopmotion_interval_stop_motion",
+  "title_id": "title_stopmotion_interval_stop_motion",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "stopmotion_interval",
+  "cmd_value2": "stop_motion",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode",
+   "menu_item_id_drivemode_stopmotion_interval"
+  ],
+  "title_en": "Animation",
+  "title_zh": "动画"
+ },
+ {
+  "id": "menu_item_id_drivemode_drvmod_off",
+  "title_id": "title_drvmod_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "normal",
+  "path": [
+   "qmenu2",
+   "menu_item_id_drivemode"
+  ],
+  "title_en": "Drive Mode Off",
+  "title_zh": "驱动模式关闭"
+ },
+ {
+  "id": "menu_item_id_1shoot",
+  "title_id": "title_1shoot",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "normal",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Single",
+  "title_zh": "单张"
+ },
+ {
+  "id": "menu_item_id_burst",
+  "title_id": "title_burst",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Burst Shooting",
+  "title_zh": "连拍"
+ },
+ {
+  "id": "menu_item_id_burst_h",
+  "title_id": "title_burst_h",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "cmd_value2": "h",
+  "path": [
+   "qmenu2",
+   "menu_item_id_burst"
+  ],
+  "title_en": "H",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_burst_m",
+  "title_id": "title_burst_m",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "cmd_value2": "m",
+  "path": [
+   "qmenu2",
+   "menu_item_id_burst"
+  ],
+  "title_en": "M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_burst_l",
+  "title_id": "title_burst_l",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "burst",
+  "cmd_value2": "l",
+  "path": [
+   "qmenu2",
+   "menu_item_id_burst"
+  ],
+  "title_en": "L",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_4kphoto",
+  "title_id": "title_4k_photo",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "4K PHOTO",
+  "title_zh": "4K照片"
+ },
+ {
+  "id": "menu_item_id_4kphoto_burst",
+  "title_id": "title_4kphoto_burst",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "cmd_value2": "burst",
+  "path": [
+   "qmenu2",
+   "menu_item_id_4kphoto"
+  ],
+  "title_en": "4K Burst",
+  "title_zh": "4K 连拍"
+ },
+ {
+  "id": "menu_item_id_4kphoto_start_stop",
+  "title_id": "title_4kphoto_start_stop",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "cmd_value2": "start_stop",
+  "path": [
+   "qmenu2",
+   "menu_item_id_4kphoto"
+  ],
+  "title_en": "4K Burst(S/S)",
+  "title_zh": "4K 连拍(S/S)"
+ },
+ {
+  "id": "menu_item_id_4kphoto_pre_burst",
+  "title_id": "title_4kphoto_pre_burst",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "4k_photo",
+  "cmd_value2": "pre_burst",
+  "path": [
+   "qmenu2",
+   "menu_item_id_4kphoto"
+  ],
+  "title_en": "4K Pre-Burst",
+  "title_zh": "4K 快门前连拍"
+ },
+ {
+  "id": "menu_item_id_focusselect",
+  "title_id": "title_focus_select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "focusselect",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Post Focus",
+  "title_zh": "后对焦"
+ },
+ {
+  "id": "menu_item_id_selftimer",
+  "title_id": "title_selftimer",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Self Timer",
+  "title_zh": "自拍定时器"
+ },
+ {
+  "id": "menu_item_id_selftimer_10sec",
+  "title_id": "title_selftimer_10sec",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "cmd_value2": "10sec",
+  "path": [
+   "qmenu2",
+   "menu_item_id_selftimer"
+  ],
+  "title_en": "10sec.",
+  "title_zh": "10秒钟"
+ },
+ {
+  "id": "menu_item_id_selftimer_10sec3shot",
+  "title_id": "title_selftimer_10sec3shot",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "cmd_value2": "10sec3shot",
+  "path": [
+   "qmenu2",
+   "menu_item_id_selftimer"
+  ],
+  "title_en": "10s / 3pictures",
+  "title_zh": "10秒/3张"
+ },
+ {
+  "id": "menu_item_id_selftimer_2sec",
+  "title_id": "title_selftimer_2sec",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "selftimer",
+  "cmd_value2": "2sec",
+  "path": [
+   "qmenu2",
+   "menu_item_id_selftimer"
+  ],
+  "title_en": "2sec.",
+  "title_zh": "2秒钟"
+ },
+ {
+  "id": "menu_item_id_stopmotion_interval",
+  "title_id": "title_stopmotion_interval",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "stopmotion_interval",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Time Lapse/Animation",
+  "title_zh": "定时拍摄/动画"
+ },
+ {
+  "id": "menu_item_id_stopmotion_interval_interval",
+  "title_id": "title_stopmotion_interval_interval",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "stopmotion_interval",
+  "cmd_value2": "interval",
+  "path": [
+   "qmenu2",
+   "menu_item_id_stopmotion_interval"
+  ],
+  "title_en": "Time Lapse Shot",
+  "title_zh": "定时拍摄"
+ },
+ {
+  "id": "menu_item_id_stopmotion_interval_stop_motion",
+  "title_id": "title_stopmotion_interval_stop_motion",
+  "cmd_mode": "setsetting",
+  "cmd_type": "drivemode",
+  "cmd_value": "stopmotion_interval",
+  "cmd_value2": "stop_motion",
+  "path": [
+   "qmenu2",
+   "menu_item_id_stopmotion_interval"
+  ],
+  "title_en": "Animation",
+  "title_zh": "动画"
+ },
+ {
+  "id": "menu_item_id_recmode",
+  "title_id": "title_recmode",
+  "func_type": "sp_embeded_recmode",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Rec Mode",
+  "title_zh": "拍摄模式"
+ },
+ {
+  "id": "menu_item_id_recmode_program_ae",
+  "title_id": "title_recmode_program_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "program_ae",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "P",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_aperture_ae",
+  "title_id": "title_recmode_aperture_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "aperture_ae",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "A",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_shutter_ae",
+  "title_id": "title_recmode_shutter_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "shutter_ae",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "S",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_manual_exposure",
+  "title_id": "title_recmode_manual_exposure",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "manual_exposure",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_creative_movie",
+  "title_id": "title_recmode_creative_movie",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "creative_movie",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "Creative Video",
+  "title_zh": "创意视频"
+ },
+ {
+  "id": "menu_item_id_creative_movie_program_ae",
+  "title_id": "title_creative_movie_program_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "creative_movie",
+  "cmd_value2": "program_ae",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_creative_movie"
+  ],
+  "title_en": "P",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_creative_movie_aperture_ae",
+  "title_id": "title_creative_movie_aperture_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "creative_movie",
+  "cmd_value2": "aperture_ae",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_creative_movie"
+  ],
+  "title_en": "A",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_creative_movie_shutter_ae",
+  "title_id": "title_creative_movie_shutter_ae",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "creative_movie",
+  "cmd_value2": "shutter_ae",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_creative_movie"
+  ],
+  "title_en": "S",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_creative_movie_manual_exposure",
+  "title_id": "title_creative_movie_manual_exposure",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "creative_movie",
+  "cmd_value2": "manual_exposure",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_creative_movie"
+  ],
+  "title_en": "M",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_c1",
+  "title_id": "title_recmode_c1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "c1",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "C1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_c2",
+  "title_id": "title_recmode_c2",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "c2",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "C2",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_c2_c2_1",
+  "title_id": "title_c2_c2_1",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "c2",
+  "cmd_value2": "c2_1",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_c2"
+  ],
+  "title_en": "C2-1",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_c2_c2_2",
+  "title_id": "title_c2_c2_2",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "c2",
+  "cmd_value2": "c2_2",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_c2"
+  ],
+  "title_en": "C2-2",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_c2_c2_3",
+  "title_id": "title_c2_c2_3",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "c2",
+  "cmd_value2": "c2_3",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_c2"
+  ],
+  "title_en": "C2-3",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_recmode_scene_guide",
+  "title_id": "title_recmode_scene_guide",
+  "func_type": "sp_embeded_scn_gid",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "scene_guide",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "Scene Guide",
+  "title_zh": "场景指南"
+ },
+ {
+  "id": "menu_item_id_recmode_creative_ctrl",
+  "title_id": "title_recmode_creative_ctrl",
+  "func_type": "sp_embeded_crtv_ctrl",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "creative_ctrl",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "Creative Control",
+  "title_zh": "创意控制"
+ },
+ {
+  "id": "menu_item_id_recmode_ia",
+  "title_id": "title_recmode_ia",
+  "func_type": "select",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "ia",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode"
+  ],
+  "title_en": "iA",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_ia_ia",
+  "title_id": "title_ia_ia",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "ia",
+  "cmd_value2": "ia",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_ia"
+  ],
+  "title_en": "iA",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_ia_iaplus",
+  "title_id": "title_ia_iaplus",
+  "cmd_mode": "setsetting",
+  "cmd_type": "recmode",
+  "cmd_value": "ia",
+  "cmd_value2": "iaplus",
+  "path": [
+   "qmenu2",
+   "menu_item_id_recmode",
+   "menu_item_id_recmode_ia"
+  ],
+  "title_en": "iA+",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_focusmode",
+  "title_id": "title_focusmode",
+  "func_type": "select",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Focus Mode",
+  "title_zh": "聚焦模式"
+ },
+ {
+  "id": "menu_item_id_focusmode_afs",
+  "title_id": "title_focusmode_afs",
+  "cmd_mode": "setsetting",
+  "cmd_type": "focusmode",
+  "cmd_value": "afs",
+  "path": [
+   "qmenu2",
+   "menu_item_id_focusmode"
+  ],
+  "title_en": "AFS",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_focusmode_aff",
+  "title_id": "title_focusmode_aff",
+  "cmd_mode": "setsetting",
+  "cmd_type": "focusmode",
+  "cmd_value": "aff",
+  "path": [
+   "qmenu2",
+   "menu_item_id_focusmode"
+  ],
+  "title_en": "AFF",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_focusmode_afc",
+  "title_id": "title_focusmode_afc",
+  "cmd_mode": "setsetting",
+  "cmd_type": "focusmode",
+  "cmd_value": "afc",
+  "path": [
+   "qmenu2",
+   "menu_item_id_focusmode"
+  ],
+  "title_en": "AFC",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_focusmode_mf",
+  "title_id": "title_focusmode_mf",
+  "cmd_mode": "setsetting",
+  "cmd_type": "focusmode",
+  "cmd_value": "mf",
+  "path": [
+   "qmenu2",
+   "menu_item_id_focusmode"
+  ],
+  "title_en": "MF",
+  "title_zh": ""
+ },
+ {
+  "id": "menu_item_id_peaking",
+  "title_id": "title_peaking",
+  "func_type": "sp_embeded_peaking",
+  "path": [
+   "qmenu2"
+  ],
+  "title_en": "Peaking",
+  "title_zh": "峰值"
+ },
+ {
+  "id": "menu_item_id_peaking_off",
+  "title_id": "title_peaking_off",
+  "cmd_mode": "setsetting",
+  "cmd_type": "peaking",
+  "cmd_value": "off",
+  "path": [
+   "qmenu2",
+   "menu_item_id_peaking"
+  ],
+  "title_en": "Off",
+  "title_zh": "OFF"
+ },
+ {
+  "id": "menu_item_id_peaking_low",
+  "title_id": "title_peaking_low",
+  "cmd_mode": "setsetting",
+  "cmd_type": "peaking",
+  "cmd_value": "low",
+  "path": [
+   "qmenu2",
+   "menu_item_id_peaking"
+  ],
+  "title_en": "Low",
+  "title_zh": "弱"
+ },
+ {
+  "id": "menu_item_id_peaking_high",
+  "title_id": "title_peaking_high",
+  "cmd_mode": "setsetting",
+  "cmd_type": "peaking",
+  "cmd_value": "high",
+  "path": [
+   "qmenu2",
+   "menu_item_id_peaking"
+  ],
+  "title_en": "High",
+  "title_zh": "强"
+ }
+]

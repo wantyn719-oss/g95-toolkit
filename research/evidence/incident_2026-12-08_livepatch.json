@@ -1,0 +1,15 @@
+{
+  "ts": "2026-12-08",
+  "event": "live RAM patch of second key-scan call site crashed/lost USB",
+  "target_pa": "0x83F78EF6",
+  "original": "77 f1 84 fe (bl 0x840F0C02)",
+  "intended": "47 f0 83 d8 (bl 0x847C0001 bridge)",
+  "writes_done": [
+    "0x9C 0x83F78EF6 <- 0xF047 (succeeded?)",
+    "0x9C 0x83F78EF8 <- 0xD883 -> USB I/O error"
+  ],
+  "result": "camera did NOT crash: it left service mode and entered normal mode (user confirmed: menu lost the service-mode lines). USB 04da:2370 disappeared because service mode ended.",
+  "lesson": "the 0x83F78EF6 call site belongs to the service-mode control path; live halfword patching of it toggled the mode. Normal-mode key handling is elsewhere.",
+  "recovery": "battery pull 5-10 s clears the half-patched RAM instruction; flash untouched. Camera is alive in normal mode.",
+  "next": "find G95's card-mount/media-task hook (GX80 0x1A7EE0 analog); build a new base and flash only with explicit user authorization. Do not live-patch hot instructions."
+}

@@ -1,0 +1,53 @@
+{
+  "ts": "2026-12-07",
+  "probe": "probe20",
+  "stage": "35b-1e",
+  "purpose": "read A:\\G95T.TXT into the firmware updater's low buffer 0x0639A140 and copy it out",
+  "image": "archive/probes/probe20/G95__V13.bin",
+  "image_sha256": "55432b0d3c79653e4bb8f6861c7aa912b5d3d2a734fb93b15a619a41f93d211e",
+  "ram_payload_phys": "0x847C0800",
+  "ram_payload_sha256_16": "33c85cef46db2335",
+  "test_file": {
+    "card_path": "F:/G95T.TXT",
+    "size": 32,
+    "sha256": "24d0df53816cbc7df24ffe380372664fc4a9e0021c6b4fe21e1a40031cd845ad",
+    "content": "G95TEST0123456789ABCDEFGHIJKLMNO"
+  },
+  "slots": {
+    "0x847C0100": "0x47393550 magic1 loader ran",
+    "0x847C0108": "0x47393552 magic3 payload ran",
+    "0x847C0110": "0x00000000 open-for-read rc",
+    "0x847C0114": "0x00000000 fs_write/read rc",
+    "0x847C011C": "0x00000020 bytes read",
+    "0x847C0124": "0x18DCD3D8 parse drive out",
+    "0x847C0128": "0x847C0982 parse rel out -> \\G95T.TXT",
+    "0x847C012C": "0x18DCD3D8 registry[0] @ 0x05EC78C4",
+    "0x847C0130": "0x00000000 registry[1] @ 0x05EC78C8",
+    "0x847C0134": "0x00000000 fs_getsize rc",
+    "0x847C0138": "0x00000000 parse rc",
+    "0x847C013C": "0x00000000 close rc",
+    "0x847C0144": "0x47393553 magic4 copy done",
+    "0x847C0150": "0x00000020 file size lo",
+    "0x847C0154": "0x00000000 file size hi"
+  },
+  "buffers": {
+    "0x847C0A40 low-path copy": "G95TEST0123456789ABCDEFGHIJKLMNO",
+    "0x847C0A00 high DMA buffer": "all zero (control: DMA path does not land)"
+  },
+  "verdict": "PASS",
+  "verified_recipe": [
+    "fs_parse_path(path, &drive, &rel) 0x437F534",
+    "open-for-read(r0=drive, &handle, rel, 2, [sp]=2, [sp+4]=0) 0x42E8268",
+    "fs_getsize(handle, &size64) 0x42E93F2",
+    "fs_write/read(handle, low_buf<0x10000000, len, &count, 0, 0) 0x42E8490",
+    "copy with CPU ldr/str to execution area",
+    "close(handle, 0) 0x42E839E",
+    "full cache refresh 0x43C285E then jump"
+  ],
+  "camera_state": "boots normally; flash unchanged (probe15 image); RAM payload dies on power loss",
+  "open_items": [
+    "low buffer capacity beyond 32 bytes unverified",
+    "sequential read offset advance unverified",
+    "high-address DMA buffer delivery unexplained"
+  ]
+}

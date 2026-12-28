@@ -1,0 +1,23 @@
+{
+  "ts": "2026-12-08",
+  "stage": "36b",
+  "item": "loader v2 hardware verification via RAM payload",
+  "image": "archive/probes/loader_v2/G95__V13.bin",
+  "image_sha256": "3dc7adccfb33014ad8ba5575e271afff2d78f7af4c86595b585a6cec5a9c28d9",
+  "plugin_sha256": "a56850e2f4b2c4010a4069f41882ed077c92f41489baf434808fe3e79c7ae67c",
+  "readback": {
+    "guard_0x847C0E00": "0x600D0000 (loaded, flags=0 always-reload)",
+    "magic3_0x847C0108": "0x47393552",
+    "open_rc_0x847C0110": "0",
+    "read_rc_0x847C0114": "0",
+    "getsize_rc_0x847C0134": "0",
+    "parse_rc_0x847C0138": "0",
+    "close_rc_0x847C013C": "0",
+    "plugin_ret_0x847C0144": "7",
+    "plugin_magic_0x847C0D00": "0x47393557",
+    "dest_0x847D0000": "54 bytes == G95LDR.BIN with CRC field zeroed"
+  },
+  "verdict": "PASS — guard, header validation, CRC32 and plugin execution all work on hardware",
+  "camera_state": "normal, base still probe24 (no flash this run)",
+  "next": "flash the loader_v2 base (same payload) after explicit authorization"
+}

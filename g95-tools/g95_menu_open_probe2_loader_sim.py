@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Full-chain Unicorn check: real payload + menu-open probe v2."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import struct
+import sys
+
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_PROT_ALL, UC_HOOK_CODE
+from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
+                               UC_ARM_REG_R3, UC_ARM_REG_LR, UC_ARM_REG_SP,
+                               UC_ARM_REG_PC)
+
+BASE = (r"C:/g95/"
+        r"")
+sys.path.insert(0, os.path.join(BASE, "g95-tools"))
+import g95_addr as A                                              # noqa: E402
+import g95_menu_open_probe2_build as B                             # noqa: E402
+import lumix_aes5 as aes                                         # noqa: E402
+import lumix_upd as upd                                          # noqa: E402
+
+ACTIVE_BASE = os.path.join(BASE, "artifacts/base/postboot1_probe/G95__V13.bin")
+KEY = os.path.join(BASE, "g95-tools/g95_key.txt")
+PLUGIN = B.OUT
+PAYLOAD_VA = 0x847C0800
+PAYLOAD_FILE_OFF = 0x940800
+GUARD = 0x847C0E00
+UI_CALLEE = 0x841F3850
+A_HANDLE = 0x05EC78C4
+PATH_PLUGIN = b"A:\\G95LDR.BIN\x00"
+PATH_ACT = B.PATH_ACT.rstrip(b"\x00").decode("latin1")
+
+FS_PARSE = A.program_link_to_runtime(0x0437F534)
+FS_OPEN = A.program_link_to_runtime(0x042E8268)
+FS_GETSIZE = A.program_link_to_runtime(0x042E93F2)
+FS_READ = A.program_link_to_runtime(0x042E8490)
+FS_WRITE = A.program_link_to_runtime(0x042E8552)
+FS_CLOSE = A.program_link_to_runtime(0x042E839E)
+FS_FLUSH = A.program_link_to_runtime(0x043C285E)
+DCACHE = A.program_link_to_runtime(0x044CAF3C)
+DCACHE_CLEAN = A.program_link_to_runtime(0x044CAFFC)
+ICACHE = A.program_link_to_runtime(0x044CB110)
+
+SENT1 = 0x90000010
+SENT2 = 0x90000020
+STACK = 0x90000800
+
+REP = json.load(open(B.REPORT, encoding="utf-8"))
+NEW_A = int(REP["menu_new_a"], 16)
+NEW_B = int(REP["menu_new_b"], 16)
+NEW_C = int(REP["menu_new_c"], 16)
+
+
+def cstr(uc, addr: int) -> str:
+    out = bytearray()
+    for _ in range(64):
+        b = uc.mem_read(addr, 1)[0]
+        if b == 0:
+            break
+        out.append(b)
+        addr += 1
+    return out.decode("latin1")
+
+
+def ret(uc):
+    uc.reg_write(UC_ARM_REG_PC, (uc.reg_read(UC_ARM_REG_LR) | 1))
+
+
+def arm_bx_lr(addr: int) -> bytes:
+    return B.S.assemble_arm("bx lr", addr, "arm bx lr")
+
+
+def load_active_payload() -> bytes:
+    base = open(ACTIVE_BASE, "rb").read()
+    rep = upd.parse(base)
+    key = bytes.fromhex(open(KEY, encoding="utf-8").read().strip())
+    c = next(x for x in rep["components"] if x["name"] == "program")
+    plain = aes.decode_cbc(base[c["offset"]:c["offset"] + c["size"]],
+                           bytes.fromhex(c["iv"]), key)
+    payload = plain[PAYLOAD_FILE_OFF:PAYLOAD_FILE_OFF + 0x400]
+    assert payload[0x380:0x380 + len(PATH_PLUGIN)] == PATH_PLUGIN
+    return payload
+
+
+def make_uc(payload: bytes, plugin: bytes):
+    uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
+    for base, size in ((0x84000000, 0x100000), (0x84100000, 0x100000),
+                       (0x84200000, 0x200000),
+                       (0x847C0000, 0x30000), (0x847F0000, 0x10000),
+                       (0x06390000, 0x10000),
+                       (0x05EC0000, 0x10000), (0x90000000, 0x1000)):
+        uc.mem_map(base, size, UC_PROT_ALL)
+    uc.mem_write(PAYLOAD_VA, payload)
+    uc.mem_write(A_HANDLE, struct.pack("<I", 1))
+    uc.mem_write(GUARD, b"\x00\x00\x00\x00")
+    for addr, word in ((B.MENU_SITE_A, B.MENU_A_ORIG),
+                       (B.MENU_SITE_B, B.MENU_B_ORIG),
+                       (B.MENU_SITE_C, B.MENU_C_ORIG),
+                       (B.EVENT_HOOK, B.EVENT_OLD_WORDS[1]),
+                       (B.LIVE_HOOK, B.LIVE_STALE_WORD),
+                       (B.STILL_HOOK, B.STILL_STALE_WORD),
+                       (B.UI_HOOK, B.UI_STALE_WORDS[0])):
+        uc.mem_write(addr, struct.pack("<I", word))
+    uc.mem_write(B.MENU_TARGET, b"\x70\x47")
+    seen = {}
+
+    def rec(uc, addr, size, _):
+        seen["mode"] = uc.reg_read(UC_ARM_REG_R0)
+    uc.hook_add(UC_HOOK_CODE, rec, begin=B.MENU_TARGET, end=B.MENU_TARGET)
+
+    patch = B.S.assemble(["ldr r3, [pc, #0x368]", "blx r3", "nop", "nop", "nop"],
+                         PAYLOAD_VA + 6, "ui patch")
+    uc.mem_write(PAYLOAD_VA + 6, patch)
+    uc.mem_write(PAYLOAD_VA + 0x370, struct.pack("<I", UI_CALLEE | 1))
+    uc.mem_write(UI_CALLEE, B.S.assemble(["movw r0, #0x1234", "bx lr"],
+                                         UI_CALLEE, "ui callee"))
+    for addr in (DCACHE, DCACHE_CLEAN, ICACHE):
+        uc.mem_write(addr, arm_bx_lr(addr))
+
+    state = {"files": {"A:\\G95LDR.BIN": plugin}, "handles": {}, "cur": "",
+             "log": bytearray()}
+
+    def fs_parse(uc, addr, size, _):
+        state["cur"] = cstr(uc, uc.reg_read(UC_ARM_REG_R0))
+        uc.mem_write(uc.reg_read(UC_ARM_REG_R1), b"\0\0\0\0")
+        uc.mem_write(uc.reg_read(UC_ARM_REG_R2), b"\0\0\0\0")
+        uc.reg_write(UC_ARM_REG_R0, 0)
+        ret(uc)
+
+    def fs_open(uc, addr, size, _):
+        mode = uc.reg_read(UC_ARM_REG_R3)
+        path = state["cur"]
+        if mode == 2 and path in state["files"]:
+            h = len(state["handles"]) + 1
+            state["handles"][h] = {"path": path, "pos": 0, "log": False}
+            uc.mem_write(uc.reg_read(UC_ARM_REG_R1), struct.pack("<I", h))
+            uc.reg_write(UC_ARM_REG_R0, 0)
+        elif mode == 1 and path == PATH_ACT:
+            h = len(state["handles"]) + 1
+            state["handles"][h] = {"path": path, "pos": 0, "log": True}
+            state["log"] = bytearray()
+            uc.mem_write(uc.reg_read(UC_ARM_REG_R1), struct.pack("<I", h))
+            uc.reg_write(UC_ARM_REG_R0, 0)
+        else:
+            uc.reg_write(UC_ARM_REG_R0, 1)
+        ret(uc)
+
+    def fs_getsize(uc, addr, size, _):
+        h = uc.reg_read(UC_ARM_REG_R0)
+        ent = state["handles"].get(h)
+        n = len(state["files"][ent["path"]]) if ent and not ent["log"] else 0
+        uc.mem_write(uc.reg_read(UC_ARM_REG_R1), struct.pack("<II", n, 0))
+        uc.reg_write(UC_ARM_REG_R0, 0)
+        ret(uc)
+
+    def fs_read(uc, addr, size, _):
+        h = uc.reg_read(UC_ARM_REG_R0)
+        ent = state["handles"].get(h)
+        if not ent or ent["log"]:
+            uc.reg_write(UC_ARM_REG_R0, 1)
+            ret(uc)
+            return
+        data = state["files"][ent["path"]]
+        n = min(uc.reg_read(UC_ARM_REG_R2), len(data) - ent["pos"])
+        uc.mem_write(uc.reg_read(UC_ARM_REG_R1), data[ent["pos"]:ent["pos"] + n])
+        uc.mem_write(uc.reg_read(UC_ARM_REG_R3), struct.pack("<I", n))
+        ent["pos"] += n
+        uc.reg_write(UC_ARM_REG_R0, 0)
+        ret(uc)
+
+    def fs_write(uc, addr, size, _):
+        h = uc.reg_read(UC_ARM_REG_R0)
+        ent = state["handles"].get(h)
+        n = uc.reg_read(UC_ARM_REG_R2)
+        if not ent or not ent["log"]:
+            uc.reg_write(UC_ARM_REG_R0, 1)
+            ret(uc)
+            return
+        state["log"] += bytes(uc.mem_read(uc.reg_read(UC_ARM_REG_R1), n))
+        uc.mem_write(uc.reg_read(UC_ARM_REG_R3), struct.pack("<I", n))
+        uc.reg_write(UC_ARM_REG_R0, 0)
+        ret(uc)
+
+    def fs_ok(uc, addr, size, _):
+        uc.reg_write(UC_ARM_REG_R0, 0)
+        ret(uc)
+
+    for addr, fn in ((FS_PARSE, fs_parse), (FS_OPEN, fs_open),
+                     (FS_GETSIZE, fs_getsize), (FS_READ, fs_read),
+                     (FS_WRITE, fs_write), (FS_CLOSE, fs_ok),
+                     (FS_FLUSH, fs_ok)):
+        uc.hook_add(UC_HOOK_CODE, fn, begin=addr, end=addr)
+
+    def plugin_entry(uc, addr, size, _):
+        uc.mem_write(B.HELPER_VA, arm_bx_lr(B.HELPER_VA))
+    uc.hook_add(UC_HOOK_CODE, plugin_entry, begin=B.INST_VA, end=B.INST_VA)
+    return uc, state, seen
+
+
+def run_payload(uc):
+    uc.reg_write(UC_ARM_REG_LR, SENT1)
+    uc.reg_write(UC_ARM_REG_SP, STACK)
+    uc.reg_write(UC_ARM_REG_R0, 0x79)
+    uc.reg_write(UC_ARM_REG_R1, 0x90000100)
+    uc.reg_write(UC_ARM_REG_R2, 0)
+    uc.emu_start(PAYLOAD_VA | 1, SENT1, timeout=20_000_000, count=5_000_000)
+
+
+def run_stub(uc, entry, mode):
+    uc.reg_write(UC_ARM_REG_LR, SENT2 | 1)
+    uc.reg_write(UC_ARM_REG_SP, STACK)
+    uc.reg_write(UC_ARM_REG_R0, mode)
+    uc.reg_write(UC_ARM_REG_R1, 0x11111111)
+    uc.reg_write(UC_ARM_REG_R2, 0x22222222)
+    uc.reg_write(UC_ARM_REG_R3, 0x33333333)
+    uc.emu_start(entry | 1, SENT2, timeout=5_000_000, count=500_000)
+
+
+def word(uc, addr):
+    return struct.unpack("<I", bytes(uc.mem_read(addr, 4)))[0]
+
+
+def ring(uc):
+    return bytes(uc.mem_read(B.RING_VA, B.RING_BYTES))
+
+
+def main():
+    payload = load_active_payload()
+    print(f"active payload {len(payload)} bytes sha {hashlib.sha256(payload).hexdigest()}")
+    plugin = open(PLUGIN, "rb").read()
+    assert len(plugin) == B.PLUGIN_SIZE
+
+    uc, st, seen = make_uc(payload, plugin)
+    run_payload(uc)
+    assert word(uc, GUARD) == 0x600D0001
+    assert word(uc, B.MENU_SITE_A) == NEW_A, hex(word(uc, B.MENU_SITE_A))
+    assert word(uc, B.MENU_SITE_B) == NEW_B, hex(word(uc, B.MENU_SITE_B))
+    assert word(uc, B.MENU_SITE_C) == NEW_C, hex(word(uc, B.MENU_SITE_C))
+    assert word(uc, B.EVENT_HOOK) == B.EVENT_ORIG_WORD
+    assert word(uc, B.LIVE_HOOK) == B.LIVE_ORIG_WORD
+    assert word(uc, B.STILL_HOOK) == B.STILL_ORIG_WORD
+    assert word(uc, B.UI_HOOK) == B.UI_ORIG_WORD
+    assert st["log"] == ring(uc), (len(st["log"]), len(ring(uc)))
+    assert len(st["log"]) == B.RING_BYTES
+    import struct as _s
+    recs = [_s.unpack_from("<II", st["log"], 0x10 + i * 8) for i in range(4)]
+    assert recs[0] == (0x1F1, B.MENU_A_ORIG), recs
+    assert recs[1] == (0x1F2, B.MENU_B_ORIG), recs
+    assert recs[2] == (0x1F3, B.MENU_C_ORIG), recs
+    assert recs[3][0] == 0x1F4 and recs[3][1] == 7, recs
+    print("payload #1: A/B/C patched, diagnostics 0x1f1..0x1f4/mask 7")
+
+    run_stub(uc, B.STUB_A_VA, 1)
+    run_stub(uc, B.STUB_B_VA, 2)
+    run_stub(uc, B.STUB_C_VA, 1)
+    assert seen["mode"] == 1
+    assert word(uc, GUARD) == 0
+    print("stubs: A/B/C recorded, guard=0")
+
+    run_payload(uc)
+    assert st["log"] == ring(uc)
+    assert len(st["log"]) == B.RING_BYTES
+    print(f"payload #2: {len(st['log'])}-byte A:\\G95ACT.BIN equals ring")
+    print("MENU-OPEN PROBE v2 FULL-CHAIN SIM PASS")
+
+
+if __name__ == "__main__":
+    main()

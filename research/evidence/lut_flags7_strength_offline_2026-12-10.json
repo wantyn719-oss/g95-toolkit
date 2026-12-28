@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-10",
+  "kind": "offline_model_port",
+  "nova_findings": {
+    "flags": "third_party/repos/nova/developer/src/feat.c:918: p->lut_flags = 7; comment says 0x05 makes the camera apply only the chroma part (GX80 hardware result). lut3d.c writes 0x05 by default, then lut3d_set_flags() overwrites it with 7.",
+    "film_model": "Standard-derived neutral base (Standard tone record every style row + Standard colour family) + film-emulation LUT from NOVALUTS.BIN (Rec.709 in, camera processed output); Strength blends toward identity; a Live LUT with base Camera style composes on top (T = LiveLUT(film(x))); Film WB scales the camera's linear RGB gains before the LUT.",
+    "menu": "NOVA's menu is a full app/task (~360 KB, own renderer, display ownership, key/touch hooks, 96-film shelf), loaded at card mount; not a small plugin."
+  },
+  "hardware_check": {
+    "online": [
+      "https://cameradecision.com/compare/Panasonic-Lumix-DC-G95-vs-Panasonic-Lumix-DMC-G85 : G95 20.3MP + Venus Engine; G85 16.0MP; 31 months apart; G85 processor not named.",
+      "https://en.wikipedia.org/wiki/Panasonic_Lumix_DMC-G85 : 16.0MP Live MOS; no processor named."
+    ],
+    "local_g95": "research/map/g95-image-engine-lut.md: G95 image bank 0x210C, LUT section +0x14E4, flags +4 (bit0/1/3), u16 +6, mode +8 (7=custom), 729 nodes, +0xB70 signature; flags 0x05 vs 0x07 was already listed as unconfirmed.",
+    "conclusion": "G95 and G85 are not the same sensor/hardware generation (20.3MP vs 16.0MP, 31 months apart; G85 processor generation not documented in these pages). The G95 LUT block layout matches GX80 statically, but the flag semantics must be confirmed on G95; flags-7 is a test candidate, not an assumed fix."
+  },
+  "flags5": {
+    "file": "archive/experiments/lut_selector/G95LDR.BIN",
+    "sha256": "7df4e71a7f1a297e5451f1b5a435bbe738237d7167292151dbcd5d088fdb2191",
+    "plugin_sim": "PASS",
+    "static_audit": "PASS",
+    "full_chain_sim": "PASS"
+  },
+  "flags7": {
+    "file": "archive/experiments/lut_selector_flags7/G95LDR.BIN",
+    "sha256": "a54ae24874e8b9859c6f7e0232cd3cda4b35ad57ffacb1e7670120b8ebb633f7",
+    "plugin_sim": "PASS",
+    "static_audit": "PASS (stub flags=7)",
+    "full_chain_sim": "PASS"
+  },
+  "strength": {
+    "module": "g95-tools/g95_lut_compose.py (port of NOVA lutc.c)",
+    "self_test": "PASS: strength 0/100 exact; compose(identity,table) exact; compose(table,identity) max diff 0",
+    "select_cli": "g95_lut_select.py --strength 0..100 (pre-blended logical table; v1 G95LUT.BIN header unchanged)",
+    "custom_cli": "g95_lut_custom.py --strength 0..100",
+    "velvia70": {
+      "sha256": "26422f3792e2b1abfc2769c520c868024da97ca9be3f0b9b44502b1470f0a8e2",
+      "table_crc32": "0xb3e1cf60",
+      "sim": "Velvia70 PASS with flags 5 and flags 7"
+    },
+    "vivid70": {
+      "sha256": "ece6dce7b297bc57d5b79b3ff2255b0fcea83b78986e6d04b7bb0bfb124b26e8",
+      "table_crc32": "0x2ab7a611"
+    },
+    "defaults_restored": {
+      "velvia50": "6bee52f24e83462c6634ebef96d465ac567f30d549138fd25e2743c4bb2e3969",
+      "vivid100": "fbb91031390efaa2afa521ff989237753211dd911bdcec16f999e8dea64487db"
+    }
+  },
+  "not_copied": [
+    "GX80 flag semantics not assumed for G95; flags-7 is a test candidate.",
+    "G95 lattice/axis mapping not assumed; compose() is implemented but not wired to hardware yet.",
+    "G95 WB gain offsets not assumed; Film WB is not implemented.",
+    "G95 menu not assumed portable; NOVA's menu is a full app/task."
+  ],
+  "next": [
+    "single-variable G95 test flags 7 vs 5, same Velvia 50 table, after user approval",
+    "static G95 Standard base/style rows and WB gain mapping",
+    "G95 menu feasibility: minimal in-camera toggle/strength vs full app"
+  ]
+}

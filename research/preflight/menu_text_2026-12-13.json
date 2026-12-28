@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-13",
+  "plugin": "C:/g95\\archive/experiments/menu_text\\G95LDR.BIN",
+  "checks": {
+    "first_frame": {
+      "rule": "pass the swap through until the menu bit is set",
+      "installer_sets": "S_FLAGS = 2 (playback mode, menu closed)",
+      "menu_bit_set_by": "AF/AE rising edge in the key stub only",
+      "swap_order": "gate@5 < draw@58 < drain@64",
+      "why_no_settle": "the 2026-12-12 hardware PASS had no settle window; the menu bit can only be set after boot, in playback"
+    },
+    "layout": {
+      "plugin_load": "0x847d0000",
+      "size": 3328,
+      "window": "0x20000 (loader limit)",
+      "end": "0x847d0d00",
+      "bw_distance": -1105376,
+      "budget": {
+        "installer": {
+          "used": 404,
+          "offset": "0x20",
+          "max": 704,
+          "free": 300
+        },
+        "log": {
+          "used": 78,
+          "offset": "0x2e0",
+          "max": 192,
+          "free": 114
+        },
+        "sync": {
+          "used": 222,
+          "offset": "0x3a0",
+          "max": 288,
+          "free": 66
+        },
+        "stub": {
+          "used": 194,
+          "offset": "0x4c0",
+          "max": 320,
+          "free": 126
+        },
+        "helper": {
+          "used": 24,
+          "offset": "0x620",
+          "max": 32,
+          "free": 8
+        },
+        "tramp": {
+          "used": 32,
+          "offset": "0x640",
+          "max": 64,
+          "free": 32
+        },
+        "swap": {
+          "used": 210,
+          "offset": "0x680",
+          "max": 288,
+          "free": 78
+        },
+        "draw": {
+          "used": 556,
+          "offset": "0x7a0",
+          "max": 640,
+          "free": 84
+        },
+        "text": {
+          "used": 134,
+          "offset": "0xa20",
+          "max": 288,
+          "free": 154
+        },
+        "font": {
+          "used": 208,
+          "offset": "0xb40",
+          "max": 224,
+          "free": 16
+        },
+        "strings": {
+          "used": 24,
+          "offset": "0xc40",
+          "max": 192,
+          "free": 168
+        }
+      }
+    },
+    "absent": {
+      "settle_window": 0,
+      "drawn_gate": 0,
+      "armed_window": 0,
+      "key_sanitiser": 0,
+      "close_log_write": 0,
+      "looks": 3,
+      "reason": "none of it was in the 2026-12-12 hardware PASS (a59342ca...); it was added for auto-open, which never worked on hardware"
+    }
+  },
+  "hooks": {
+    "key_scan": {
+      "site_link": "0x040f8ef6",
+      "site_runtime": "0x83f78ef6",
+      "file": "03_program.bin",
+      "file_offset": "0xf8ef6",
+      "original_word": "0xfe84f177",
+      "mode": "Thumb (BL, T1)",
+      "context": [
+        "bl #0x4270c02",
+        "bl #0x43d8900",
+        "bl #0x435b7b2",
+        "bl #0x41c9aa8",
+        "cbz r0, #0x40f8f0e",
+        "bl #0x41c9ac0",
+        "b #0x40f8f12",
+        "bl #0x40f91bc"
+      ],
+      "replacement": "bl stub (original scan first, then read ks)",
+      "target": {
+        "link": "0x04270c02",
+        "runtime": "0x840f0c02",
+        "prologue": [
+          "push {r3, r4, r5, r6, r7, r8, sb, lr}",
+          "ldr r4, [pc, #0x3a0]",
+          "movs r8, r0",
+          "mov r6, #1",
+          "sub r4, r4, #0x80",
+          "ldr r0, [r4, #0x28]",
+          "add r0, r0, #1",
+          "str r0, [r4, #0x28]"
+        ]
+      },
+      "read_only_state": "0x06258348 (ks word0 AF/AE 0x400, word3 Play 0x20)",
+      "calling_context": "program 0x040F8EEE mode-0 key scan, driven by the RTOS 0xE002 message loop; >=100 Hz, must stay short"
+    },
+    "swap_funnel": {
+      "site_link": "0x048de420",
+      "site_runtime": "0x848de420",
+      "file": "05_postboot1.bin",
+      "file_offset": "0xee420",
+      "original_word": "0x3a14b570",
+      "mode": "Thumb (b.w, T4)",
+      "patched_instructions": [
+        "push {r4, r5, r6, lr}",
+        "subs r2, #0x14"
+      ],
+      "preceding_instruction": "ldr r2, [pc, #0x100]",
+      "literal": {
+        "addr": "0x07df5bbc",
+        "display_state": "0x07df5ba8"
+      },
+      "continuation": {
+        "runtime": "0x848de424",
+        "first": [
+          "mov r4, r1",
+          "mov r5, r0",
+          "mov r1, r0",
+          "ldr r0, [r2, #4]",
+          "bl #0x49111aa",
+          "mov r0, r5",
+          "bl #0x48ddeec",
+          "str r0, [r4]",
+          "movs r0, #1",
+          "pop {r4, r5, r6, pc}"
+        ],
+        "tail": [
+          "mov r0, r5",
+          "bl #0x48ddeec",
+          "str r0, [r4]",
+          "movs r0, #1",
+          "pop {r4, r5, r6, pc}",
+          "b #0x4871ad6"
+        ]
+      },
+      "signature_occurrences": 1,
+      "caller": {
+        "runtime": "0x0483787e",
+        "body": [
+          "push {r3, r4, r5, lr}",
+          "mov r4, r0",
+          "mov r1, sp",
+          "movs r0, #0",
+          "str r0, [sp]",
+          "ldr r0, [r4, #0x2c]",
+          "ldr r0, [r0, #4]",
+          "bl #0x48de41e",
+          "ldr r1, [r4, #0x2c]"
+        ],
+        "arg": "r0 = [S+0x04] (EGLSurface), r1 = &new_index",
+        "result": "strh r0, [S+0x0e]  (front index)"
+      },
+      "replacement": "b.w trampoline: suppress (return 1) or replay the prologue and continue at 0x048de424"
+    }
+  },
+  "firmware_functions": {
+    "eglWaitClient": {
+      "source": "EGL export table {name, func} pairs",
+      "table": "0x04bcb7bc",
+      "entry": "0x04bcb814",
+      "name_string": "0x04b5338a",
+      "name": "eglWaitClient",
+      "func_word": "0x0490f873",
+      "even_entry": "0x0490f872",
+      "runtime": "0x8490f872",
+      "prologue": [
+        "push {r4, r5, r6, lr}",
+        "movw r5, #0x3000",
+        "bl #0x490e202",
+        "movs r4, r0",
+        "beq #0x490f88c",
+        "ldr r1, [r4, #8]",
+        "bl #0x490e4e8",
+        "cmp r0, r5",
+        "beq #0x490f890",
+        "str r0, [r4, #4]"
+      ],
+      "abi": "no arguments, returns EGLBoolean; drains the client API queue",
+      "prerequisite": "current EGL thread state; the swap funnel runs in exactly that context",
+      "not_used": {
+        "name": "eglWaitGL",
+        "runtime": "0x84911102",
+        "why": "wrong entry, hung the camera historically",
+        "prologue": [
+          "push {r4, r5, r6, lr}",
+          "movw r5, #0x3000",
+          "bl #0x490e202",
+          "movs r4, r0",
+          "beq #0x491111e",
+          "movw r1, #0x30a0",
+          "bl #0x490e4e8",
+          "cmp r0, r5",
+          "beq #0x4911122",
+          "str r0, [r4, #4]"
+        ]
+      },
+      "pairing_cross_check": "postboot1 0x048de42c BL == eglSwapBuffers"
+    }
+  },
+  "gaps": [
+    "not tested on hardware",
+    "draws every suppressed swap (no dirty flag): CPU cost per frozen frame not measured",
+    "pixel channel order still not confirmed; greyscale text and bars make the menu readable under either order",
+    "24 looks, Strength, persistence and LUT apply are later steps"
+  ],
+  "surface_record": {
+    "screen_context": "0x07f9f810",
+    "S_pointer_at": "0x07f9f83c",
+    "fields": {
+      "+0x04": "EGLSurface",
+      "+0x08": "u16 width",
+      "+0x0a": "u16 height",
+      "+0x0c": "u16 stride",
+      "+0x0e": "u16 front index",
+      "+0x10": "u32 bufA",
+      "+0x14": "u32 bufB"
+    },
+    "firmware_proof": "caller 0x0483787e reads [S+0x04] and writes [S+0x0e]",
+    "hardware_measurement": "9d39fec57f7ce83ff0ffd550ac8b4a4ee1c93c8749c0c6b08a7bc569c4cb4224 (2026-12-12)",
+    "buffers": {
+      "A": "0x19D5C800",
+      "B": "0x19A5C800"
+    }
+  },
+  "reproduce": {
+    "commands": [
+      "python g95-tools/g95_addr.py",
+      "python g95-tools/g95_addr_lint.py g95-tools/g95_menu_text_build.py",
+      "python g95-tools/g95_menu_text_build.py",
+      "python g95-tools/g95_menu_text_audit.py",
+      "python g95-tools/g95_menu_text_sim.py",
+      "python g95-tools/g95_menu_text_preflight.py"
+    ],
+    "plugin_sha256": "f1b1c80f0c4cd1d2f12680138c6072ab607136b099b683d3fa7f25d73cc05d7f",
+    "plugin_size": 3328
+  }
+}

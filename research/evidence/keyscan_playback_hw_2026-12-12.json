@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_read_only_key_state_delta",
+  "camera": "Panasonic DC-G95, shooting -> playback, no flash write",
+  "plugin": {
+    "path": "archive/experiments/keyscan_probe5/G95LDR.BIN",
+    "sha256": "7f88ccf8e12b9cc094ad711725f346109f9ce4f9412e87d1e15fd6b945fe71de",
+    "purpose": "KSN5 last-change probe; records the last key-state change before the Playback reload",
+    "audit": "g95-tools/g95_keyscan_probe5_audit.py -> KEY-SCAN PROBE v5 (KSN5) STATIC AUDIT PASS",
+    "sim": "g95-tools/g95_keyscan_probe5_sim.py -> KSN5 LAST-CHANGE STUB SIM PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once (load); half-press shutter to shooting; wait 1 s; hold Playback ~1 s and release; wait 1 s; Playback once (flush); power off; card to PC",
+    "operator": "user",
+    "observation": "holding Playback entered playback, as expected; no shooting-setting change"
+  },
+  "log": {
+    "path": "A:\\G95ACT.BIN",
+    "size": 144,
+    "sha256": "5f18f6106d2aa28e08aa6fa7ed0fd840917521806ac09896d5f491450f6a64ab",
+    "magic": "KSN5",
+    "scans": 1469,
+    "captured": 1,
+    "slots": [
+      {"id": "0x303", "new": "0x00000000", "note": "last change = release"},
+      {"id": "0x323", "prev": "0x00000020"},
+      {"id": "0x303", "new": "0x00000020", "note": "previous change = press"},
+      {"id": "0x323", "prev": "0x00000000"}
+    ]
+  },
+  "finding": {
+    "playback_bit": "word 3 (0x06258348+0x0C) = 0x20 (bit 5)",
+    "press_release": "press 0x00000000 -> 0x00000020; release 0x00000020 -> 0x00000000",
+    "other_words": "no UI mode/pointer changes in this test (unlike Delete/Photo Style)",
+    "interpretation": "Playback is a clean key bit in word 3; its stock action is a mode switch (enter playback), not a shooting-setting change.",
+    "decision": "select Playback as the menu trigger; use a long hold (0.6-1 s) to open the menu; a short press remains normal playback."
+  },
+  "design_notes": [
+    "The first Playback after boot loads the plugin; after load, wait for the key to be released (state 0) before arming the long-hold detector.",
+    "A short Playback press must not open the menu; only a hold >= 0.6 s opens it.",
+    "The stock playback UI is behind our overlay; closing the menu returns to playback, then a half-press returns to shooting.",
+    "No DISP, no AF/AE, no Delete; no shooting-setting change."
+  ],
+  "next": [
+    "P1.3-B4 minimal menu prototype with the Playback long-hold trigger",
+    "native menu (rootfs2 /usr/pvc/bin/psm) remains an offline long-term lead, not the current trigger"
+  ],
+  "safety": {
+    "flash_touched": false,
+    "program_hooks": "RAM only; battery pull restores stock",
+    "ks_writes": "none; KSN5 is read-only"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "version": "NOVA v12.0-zh",
+  "date": "2026-12-20",
+  "plugin_path": "artifacts/plugins/nova_v12_0_zh/G95LDR.BIN",
+  "plugin_size": 131024,
+  "plugin_sha256": "95d0a2ababc27e7f577692322710425057f8b8c04740ec07b1f0e24039e694d7",
+  "font_path": "artifacts/plugins/nova_v12_0_zh/G95FONT.BIN",
+  "font_size": 36752,
+  "font_sha256": "6f85bbcd98885f8f2b6326acf649496d99fa6493203c79f4d7b103fde887e5e5",
+  "state_magic": "N120",
+  "total_checks": 45,
+  "passed": 45,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "g95_addr_self_test",
+      "pass": true,
+      "detail": "g95_addr self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 3 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_magic_size",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "plugin_crc32",
+      "pass": true,
+      "detail": "0x3c473065"
+    },
+    {
+      "name": "font_header_crc",
+      "pass": true,
+      "detail": "36752 B, 255 slots, crc=0x203a6717"
+    },
+    {
+      "name": "anchor_KEY_ORIG",
+      "pass": true,
+      "detail": "@0x840f0c3e: got=0xf851f7ff want=0xf851f7ff"
+    },
+    {
+      "name": "anchor_LIVE_ORIG",
+      "pass": true,
+      "detail": "@0x8405c506: got=0xfb37f7ff want=0xfb37f7ff"
+    },
+    {
+      "name": "anchor_STILL_ORIG",
+      "pass": true,
+      "detail": "@0x8405c99e: got=0xb8ebf7ff want=0xb8ebf7ff"
+    },
+    {
+      "name": "anchor_VIS_ORIG",
+      "pass": true,
+      "detail": "@0x8404fc5e: got=0xfea8f15a want=0xfea8f15a"
+    },
+    {
+      "name": "anchor_TOUCH_ORIG",
+      "pass": true,
+      "detail": "@0x83f78f98: got=0xffadf2cb want=0xffadf2cb"
+    },
+    {
+      "name": "anchor_SSCAN_ORIG",
+      "pass": true,
+      "detail": "@0x84096fb8: got=0xff89f7ff want=0xff89f7ff"
+    },
+    {
+      "name": "anchor_FW4K_ORIG0",
+      "pass": true,
+      "detail": "@0x840351ea: got=0x0220f241 want=0x0220f241"
+    },
+    {
+      "name": "anchor_FW4K_ORIG1",
+      "pass": true,
+      "detail": "@0x840351ee: got=0x1112f640 want=0x1112f640"
+    },
+    {
+      "name": "anchor_NAT_VIS1_ORIG",
+      "pass": true,
+      "detail": "@0x841205e4: got=0xfd9df01d want=0xfd9df01d"
+    },
+    {
+      "name": "anchor_NAT_VIS2_ORIG",
+      "pass": true,
+      "detail": "@0x84120d72: got=0xf9d6f01d want=0xf9d6f01d"
+    },
+    {
+      "name": "anchor_NAT_QV_CMP",
+      "pass": true,
+      "detail": "@0x84027d08: got=0xd0632802 want=0xd0632802"
+    },
+    {
+      "name": "anchor_NAT_WL_NTSC",
+      "pass": true,
+      "detail": "@0x840281e8: got=0x045a3bd4 want=0x045a3bd4"
+    },
+    {
+      "name": "anchor_NAT_WL_PAL",
+      "pass": true,
+      "detail": "@0x840281ec: got=0x045a3bfe want=0x045a3bfe"
+    },
+    {
+      "name": "anchor_FHD30B_TAG",
+      "pass": true,
+      "detail": "@0x8446e674: got=0x00444846 want=0x00444846"
+    },
+    {
+      "name": "nat_menu_ref_0",
+      "pass": true,
+      "detail": "@0x841205ac: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_1",
+      "pass": true,
+      "detail": "@0x841209c0: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_2",
+      "pass": true,
+      "detail": "@0x84120e00: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_3",
+      "pass": true,
+      "detail": "@0x84121208: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_4",
+      "pass": true,
+      "detail": "@0x8425422c: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_5",
+      "pass": true,
+      "detail": "@0x84289270: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_6",
+      "pass": true,
+      "detail": "@0x842ace8c: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_7",
+      "pass": true,
+      "detail": "@0x842b2e30: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_8",
+      "pass": true,
+      "detail": "@0x5eb51f8: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_9",
+      "pass": true,
+      "detail": "@0x5eb5310: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_10",
+      "pass": true,
+      "detail": "@0x5eb5410: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_11",
+      "pass": true,
+      "detail": "@0x5eb5490: 0x05eb11b4"
+    },
+    {
+      "name": "nat_menu_ref_12",
+      "pass": true,
+      "detail": "@0x5ebc780: 0x05eb11b4"
+    },
+    {
+      "name": "nat_enc_fmt_0",
+      "pass": true,
+      "detail": "@0x8446ef2c: 3"
+    },
+    {
+      "name": "nat_enc_fmt_1",
+      "pass": true,
+      "detail": "@0x8446ef68: 3"
+    },
+    {
+      "name": "nat_enc_fmt_2",
+      "pass": true,
+      "detail": "@0x8446efa4: 3"
+    },
+    {
+      "name": "nat_enc_fmt_3",
+      "pass": true,
+      "detail": "@0x8446efe0: 3"
+    },
+    {
+      "name": "nat_enc_fmt_4",
+      "pass": true,
+      "detail": "@0x8446f058: 3"
+    },
+    {
+      "name": "nat_enc_fmt_5",
+      "pass": true,
+      "detail": "@0x8446f094: 3"
+    },
+    {
+      "name": "nat_enc_fmt_6",
+      "pass": true,
+      "detail": "@0x8446f1c0: 3"
+    },
+    {
+      "name": "nat_enc_fmt_7",
+      "pass": true,
+      "detail": "@0x8446f238: 3"
+    },
+    {
+      "name": "nat_enc_fmt_8",
+      "pass": true,
+      "detail": "@0x8446f274: 3"
+    },
+    {
+      "name": "nat_pad_ram_free",
+      "pass": true,
+      "detail": "0x847C2C00..+0x500 == 0xFF"
+    },
+    {
+      "name": "state_no_overlap",
+      "pass": true,
+      "detail": "25 unique slots"
+    },
+    {
+      "name": "glyph_and_card_budget",
+      "pass": true,
+      "detail": "glyphs=254/254, max_card=214/240px"
+    }
+  ]
+}

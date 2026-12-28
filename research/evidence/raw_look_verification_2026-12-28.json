@@ -1,0 +1,51 @@
+{
+ "title": "插件 look（LUT/胶片风格）会不会改 RAW？—— 用户实拍 RW2+JPG 的只读离线验证",
+ "date": "2026-12-28",
+ "kind": "offline_verification_on_user_files",
+ "question": "用户：用手机 App 经 Wi-Fi 遥控拍照，选了一个风格后，JPG 和 RAW 看起来都带风格（偏色/黑白），正常吗？",
+ "conclusion": [
+  "正常。风格只作用于相机“显影”出来的 JPEG，以及 RAW 文件里内嵌的那张预览图。",
+  "RAW 的传感器数据是完整彩色，没有被改；用普通 RAW 软件解码时按自己的显影方式出图，风格不会跟过去。",
+  "这和原厂的单色/胶片风格一样：JPEG 带风格，RAW 保留原始数据。"
+ ],
+ "prior-art": {
+  "projects": ["G85/NOVA"],
+  "files": ["third_party/repos/nova/README.md:75", "third_party/repos/nova/docs/features.md:46"],
+  "what": "NOVA 对自身的描述：风格处理“JPEG only; RAW files are never touched”。",
+  "g95_counterpart": "本项目 LUT 套在显影提交路径（实时 0x41DC506 的 BL、拍照 0x41DC99E 的尾跳 → 0x041DBB78），见 research/map/g95-lut-two-path-static.md；RAW 从传感器数据落盘，不经过这一步。",
+  "same_or_different": "机制相同：风格在显影链路，RAW 不经过。本次用 G95 自己拍出的文件在本机验证。",
+  "local_verification": "rw2_look_check.py（见下），数值 + 目检解码图。"
+ },
+ "method": {
+  "script": "research/evidence/raw_look_verification_2026-12-28/rw2_look_check.py",
+  "command": "python rw2_look_check.py P1104710.RW2 P1104710.JPG --out-png <tmp>/check_raw_daylight_wb.png",
+  "output": "research/evidence/raw_look_verification_2026-12-28/output.txt",
+  "tools": {"python": "3.14.6", "rawpy": "0.28.0 (LibRaw)", "numpy": "2.5.2", "pillow": "12.3.0"},
+  "privacy": "用户照片不进仓库，只存数值和 SHA-256。"
+ },
+ "files": {
+  "P1104710.RW2": {"sha256": "d2cfd7b8168ea5e8dd1d8008b1971c3167541cf6b9a68dff36b905eafe6a81cb", "size": 24019968},
+  "P1104710.JPG": {"sha256": "3eefd1dedc94ad8b050dce86184f09a93e3a8db25895d079a426f0108125f9c5", "size": 8468480, "pixels": "5184x3888"},
+  "demosaic_daylight_wb_png": {"sha256": "a1be7c37a14945b0fa6639f9f63c21757241e49465c3d9a076bde842a3e41354", "note": "临时目录，未入库"}
+ },
+ "data": {
+  "rw2_embedded_jpeg": {"offset": "0xDA00", "length": 469013, "pixels": "1920x1440", "mean_rgb": [27.2, 102.7, 141.5]},
+  "camera_jpg_mean_rgb": [27.0, 102.7, 141.2],
+  "raw_image": {"rows_cols": [3904, 5264], "cfa_pattern": ["BG", "GR"], "black_level": 145},
+  "cfa_means_dn_minus_black": {"R": 132.3, "G": 284.0, "B": 127.7},
+  "r_over_b": 1.036,
+  "block16_r_minus_b": {"blocks": 79134, "std_dn": 51.5, "p05_dn": -41.4, "p95_dn": 73.0, "blocks_redder_than_+20dn": 20136, "blocks_bluer_than_-20dn": 18127},
+  "demosaic_daylight_wb": {"pixels": "5200x3904", "mean_rgb_16bit": [14369, 13481, 9504]}
+ },
+ "reading": [
+  "内嵌预览 = 相机 JPEG：RW2 里 1920×1440 的内嵌 JPEG 平均 RGB (27.2, 102.7, 141.5)，和相机 JPG 的 (27.0, 102.7, 141.2) 一致 → 手机/看图软件显示的“RAW”就是这张按拍摄风格显影的预览图。",
+  "传感器数据是彩色：CFA 均值（已减黑电平 145）R 132.3 / G 284.0 / B 127.7；整幅 R/B = 1.036（不偏色）。",
+  "局部颜色完整：79,134 个 16×16 块里，R−B 的标准差 51.5 DN，5%/95% 分位 −41.4 / +73.0 DN；20,136 块偏红超过 +20 DN，18,127 块偏蓝超过 −20 DN。真黑白的数据每一块都应 R≈B。",
+  "日光白平衡直接解码 RAW：画面是自然色（蓝色 LED、紫色灯带、粉色管子、白色键盘）。"
+ ],
+ "limits": [
+  "只验证了这一张照片、这一个风格；没有逐个风格验证。机制上所有 look 走同一条显影路径（见 prior-art），不单独重复。",
+  "视频（MP4）不在本次范围。"
+ ],
+ "status": "verified_offline"
+}

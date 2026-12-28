@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:/g95\\archive/experiments/menu_text_lut_pass\\G95LDR.BIN",
+  "sha256": "9aaa0776f5d69a6a3b7563ace5b74ab457ecd503bc9effc2bf7ac92ace4abc3e",
+  "size": 87752,
+  "checks": [
+    {
+      "name": "plugin_sha_matches_report",
+      "pass": true,
+      "detail": "9aaa0776f5d69a6a3b7563ace5b74ab457ecd503bc9effc2bf7ac92ace4abc3e"
+    },
+    {
+      "name": "consumer_prologue",
+      "pass": true,
+      "detail": "0x41f0e92d"
+    },
+    {
+      "name": "site_word",
+      "pass": true,
+      "detail": "0xfacbf061"
+    },
+    {
+      "name": "writer_prologue",
+      "pass": true,
+      "detail": "0x4c61b5f0"
+    },
+    {
+      "name": "context_is_unknown",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "installer_has_word_lo",
+      "pass": true,
+      "detail": "0xf27f"
+    },
+    {
+      "name": "installer_has_word_hi",
+      "pass": true,
+      "detail": "0xf69a"
+    },
+    {
+      "name": "old_sha",
+      "pass": true,
+      "detail": "2f0936292c165021ce2af7bad8e07062c32d8ec27e2e51c5dc97714b4c221b54"
+    },
+    {
+      "name": "one_variable",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "tramp_no_memory",
+      "pass": true,
+      "detail": [
+        "push {r4, lr}",
+        "pop.w {r4, lr}",
+        "bl #0x841b2762",
+        "bx lr",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0",
+        "movs r0, r0"
+      ]
+    },
+    {
+      "name": "tramp_one_call",
+      "pass": true,
+      "detail": [
+        "bl #0x841b2762"
+      ]
+    },
+    {
+      "name": "egl_wait_by_name",
+      "pass": true,
+      "detail": "0x490f873"
+    },
+    {
+      "name": "sim_pass",
+      "pass": true,
+      "detail": "pass-through: writer saw r0..r3 unchanged in 3 cases; SP balanced\nstate untouched (menu open + latch set were still ignored)\nMENU TEXT LUT PASS-THROUGH SIM PASS\n"
+    },
+    {
+      "name": "sim_forward",
+      "pass": true,
+      "detail": "pass-through: writer saw r0..r3 unchanged in 3 cases; SP balanced\nstate untouched (menu open + latch set were still ignored)\nMENU TEXT LUT PASS-THROUGH SIM PASS\n"
+    }
+  ],
+  "pass": true,
+  "purpose": "one-session pass-through probe: is the key-event hook site safe at all? no memory access, no filtering",
+  "context": "site 0x042D114E has no static BL/BLX caller; context unknown; this probe exists to test it",
+  "vs_2f093629": "only the trampoline slot and the header CRC differ"
+}

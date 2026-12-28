@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_lut_flags_per_look",
+  "observation": {
+    "test": "menu text+LUT instant apply: A stock, B Velvia, C Acros, D OFF",
+    "result": "A/B/C/D sat: 0.539/0.427/0.419/0.429; C (Acros) was not black-and-white",
+    "log": "G95DRAW.BIN sha 4498abcf…: sel=2, lookptr=0x847E5000 (Acros), lutinst=1, lutsaved=1"
+  },
+  "root_cause": {
+    "flags": "the stub wrote LUT flags=7 for every look; the G95 Acros table is the selector2-proven table, whose B&W result was obtained with flags=5 (selector2 builder default LUT_FLAGS=5; Acros hardware test 2026-12-10)",
+    "velvia": "Velvia 50 was proven with flags=7 (lut_toggle_flags7 hardware test 2026-12-10)",
+    "nova": "NOVA feat.c sets lut_flags=7 for its film tables; the G95 Acros table/recipe is a G95-specific variant, so per-look flags are required"
+  },
+  "fix": {
+    "state": "S_LOOKFLAGS at +0x6C",
+    "mapping": "OFF=0, Velvia=7, Acros=5",
+    "plugin": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "2b2778fbfac2cffeddc46fc9f2995133fe14a381d97bcb78b82762541693faa6",
+    "size": 90112,
+    "audit": "PASS",
+    "sim": "PASS: Velvia flags=7, Acros flags=5/table, OFF restores stock"
+  },
+  "open": {
+    "D_OFF": "D looked similar to B/C but the scene/exposure was handheld; a controlled OFF check is folded into the next milestone test",
+    "next": "compact labels (8-bit masks) to free space for the 24 look tables; scrolling list per G85 filmdb/pages"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_lut_signature_serial",
+  "source": {
+    "project": "novax9 (GX9 MC282, firmware 1.5)",
+    "file": "docs/CAPTURE-LUT-SPEC.md",
+    "sections": "3-5",
+    "url": "https://github.com/hoangphi01/novax9"
+  },
+  "gx9_rule": {
+    "section": "sec = image + 0x14e4",
+    "signature": "sec + 0xb70, 8 bytes",
+    "layout": "byte0..2 serial[23:0]; byte3 'L' (ignored); byte4..5 0x5800 | serial[31:24]; byte6..7 0x4c33",
+    "comparator": "0x0423c628 compares bytes 0,1,2 and u16 +0x04/+0x06 against per-unit cache 0x06359738[unit]",
+    "constant_signature": "freezes the saved file on the first film of a session; live view still updates, captures keep the first look",
+    "flags": "0x07 = full Y+Cb+Cr; 0x05 = chroma only (luma dropped)"
+  },
+  "g95_static_match": {
+    "commit": "0x041DBB78 (LUT commit, live BL + still tail branch)",
+    "signature_use": "0x041DBA66: r5 = unit (0/1), r7 = per-unit 8-byte cache; add r0,r4,#0xB70; bl 0x437F20C (compare); if changed, copy 8 bytes to cache and set changed=1",
+    "comparator": "0x0437F20C (G95 equivalent of GX9 0x0423C628)",
+    "current_stubs": "all G95 LUT builders write a FIXED signature: +0xB70 = 0x4C000001 (serial=1), +0xB74 = 0x4C335800",
+    "implication": "the first look after boot is graded; later look switches may not re-upload the still unit, so the saved JPEG can keep the first look. The Acros-after-Velvia color is consistent with a stale Velvia table, not necessarily flags=7 being wrong."
+  },
+  "affected_g95_builds": [
+    "g95_lut_selector_build.py (fixed signature)",
+    "g95_lut_toggle_build.py (fixed signature)",
+    "g95_lut_multilook_build.py (fixed signature)",
+    "g95_lut_multilook2 (fixed signature; 24 tables)",
+    "g95_menu_draw_build.py (fixed signature in the LUT stub)"
+  ],
+  "fix_plan": {
+    "1": "store a monotonic serial in RAM; increment on every look change and on every installer load",
+    "2": "write +0xB70 = 0x4C000000 | (serial & 0xffffff); +0xB74 = 0x4C335800 | ((serial >> 24) & 0xff)",
+    "3": "keep byte3 = 'L'; do not put counter bits in byte3",
+    "4": "re-evaluate flags: use 0x07 for the full grade; only use 0x05 if the look is intentionally chroma-only",
+    "5": "simulate two consecutive look changes and assert the two signature words change and the cache path returns changed",
+    "6": "hardware test: switch Velvia -> Acros -> Velvia and verify the saved JPEG follows each switch"
+  },
+  "fix_implemented_menu_build": {
+    "file": "g95-tools/g95_menu_draw_build.py",
+    "changes": [
+      "STATE_BYTES 0x80 -> 0x88; S_SERIAL = 0x80",
+      "installer increments S_SERIAL on every load (first load starts at 1)",
+      "key stub increments S_SERIAL when Up/Down changes the look",
+      "LUT stub writes serial[23:0] | 0x4C000000 and (serial>>24) | 0x4C335800"
+    ],
+    "new_sha256": "3114f44b4ab72e1818503ac479c57147c820212cebd8cadfb5e57067f52e05f6",
+    "size": 90112,
+    "sim": "PASS: two consecutive look changes produce 0x4C123456/0x4C335800 then 0x4C123457/0x4C335800",
+    "audit": "PASS (serial state load, mask, magic, key/installer increments)",
+    "preflight": "PASS 34 checks; firmware 0x041DBA66 reads sec+0xB70 and calls 0x0437F20C (comparator) is asserted from the actual program image",
+    "hardware": "NOT TESTED; card remains no-op 1e84ff29"
+  },
+  "safety": {
+    "flash_touched": false,
+    "hardware_touched": false,
+    "note": "finding + fix are offline; no camera test yet"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "version": "NOVA v12.1-zh",
+  "date": "2026-12-20",
+  "plugin_sha256": "4c64a92ad7deac085729b95bebe79cbef7873b8b9f1cb98c77750d90f90193bd",
+  "font_sha256": "b229c7dd99c6c3a1d2b7e304ed5a78116c87262d6039665d8393e0e29e994802",
+  "state_magic": "N121",
+  "mute_mask": "0x0c00045f",
+  "total_checks": 39,
+  "passed": 39,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "g95_addr_self_test",
+      "pass": true,
+      "detail": "g95_addr self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 2 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_crc32",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "font_crc32",
+      "pass": true,
+      "detail": "36752 B"
+    },
+    {
+      "name": "mute_mask_bank0",
+      "pass": true,
+      "detail": "0xc00045f"
+    },
+    {
+      "name": "anchor_KEY_ORIG",
+      "pass": true,
+      "detail": "0xf851f7ff"
+    },
+    {
+      "name": "anchor_FW4K_ORIG0",
+      "pass": true,
+      "detail": "0x0220f241"
+    },
+    {
+      "name": "anchor_FW4K_ORIG1",
+      "pass": true,
+      "detail": "0x1112f640"
+    },
+    {
+      "name": "anchor_NAT_VIS1",
+      "pass": true,
+      "detail": "0xfd9df01d"
+    },
+    {
+      "name": "anchor_NAT_VIS2",
+      "pass": true,
+      "detail": "0xf9d6f01d"
+    },
+    {
+      "name": "anchor_NAT_QV_CMP",
+      "pass": true,
+      "detail": "0xd0632802"
+    },
+    {
+      "name": "anchor_NAT_WL_NTSC",
+      "pass": true,
+      "detail": "0x045a3bd4"
+    },
+    {
+      "name": "anchor_NAT_WL_PAL",
+      "pass": true,
+      "detail": "0x045a3bfe"
+    },
+    {
+      "name": "anchor_FHD30B_TAG",
+      "pass": true,
+      "detail": "0x00444846"
+    },
+    {
+      "name": "nat_ref_0",
+      "pass": true,
+      "detail": "@0x841205ac"
+    },
+    {
+      "name": "nat_ref_1",
+      "pass": true,
+      "detail": "@0x841209c0"
+    },
+    {
+      "name": "nat_ref_2",
+      "pass": true,
+      "detail": "@0x84120e00"
+    },
+    {
+      "name": "nat_ref_3",
+      "pass": true,
+      "detail": "@0x84121208"
+    },
+    {
+      "name": "nat_ref_4",
+      "pass": true,
+      "detail": "@0x8425422c"
+    },
+    {
+      "name": "nat_ref_5",
+      "pass": true,
+      "detail": "@0x84289270"
+    },
+    {
+      "name": "nat_ref_6",
+      "pass": true,
+      "detail": "@0x842ace8c"
+    },
+    {
+      "name": "nat_ref_7",
+      "pass": true,
+      "detail": "@0x842b2e30"
+    },
+    {
+      "name": "nat_ref_8",
+      "pass": true,
+      "detail": "@0x5eb51f8"
+    },
+    {
+      "name": "nat_ref_9",
+      "pass": true,
+      "detail": "@0x5eb5310"
+    },
+    {
+      "name": "nat_ref_10",
+      "pass": true,
+      "detail": "@0x5eb5410"
+    },
+    {
+      "name": "nat_ref_11",
+      "pass": true,
+      "detail": "@0x5eb5490"
+    },
+    {
+      "name": "nat_ref_12",
+      "pass": true,
+      "detail": "@0x5ebc780"
+    },
+    {
+      "name": "nat_enc_0",
+      "pass": true,
+      "detail": "@0x8446ef2c"
+    },
+    {
+      "name": "nat_enc_1",
+      "pass": true,
+      "detail": "@0x8446ef68"
+    },
+    {
+      "name": "nat_enc_2",
+      "pass": true,
+      "detail": "@0x8446efa4"
+    },
+    {
+      "name": "nat_enc_3",
+      "pass": true,
+      "detail": "@0x8446efe0"
+    },
+    {
+      "name": "nat_enc_4",
+      "pass": true,
+      "detail": "@0x8446f058"
+    },
+    {
+      "name": "nat_enc_5",
+      "pass": true,
+      "detail": "@0x8446f094"
+    },
+    {
+      "name": "nat_enc_6",
+      "pass": true,
+      "detail": "@0x8446f1c0"
+    },
+    {
+      "name": "nat_enc_7",
+      "pass": true,
+      "detail": "@0x8446f238"
+    },
+    {
+      "name": "nat_enc_8",
+      "pass": true,
+      "detail": "@0x8446f274"
+    },
+    {
+      "name": "nat_pad_ff",
+      "pass": true,
+      "detail": "0x500 B == 0xFF"
+    },
+    {
+      "name": "glyph_card",
+      "pass": true,
+      "detail": "glyphs=254/254, max_card=214/240px"
+    }
+  ]
+}

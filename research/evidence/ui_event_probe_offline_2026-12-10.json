@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "kind": "offline_build_diagnostic",
+  "purpose": "record postboot1 0x6D10x image/style parameter events; this is NOT a key mapper",
+  "finding": "The 0x6D10x handlers process 4x140-byte style records: 0x4803B68 copies payload +0xC..+0x18 into global+140*i; 0x48032A0 does the same; 0x48033DC/0x48033E6 handle 4 u16[+0xC] counters; 0x480396A handles 4 style records. These are parameter updates, not key callbacks.",
+  "plugin": {
+    "file": "archive/experiments/ui_event_probe/G95LDR.BIN",
+    "size": 1536,
+    "sha256": "56c6c995620e893a14738d1e918c83b44bfeaaa64012bef0e1ccab0598fd9b30",
+    "header": "G95P v1, header 0x20, entry 0x20, load 0x847D0000, api 1, flags 1"
+  },
+  "hook": {
+    "va": "0x847F0034",
+    "original_word": "0x22149905",
+    "new_bl": "d0f764ff",
+    "trampoline": "0x847C0F00",
+    "return": "0x847F0038"
+  },
+  "ring": {
+    "va": "0x847C0DA0",
+    "bytes": 72,
+    "layout": "0x00 'EVT1'; 0x04 u32 count; 0x08 16 x u32 event type",
+    "guard_va": "0x847C0E00",
+    "reload": "hook writes guard=0; loader reload path logs the ring and restores guard=0x600D0001"
+  },
+  "log": {
+    "path": "A:\\G95EVT.BIN",
+    "format": "binary copy of the 72-byte ring",
+    "parser": "g95-tools/g95_ui_event_log.py"
+  },
+  "tests": {
+    "static_audit": "PASS",
+    "plugin_unicorn_sim": "PASS",
+    "full_chain_unicorn_sim": "PASS (real 68eb2f0a payload)",
+    "address_gate": "PASS",
+    "active_base_address_audit": "PASS"
+  },
+  "design": "The hook only appends the event type to RAM and clears the loader guard. The next UI iteration reloads the plugin; its installer writes the ring to A:\\G95EVT.BIN. No FS/UI calls in the hot path. The first load initializes the ring and installs the hook without logging.",
+  "caveat": "The full-chain sim replaces the real UI getter with a stub; it validates loader/plugin/log plumbing, not real event consumption. The logged events are parameter updates, not key presses.",
+  "hardware_status": "NOT RUN. User chose no hardware test on 2026-12-10. The plugin is ready if we later want to characterize the 0x6D10x parameter event sequence; it does not map keys.",
+  "next": [
+    "find the normal-mode key scan path statically (key matrix/GPIO/sub-MCU/PSM action table)",
+    "then build/log that path; do not use the 0x847F0034 parameter hook as a key toggle",
+    "optional later: one normal-boot run of this plugin only to characterize 0x6D10x parameter events"
+  ]
+}

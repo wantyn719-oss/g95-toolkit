@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-13",
+  "kind": "incident",
+  "build": {
+    "path": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "e682c06791f3f0db5337a2eaa8a8bc04f65b309525e0d1446b476d06b0880775",
+    "size": 76032,
+    "preflight": "research/preflight/menu_draw_24look_2026-12-13.json (68 checks PASS)"
+  },
+  "test": {
+    "card": "F:/",
+    "card_plugin_sha256": "e682c06791f3f0db5337a2eaa8a8bc04f65b309525e0d1446b476d06b0880775 (verified by read-back)",
+    "steps_given": "拔电池 10s → 开机 → 按回放 → 等 1-2 秒",
+    "user_result": "还是只有照片，没有菜单；相机未死机",
+    "camera_state": "正常，未死机"
+  },
+  "evidence": {
+    "log_file": "F:/G95DRAW.BIN",
+    "archived_as": "firmware/dumps/hwlogs/G95DRAW_2026-12-13_build_e682c067.bin",
+    "log_size": 140,
+    "decoded": {
+      "S_MAGIC": "0x324e554d (MNU2, state 有效)",
+      "S_SCANS": 1340,
+      "S_HITS": 1340,
+      "S_SITE": "0xdbe3f057 (按键钩子已装)",
+      "S_INSTALL": 1,
+      "S_FSITE": "0xbaaef6f2 (显示钩子已装)",
+      "S_FINST": 1,
+      "S_LUTINST": 1,
+      "S_LUTSAVED": 1,
+      "S_CSITE": "0xb7d7f27f (consumer 钩子已装)",
+      "S_CINST": 1,
+      "S_SERIAL": 2,
+      "S_ARMED": 1,
+      "S_OPEN": 0,
+      "S_CLOSE": 1,
+      "S_FLAGS": 0,
+      "S_DIRTY": 0,
+      "S_DRAWS": 0,
+      "S_DRAWN": 0,
+      "S_SETTLE": 0,
+      "S_WIN": 0
+    }
+  },
+  "what_the_fix_did": {
+    "confirmed_fixed": [
+      "S_INSTALL / S_CINST 现在如实为 1（旧版为 0，诊断失真）",
+      "armed 窗口已装入：S_ARMED=1"
+    ],
+    "not_fixed": [
+      "菜单仍然一帧都没画：S_DRAWS=0、S_DRAWN=0",
+      "仍然发生了一次 close：S_CLOSE=1、S_FLAGS=0",
+      "S_SERIAL=2 → 仍然发生了两次安装（第二次由 close 清 guard 触发）"
+    ]
+  },
+  "diagnosis": {
+    "confirmed": "钩子链路全部正常：按键钩子被调用 1340 次、显示钩子已装、LUT 钩子已装。问题不在安装，而在『菜单状态被关掉 + 一帧都没画』。",
+    "key_unknown": "日志只在 installer 末尾写一次，因此无法区分三种可能：(a) swap 钩子从未被调用；(b) swap 被调用但 settle 未到 60；(c) settle 到了但菜单位在画之前已被清掉。日志里没有 swap 调用计数，也没有 close 时刻的 word0/word3 快照。",
+    "note_on_armed": "S_ARMED=1 是最后一次安装时置的，无法据此判断 armed 是否曾正常释放；S_CLOSE=1 说明释放之后确实出现过一次 Playback 上升沿（或 SET/离开回放分支被触发）。",
+    "note_on_auto_open": "当前构建在首次加载时把 S_FLAGS 预置为 3（自动开菜单）。旧版硬件已验证的路径是『回放加载插件 → 用户按 AF/AE 开菜单』（menu_text_lut_hw_2026-12-12.json）。自动开菜单引入了『加载瞬间菜单位已置、显示尚未就绪』的额外时序面，且该路径从未实机验证过。"
+  },
+  "next_step": {
+    "1": "诊断增强：新增 swap 调用计数（每次 swap 钩子入口 +1）、close 时刻快照（word0 / word3 / settle / flags）、armed 释放时刻快照；日志在 close 时也写一次，不只在 install 写",
+    "2": "触发方式改为已实机验证过的路径：加载后不自动开菜单，由 AF/AE 上升沿开菜单；auto-open 做成构建开关，默认关",
+    "3": "保留 armed 窗口、settle、drawn gate、hold cap、consumer sanitizer、per-look serial、25 项 look 表、1 bit 字库",
+    "4": "audit / sim / preflight 增加：swap 计数与快照字段、close 时写日志、AF/AE 开菜单路径；不得弱化既有断言",
+    "5": "六道门禁全 PASS 后由协调方复核，再决定是否上机"
+  },
+  "safety": {
+    "camera": "正常，未死机，未拔电池",
+    "flash": "68eb2f0a… 未写",
+    "card_now": "F:/G95LDR.BIN = e682c067…（本次测试版本）",
+    "note": "未回滚到 no-op；下一步构建通过预检后由协调方决定是否替换"
+  }
+}

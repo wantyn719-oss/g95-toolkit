@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "kind": "incident",
+  "images": [
+    {"sha256": "2f0936292c165021ce2af7bad8e07062c32d8ec27e2e51c5dc97714b4c221b54",
+     "what": "filter build: state read + r1 mask 0x2F002F"},
+    {"sha256": "9aaa0776f5d69a6a3b7563ace5b74ab457ecd503bc9effc2bf7ac92ace4abc3e",
+     "what": "pass-through probe: same hook, no memory reads"}
+  ],
+  "symptom": "Both images froze immediately when Playback was pressed (the press that loads the plugin). Battery pull recovered the camera; flash was not touched.",
+  "root_cause": "The trampoline saved and restored LR BEFORE calling the writer. `pop {.., lr}` put the consumer's continuation into LR, then `bl writer` overwrote LR with the trampoline's own return address. The writer returned into the trampoline, and the final `bx lr` branched back to that same address -- an infinite loop inside the trampoline. The hook site itself was never at fault; the probe (which forwards the call unchanged) froze for exactly the same reason.",
+  "evidence": {
+    "install_logs": "A:\\G95MENU.BIN complete both times (144 B). 2f093629: 367bc963218affa912eb08f80f38c92ed0faf4f854b9b53e4ab1779ee9650ea3; probe log archived on the card write. All hooks installed (INSTALL/FINST/LUTINST/STILLINST/DINST=1), state fresh (SERIAL=1, FLAGS=2).",
+    "site_word": "link 0x042D11C8 = 0xFACBF061 (bl 0x04332762); patched word decodes to 0x847D0F00 (verified)",
+    "trampoline_call": "BL at 0x847D0F34 decodes to 0x841B2762 (the real ring writer) (verified)",
+    "sim_blind_spot": "the old sim asserted the writer was called once with the right arguments, but never asserted that control reached the consumer's continuation; Unicorn stops silently on the instruction-count limit, so the loop passed as PASS",
+    "probe_result": "9aaa0776 performed no memory access and no filtering and still froze on Playback -- which pointed at the call/return mechanics, not at the context"
+  },
+  "fix": "Drop2 build 22d1f37d: `bl writer` first, then `pop {r4,r5,r6,lr}`, then `bx lr`. The sim now installs a real continuation stub and asserts the marker; a loop cannot pass any more.",
+  "regression": [
+    "g95_menu_text_lut_drop2_audit.py: asserts the pop comes AFTER the bl and is followed by bx lr",
+    "g95_menu_text_lut_drop2_sim.py: sets LR to a real continuation stub (0x90000100) that writes a marker and stops; asserts the marker and PC",
+    "Any future call-through trampoline must have a sim case that fails when the trampoline loops or returns to the wrong place"
+  ],
+  "prevention": "For a BL site, a replacement trampoline is a call-through: save LR, call, restore LR, return. Never restore LR before the call. The sim must assert the continuation, not just the callee's arguments.",
+  "safety": {
+    "flash_touched": false,
+    "freeze": true,
+    "recovery": "battery pull",
+    "card_restored_to": "43a7ef68547b9c82720224532277041c9891a279b77529394fff67e2848b7d4a before drop2"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-11",
+  "kind": "P1_3_B3_control_entry_key_map_success",
+  "phase": "P1.3-B3",
+  "route": {
+    "A": "stock-menu entry (Luminol-style): not reachable in decoded RTOS components; menu action likely Linux/APU; backup only",
+    "B": "key-triggered independent menu (GX9/NOVA-style): selected; display hook and key path statically confirmed"
+  },
+  "camera": "Panasonic DC-G95, normal mode, stock firmware, no flash write",
+  "probe": {
+    "path": "archive/experiments/keyscan_probe2/G95LDR.BIN",
+    "sha256": "81aec7d66c35c3b1b064bf5b99297d0cbb358f6e40df900c4087e7759d3ed1ae",
+    "hook": "0x83F78EF6 (normal-mode key-scan call site), original first, read-only",
+    "audit": "g95-tools/g95_keyscan_probe4_audit.py -> KEY-SCAN PROBE v4 (KSN3) STATIC AUDIT PASS",
+    "parser": "g95-tools/g95_keyscan_map_log.py (selftest PASS)"
+  },
+  "key_bits": {
+    "state_base": "0x06258348",
+    "words": "word 0 (+0x00) and word 1 (+0x04)",
+    "MENU": "0x10",
+    "DISP": "0x40",
+    "AF_AE_LOCK": "0x400",
+    "trigger_combo": "DISP + AF/AE LOCK = 0x440",
+    "fallback": "DISP alone = 0x40 (stock display cycle is non-blocking)"
+  },
+  "tests": [
+    {
+      "key": "DISP.",
+      "sequence": "battery pull 10 s; boot; Playback once; wait 3 s; DISP. once; wait 1 s; Playback once; power off",
+      "log_sha256": "cbb87eef31665d06051664cde3238c6e58c89563c10f5f149883d1e42096f123",
+      "scans": 475,
+      "captured": 1,
+      "delta": "word0/word1 0x00000000 -> 0x00000040",
+      "evidence": "research/evidence/keyscan_disp_bit_hw_2026-12-11.json"
+    },
+    {
+      "key": "AF/AE LOCK",
+      "sequence": "battery pull 10 s; boot; Playback once; wait 3 s; AF/AE LOCK once; wait 1 s; Playback once; power off",
+      "log_sha256": "630dcff0e25828cbcb90699e6b783a523f617e20eead1b06ac88f8c04bf4032f",
+      "scans": 463,
+      "captured": 1,
+      "delta": "word0/word1 0x00000000 -> 0x00000400",
+      "evidence": "research/evidence/keyscan_afae_bit_hw_2026-12-11.json"
+    }
+  ],
+  "supporting_docs": [
+    "research/map/g95-control-entry-prior-art.md",
+    "research/map/g95-control-entry-feasibility.md",
+    "research/map/g95-display-hook-static.md",
+    "research/map/g95-key-consume-static.md",
+    "research/map/g95-key-bits.md"
+  ],
+  "next": {
+    "phase": "P1.3-B4",
+    "goal": "minimal menu prototype: one-screen text list, selection, open/close, no LUT yet",
+    "constraints": [
+      "static/simulation first; no camera writes",
+      "display via OSD/GFX plane, not EGL/DMP surface",
+      "key scan read-only; never modify ks",
+      "no flash; SD plugin only when the prototype passes gates"
+    ]
+  },
+  "safety": {
+    "flash_touched": false,
+    "card_currently_has": "KSN3 probe 81aec7d6 + A:\\G95ACT.BIN (AF/AE log)",
+    "recovery": "battery pull / remove G95LDR.BIN restores stock"
+  }
+}

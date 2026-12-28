@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_result_playback_afae_state_machine",
+  "plugin": {
+    "path": "archive/experiments/menu_playback/G95LDR.BIN",
+    "tested_sha256": "5577b651c5f7927ae866689be3e5b824ec76464f12d9f9c6272f29bb2afc09b6",
+    "fixed_sha256": "29001e8dbee06374311c91a6cfcc5302f776aac586f30952f643643e6326fd7d",
+    "audit": "g95-tools/g95_menu_playback_audit.py PASS",
+    "sim": "g95-tools/g95_menu_playback_sim.py PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback load; AF/AE once; dial 2+2; AF/AE once; Playback flush; power off; card to PC",
+    "observation": "AF/AE in playback produced no visible stock action (desired); the stock playback screen stayed up"
+  },
+  "log": {
+    "path": "A:\\G95MENU.BIN",
+    "size": 128,
+    "sha256": "0d98f91caa79a6aea1eb6554c4bab9d5a891ebc733b7dcb1100f7e5d7670fa29",
+    "fields": {
+      "open_count": 2,
+      "close_count": 0,
+      "sel": 0,
+      "dial_pos": 0,
+      "dial_neg": 0,
+      "flags": 2,
+      "scans": 2122,
+      "key_site_word": "0xDB03F057 (already our BL; install_status=0)",
+      "hits": 2122,
+      "seen_magic": "MENU",
+      "prev_af": "0x00000400"
+    }
+  },
+  "findings": {
+    "afae_in_playback_safe": true,
+    "stub_runs": true,
+    "bug_flags_reset_on_reload": "the installer unconditionally set flags=2 on every load; the first AF/AE open cleared the guard, the loader reloaded, flags reset to 2, so the second AF/AE press opened again instead of closing (open_count=2, close_count=0). Fixed: set flags=2 only in the first-load branch; reload preserves flags. Fixed SHA 29001e8d.",
+    "bug_dial_not_visible": "the rear dial produced no change at ks+0x26/+0x2A in playback (dial_pos=dial_neg=0); the stock playback still changed photos, so the dial is handled by another path, not the key-scan state at those offsets."
+  },
+  "next": {
+    "dial": "find the playback rear-dial path/offset; alternatives: map up/down key bits in playback, or use another source that the key task sees",
+    "gate": "static + sim before any further hardware run",
+    "card": "restore no-op until the dial/selection path is proven"
+  },
+  "v2_followup": {
+    "date": "2026-12-12",
+    "change": "dial selection dropped; AF/AE press cycles the selection 0..2 and Playback exit closes the menu",
+    "dial_static_negative": "research/evidence/dial_ks_offset_negative_2026-12-12.json",
+    "plugin_sha256": "b748ec5b66c4cbc36f0fb05e632407274c6ed91c03f078dd8bc1b7393b1a968d",
+    "audit": "PASS",
+    "lint": "PASS",
+    "sim": "PASS",
+    "hardware": "pending: one pure-playback run (AF/AE x3, Playback exit, Playback again to write the final log)"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "ks_writes": "none"
+  }
+}

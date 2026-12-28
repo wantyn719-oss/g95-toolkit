@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_b4a_state_machine_did_not_run",
+  "plugin": {
+    "path": "archive/experiments/menu_proto/G95LDR.BIN",
+    "sha256": "1fa001a5af9e3a074b49dbf13661a3f3ffbbb1de7e7aa86265499470eeca9df6",
+    "audit": "g95-tools/g95_menu_proto_audit.py -> MENU PROTO (B4a) STATIC AUDIT PASS",
+    "sim": "g95-tools/g95_menu_proto_sim.py -> MENU PROTO (B4a) STUB SIM PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback load; half-press to shooting; short Playback; half-press; hold Playback ~1 s; dial 2+2; hold Playback ~1 s; Playback flush; power off; card to PC",
+    "observation": "no new interface (expected for B4a; no display hook); camera showed playback photos"
+  },
+  "log": {
+    "path": "A:\\G95MENU.BIN",
+    "size": 128,
+    "sha256": "55eb36c802bf9ed703ecd7a47d03c2e09d71c6915c652cafa263448b05448c35",
+    "content": "magic MENU at +0, all other fields zero"
+  },
+  "finding": {
+    "installer_ran": true,
+    "stub_ran": false,
+    "evidence": "scans field (+0x24) is 0; the key-scan stub increments it on every call, so the hook never reached the stub",
+    "likely_cause": "the installer's key-site patch was skipped because the site word was not the expected original 0xFE84F177 (stale hook from a previous plugin), or the site points to a target that no longer runs this stub",
+    "not_a_freeze": "camera stayed responsive; flash untouched"
+  },
+  "next": {
+    "plugin": "archive/experiments/menu_proto/G95LDR.BIN (diagnostic build)",
+    "sha256": "dddd555f7af382b5e91f1f5fa409ac20273349349233589bedabd0ae2656ea7c",
+    "change": "installer now logs the key-site word (+0x2C) and patch status (+0x30) into G95MENU.BIN before flushing",
+    "test": "one short boot: battery pull 10 s; boot; Playback once; wait 3 s; power off; card to PC; no key presses needed",
+    "expected": "read the site word/status to decide whether to force-copy on a stale hook"
+  },
+  "safety": {
+    "flash_touched": false,
+    "program_hooks": "RAM only",
+    "ks_writes": "none"
+  }
+}

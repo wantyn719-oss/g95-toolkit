@@ -1,0 +1,43 @@
+{
+  "version": "NOVA v13.7-zh",
+  "sha256": "15b842774097ac0dbb36e9987a085fee75e4832fb569e32d55f62a926d31880f",
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "font_guard",
+      "pass": true,
+      "detail": "5056 B"
+    },
+    {
+      "name": "dirty_set_banned",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

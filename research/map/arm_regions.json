@@ -1,0 +1,1083 @@
+{
+ "hits": [
+  {
+   "va": "0x4000004",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x4000060",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r0, c0, c0, #5"
+  },
+  {
+   "va": "0x40e8ff4",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, sb, c0, c12, #7"
+  },
+  {
+   "va": "0x40eb9a8",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, sl, c0, c3, #2"
+  },
+  {
+   "va": "0x40ec6a4",
+   "kind": "cp15",
+   "insn": "mcr p15, #1, lr, c13, c0, #7"
+  },
+  {
+   "va": "0x411bb74",
+   "kind": "cp15",
+   "insn": "mcr p15, #1, r0, c1, c0, #0"
+  },
+  {
+   "va": "0x411bbf4",
+   "kind": "cp15",
+   "insn": "mcr p15, #1, r0, c1, c0, #0"
+  },
+  {
+   "va": "0x411bc60",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, r0, c8, c0, #0"
+  },
+  {
+   "va": "0x411bcc4",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, r0, c8, c0, #0"
+  },
+  {
+   "va": "0x41269f0",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, r4, c7, c0, #7"
+  },
+  {
+   "va": "0x412bba4",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, fp, c0, c15, #0"
+  },
+  {
+   "va": "0x412bd5c",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, fp, c0, c15, #0"
+  },
+  {
+   "va": "0x413da3c",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, pc, c0, c6, #1"
+  },
+  {
+   "va": "0x417117c",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, r0, c0, c1, #0"
+  },
+  {
+   "va": "0x4328ee8",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r3, c0, c0, #5"
+  },
+  {
+   "va": "0x4388af8",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, r2, c13, c12, #5"
+  },
+  {
+   "va": "0x43b9580",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r8, c0, c0, #7"
+  },
+  {
+   "va": "0x43f3268",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, fp, c2, c12, #5"
+  },
+  {
+   "va": "0x4419564",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, fp, c4, c12, #0"
+  },
+  {
+   "va": "0x4419608",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, fp, c4, c12, #0"
+  },
+  {
+   "va": "0x4423900",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, fp, c0, c2, #0"
+  },
+  {
+   "va": "0x4423920",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, fp, c0, c2, #0"
+  },
+  {
+   "va": "0x442ab98",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, fp, c0, c8, #5"
+  },
+  {
+   "va": "0x442adf0",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, fp, c0, c12, #1"
+  },
+  {
+   "va": "0x448e504",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, lr, c0, c14, #0"
+  },
+  {
+   "va": "0x44b9e4c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r0, c0, c0, #5"
+  },
+  {
+   "va": "0x44ba188",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, sl, c0, c0, #5"
+  },
+  {
+   "va": "0x44c7a5c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x44c7a80",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x44c7ab8",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r1, c0, c0, #5"
+  },
+  {
+   "va": "0x44c9c5c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r0, c0, c0, #5"
+  },
+  {
+   "va": "0x44ca710",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x44ca73c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x44ca788",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x44ca9b8",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r2, c0, c0, #5"
+  },
+  {
+   "va": "0x44cadd8",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, sl, c0, c0, #5"
+  },
+  {
+   "va": "0x44caf10",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r4, c7, c14, #1"
+  },
+  {
+   "va": "0x44caf20",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44caf50",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44caf54",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, r0, c0, c0, #1"
+  },
+  {
+   "va": "0x44caf7c",
+   "kind": "cp15",
+   "insn": "mcr p15, #2, r6, c0, c0, #0"
+  },
+  {
+   "va": "0x44caf80",
+   "kind": "barrier",
+   "insn": "isb sy"
+  },
+  {
+   "va": "0x44caf84",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, r1, c0, c0, #0"
+  },
+  {
+   "va": "0x44cafb0",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r8, c7, c14, #2"
+  },
+  {
+   "va": "0x44cafd4",
+   "kind": "cp15",
+   "insn": "mcr p15, #2, r6, c0, c0, #0"
+  },
+  {
+   "va": "0x44cafd8",
+   "kind": "barrier",
+   "insn": "dsb sy"
+  },
+  {
+   "va": "0x44cafdc",
+   "kind": "barrier",
+   "insn": "isb sy"
+  },
+  {
+   "va": "0x44cafe0",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44cb024",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r4, c7, c10, #1"
+  },
+  {
+   "va": "0x44cb034",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44cb064",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44cb068",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, r0, c0, c0, #1"
+  },
+  {
+   "va": "0x44cb090",
+   "kind": "cp15",
+   "insn": "mcr p15, #2, r6, c0, c0, #0"
+  },
+  {
+   "va": "0x44cb094",
+   "kind": "barrier",
+   "insn": "isb sy"
+  },
+  {
+   "va": "0x44cb098",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, r1, c0, c0, #0"
+  },
+  {
+   "va": "0x44cb0c4",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r8, c7, c10, #2"
+  },
+  {
+   "va": "0x44cb0e8",
+   "kind": "cp15",
+   "insn": "mcr p15, #2, r6, c0, c0, #0"
+  },
+  {
+   "va": "0x44cb0ec",
+   "kind": "barrier",
+   "insn": "dsb sy"
+  },
+  {
+   "va": "0x44cb0f0",
+   "kind": "barrier",
+   "insn": "isb sy"
+  },
+  {
+   "va": "0x44cb0f4",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44cb124",
+   "kind": "barrier",
+   "insn": "dsb sy"
+  },
+  {
+   "va": "0x44cb12c",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r0, c7, c5, #0"
+  },
+  {
+   "va": "0x44cb130",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r0, c7, c5, #6"
+  },
+  {
+   "va": "0x44cb134",
+   "kind": "barrier",
+   "insn": "dsb sy"
+  },
+  {
+   "va": "0x44cb138",
+   "kind": "barrier",
+   "insn": "isb sy"
+  },
+  {
+   "va": "0x44cb13c",
+   "kind": "barrier",
+   "insn": "dmb sy"
+  },
+  {
+   "va": "0x44cb76c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, r0, c0, c0, #5"
+  },
+  {
+   "va": "0x44cb7ec",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, sl, c0, c0, #5"
+  },
+  {
+   "va": "0x44cb8c8",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, sl, c0, c0, #5"
+  },
+  {
+   "va": "0x44cb96c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, sl, c0, c0, #5"
+  },
+  {
+   "va": "0x44cb9d8",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, sl, c0, c0, #5"
+  },
+  {
+   "va": "0x4534d98",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, apsr_nzcv, c14, c14, #1"
+  },
+  {
+   "va": "0x4536418",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, apsr_nzcv, c14, c14, #1"
+  },
+  {
+   "va": "0x4538b3c",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, lr, c11, c14, #5"
+  },
+  {
+   "va": "0x453a6b4",
+   "kind": "cp15",
+   "insn": "mrc p15, #5, lr, c12, c13, #5"
+  },
+  {
+   "va": "0x453ac98",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, apsr_nzcv, c13, c14, #1"
+  },
+  {
+   "va": "0x453be98",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, apsr_nzcv, c2, c13, #1"
+  },
+  {
+   "va": "0x4542638",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, lr, c4, c10, #5"
+  },
+  {
+   "va": "0x454548c",
+   "kind": "cp15",
+   "insn": "mrc p15, #1, lr, c5, c11, #5"
+  },
+  {
+   "va": "0x45c9a90",
+   "kind": "cp15",
+   "insn": "mcr p15, #6, lr, c10, c5, #1"
+  },
+  {
+   "va": "0x45cac40",
+   "kind": "cp15",
+   "insn": "mrc p15, #2, lr, c9, c13, #7"
+  },
+  {
+   "va": "0x4736c84",
+   "kind": "cp15",
+   "insn": "mcr p15, #7, lr, c14, c0, #7"
+  },
+  {
+   "va": "0x485c6e0",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, lr, c2, c8, #4"
+  },
+  {
+   "va": "0x48a270c",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, pc, c11, c15, #7"
+  },
+  {
+   "va": "0x48a3100",
+   "kind": "cp15",
+   "insn": "mcr p15, #1, lr, c9, c5, #7"
+  },
+  {
+   "va": "0x48a3110",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, pc, c15, c0, #0"
+  },
+  {
+   "va": "0x48a6a8c",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, apsr_nzcv, c0, c15, #7"
+  },
+  {
+   "va": "0x48a756c",
+   "kind": "cp15",
+   "insn": "mcr p15, #7, pc, c4, c14, #7"
+  },
+  {
+   "va": "0x48a873c",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, r1, c11, c11, #7"
+  },
+  {
+   "va": "0x48b1958",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, apsr_nzcv, c4, c10, #7"
+  },
+  {
+   "va": "0x48b2298",
+   "kind": "cp15",
+   "insn": "mrc p15, #0, lr, c1, c7, #7"
+  },
+  {
+   "va": "0x48bbc74",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, apsr_nzcv, c2, c2, #0"
+  },
+  {
+   "va": "0x48db670",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, pc, c5, c9, #7"
+  },
+  {
+   "va": "0x48dc7dc",
+   "kind": "cp15",
+   "insn": "mrc p15, #7, apsr_nzcv, c11, c0, #0"
+  },
+  {
+   "va": "0x48dcc00",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, lr, c6, c0, #0"
+  },
+  {
+   "va": "0x48e13cc",
+   "kind": "cp15",
+   "insn": "mcr p15, #0, pc, c0, c3, #7"
+  }
+ ],
+ "regions": [
+  {
+   "start": "0x4000004",
+   "end": "0x4000060",
+   "count": 2,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r2, c0, c0, #5",
+    "mrc p15, #0, r0, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x40e8ff4",
+   "end": "0x40e8ff4",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, sb, c0, c12, #7"
+   ]
+  },
+  {
+   "start": "0x40eb9a8",
+   "end": "0x40eb9a8",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, sl, c0, c3, #2"
+   ]
+  },
+  {
+   "start": "0x40ec6a4",
+   "end": "0x40ec6a4",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #1, lr, c13, c0, #7"
+   ]
+  },
+  {
+   "start": "0x411bb74",
+   "end": "0x411bcc4",
+   "count": 4,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #1, r0, c1, c0, #0",
+    "mcr p15, #1, r0, c1, c0, #0",
+    "mrc p15, #5, r0, c8, c0, #0",
+    "mrc p15, #5, r0, c8, c0, #0"
+   ]
+  },
+  {
+   "start": "0x41269f0",
+   "end": "0x41269f0",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, r4, c7, c0, #7"
+   ]
+  },
+  {
+   "start": "0x412bba4",
+   "end": "0x412bd5c",
+   "count": 2,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, fp, c0, c15, #0",
+    "mrc p15, #7, fp, c0, c15, #0"
+   ]
+  },
+  {
+   "start": "0x413da3c",
+   "end": "0x413da3c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, pc, c0, c6, #1"
+   ]
+  },
+  {
+   "start": "0x417117c",
+   "end": "0x417117c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #1, r0, c0, c1, #0"
+   ]
+  },
+  {
+   "start": "0x4328ee8",
+   "end": "0x4328ee8",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r3, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x4388af8",
+   "end": "0x4388af8",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, r2, c13, c12, #5"
+   ]
+  },
+  {
+   "start": "0x43b9580",
+   "end": "0x43b9580",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, r8, c0, c0, #7"
+   ]
+  },
+  {
+   "start": "0x43f3268",
+   "end": "0x43f3268",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #1, fp, c2, c12, #5"
+   ]
+  },
+  {
+   "start": "0x4419564",
+   "end": "0x4419608",
+   "count": 2,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, fp, c4, c12, #0",
+    "mrc p15, #5, fp, c4, c12, #0"
+   ]
+  },
+  {
+   "start": "0x4423900",
+   "end": "0x4423920",
+   "count": 2,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #1, fp, c0, c2, #0",
+    "mrc p15, #1, fp, c0, c2, #0"
+   ]
+  },
+  {
+   "start": "0x442ab98",
+   "end": "0x442ab98",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, fp, c0, c8, #5"
+   ]
+  },
+  {
+   "start": "0x442adf0",
+   "end": "0x442adf0",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, fp, c0, c12, #1"
+   ]
+  },
+  {
+   "start": "0x448e504",
+   "end": "0x448e504",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, lr, c0, c14, #0"
+   ]
+  },
+  {
+   "start": "0x44b9e4c",
+   "end": "0x44b9e4c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r0, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x44ba188",
+   "end": "0x44ba188",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, sl, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x44c7a5c",
+   "end": "0x44c7ab8",
+   "count": 3,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r2, c0, c0, #5",
+    "mrc p15, #0, r2, c0, c0, #5",
+    "mrc p15, #0, r1, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x44c9c5c",
+   "end": "0x44c9c5c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r0, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x44ca710",
+   "end": "0x44ca788",
+   "count": 3,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r2, c0, c0, #5",
+    "mrc p15, #0, r2, c0, c0, #5",
+    "mrc p15, #0, r2, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x44ca9b8",
+   "end": "0x44ca9b8",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r2, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x44cadd8",
+   "end": "0x44cb13c",
+   "count": 31,
+   "kinds": [
+    "barrier",
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, sl, c0, c0, #5",
+    "mcr p15, #0, r4, c7, c14, #1",
+    "dmb sy",
+    "dmb sy",
+    "mrc p15, #1, r0, c0, c0, #1",
+    "mcr p15, #2, r6, c0, c0, #0",
+    "isb sy",
+    "mrc p15, #1, r1, c0, c0, #0",
+    "mcr p15, #0, r8, c7, c14, #2",
+    "mcr p15, #2, r6, c0, c0, #0",
+    "dsb sy",
+    "isb sy",
+    "dmb sy",
+    "mcr p15, #0, r4, c7, c10, #1",
+    "dmb sy",
+    "dmb sy",
+    "mrc p15, #1, r0, c0, c0, #1",
+    "mcr p15, #2, r6, c0, c0, #0",
+    "isb sy",
+    "mrc p15, #1, r1, c0, c0, #0",
+    "mcr p15, #0, r8, c7, c10, #2",
+    "mcr p15, #2, r6, c0, c0, #0",
+    "dsb sy",
+    "isb sy",
+    "dmb sy",
+    "dsb sy",
+    "mcr p15, #0, r0, c7, c5, #0",
+    "mcr p15, #0, r0, c7, c5, #6",
+    "dsb sy",
+    "isb sy",
+    "dmb sy"
+   ]
+  },
+  {
+   "start": "0x44cb76c",
+   "end": "0x44cb9d8",
+   "count": 5,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, r0, c0, c0, #5",
+    "mrc p15, #0, sl, c0, c0, #5",
+    "mrc p15, #0, sl, c0, c0, #5",
+    "mrc p15, #0, sl, c0, c0, #5",
+    "mrc p15, #0, sl, c0, c0, #5"
+   ]
+  },
+  {
+   "start": "0x4534d98",
+   "end": "0x4534d98",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, apsr_nzcv, c14, c14, #1"
+   ]
+  },
+  {
+   "start": "0x4536418",
+   "end": "0x4536418",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, apsr_nzcv, c14, c14, #1"
+   ]
+  },
+  {
+   "start": "0x4538b3c",
+   "end": "0x4538b3c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, lr, c11, c14, #5"
+   ]
+  },
+  {
+   "start": "0x453a6b4",
+   "end": "0x453a6b4",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #5, lr, c12, c13, #5"
+   ]
+  },
+  {
+   "start": "0x453ac98",
+   "end": "0x453ac98",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, apsr_nzcv, c13, c14, #1"
+   ]
+  },
+  {
+   "start": "0x453be98",
+   "end": "0x453be98",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, apsr_nzcv, c2, c13, #1"
+   ]
+  },
+  {
+   "start": "0x4542638",
+   "end": "0x4542638",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #1, lr, c4, c10, #5"
+   ]
+  },
+  {
+   "start": "0x454548c",
+   "end": "0x454548c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #1, lr, c5, c11, #5"
+   ]
+  },
+  {
+   "start": "0x45c9a90",
+   "end": "0x45c9a90",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #6, lr, c10, c5, #1"
+   ]
+  },
+  {
+   "start": "0x45cac40",
+   "end": "0x45cac40",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #2, lr, c9, c13, #7"
+   ]
+  },
+  {
+   "start": "0x4736c84",
+   "end": "0x4736c84",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #7, lr, c14, c0, #7"
+   ]
+  },
+  {
+   "start": "0x485c6e0",
+   "end": "0x485c6e0",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, lr, c2, c8, #4"
+   ]
+  },
+  {
+   "start": "0x48a270c",
+   "end": "0x48a270c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, pc, c11, c15, #7"
+   ]
+  },
+  {
+   "start": "0x48a3100",
+   "end": "0x48a3110",
+   "count": 2,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #1, lr, c9, c5, #7",
+    "mcr p15, #0, pc, c15, c0, #0"
+   ]
+  },
+  {
+   "start": "0x48a6a8c",
+   "end": "0x48a6a8c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, apsr_nzcv, c0, c15, #7"
+   ]
+  },
+  {
+   "start": "0x48a756c",
+   "end": "0x48a756c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #7, pc, c4, c14, #7"
+   ]
+  },
+  {
+   "start": "0x48a873c",
+   "end": "0x48a873c",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, r1, c11, c11, #7"
+   ]
+  },
+  {
+   "start": "0x48b1958",
+   "end": "0x48b1958",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, apsr_nzcv, c4, c10, #7"
+   ]
+  },
+  {
+   "start": "0x48b2298",
+   "end": "0x48b2298",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #0, lr, c1, c7, #7"
+   ]
+  },
+  {
+   "start": "0x48bbc74",
+   "end": "0x48bbc74",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, apsr_nzcv, c2, c2, #0"
+   ]
+  },
+  {
+   "start": "0x48db670",
+   "end": "0x48db670",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, pc, c5, c9, #7"
+   ]
+  },
+  {
+   "start": "0x48dc7dc",
+   "end": "0x48dc7dc",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mrc p15, #7, apsr_nzcv, c11, c0, #0"
+   ]
+  },
+  {
+   "start": "0x48dcc00",
+   "end": "0x48dcc00",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, lr, c6, c0, #0"
+   ]
+  },
+  {
+   "start": "0x48e13cc",
+   "end": "0x48e13cc",
+   "count": 1,
+   "kinds": [
+    "cp15"
+   ],
+   "insns": [
+    "mcr p15, #0, pc, c0, c3, #7"
+   ]
+  }
+ ]
+}

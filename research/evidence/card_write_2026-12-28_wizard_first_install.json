@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-28 03:45（读卡）；2026-12-28 04:30 复核并备份",
+  "card": "F:/（exFAT，卡在电脑里）",
+  "record_type": "card_state_after_user_run_wizard",
+  "operator": "用户本人用桌面向导操作（首次安装 + LUT 管理换槽）；助手只做只读读卡，没有写入、没有删除",
+  "how": "ls 列目录 + 逐文件 SHA-256 + 把插件文件只读拷贝到 firmware/dumps/card_backups/card_backup_2026-12-28_wizard_first_install/（逐字节 cmp 一致）",
+  "card_root": {
+    "G95__V13.bin": {"size": 103067136, "mtime": "2026-12-28 00:19:08", "sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c", "note": "底座固件（= 当前底座 68eb2f0a…）。用户首次安装时用的还是 2026-12-27 的发布包，没有“写插件后自动删除底座固件”，所以留在卡根；相机按回放会先提示“是否更新固件”"},
+    "G95LDR.BIN": {"size": 131024, "mtime": "2026-12-28 00:59:25", "sha256": "22d0f073f7a3d2521f7e0357d99656028708daafb6fd472fff47a02886118eb3"},
+    "G95FONT.BIN": {"size": 46580, "mtime": "2026-12-28 00:59:25", "sha256": "53d6ffe37747fcfe7faffc6976ff490526c3bbaab5271ba277a713b3b192ba41"},
+    "G95LUTS.BIN": {"size": 80055, "mtime": "2026-12-28 01:50:57", "sha256": "1e9aeaa75147928206a40e04d5328d95b8a97c2d8a41dd1f9e62f94e09ad554e"},
+    "G95NAMES.BIN": {"size": 3472, "mtime": "2026-12-28 01:50:57", "sha256": "5a595c903f5284cfc39e4ed8bf6ea670a96a6f1c8169670d777ab28cc8d5aa32"},
+    "G95CFG.BIN": {"size": 120, "mtime": "2026-12-28 02:53:26", "sha256": "ce720588a9b256024e7876aff6bdd4ff9eff389fe6964dcd05f0cdd6ba063ce1", "note": "插件自己写的设置文件"},
+    "G95MENU.BIN": {"size": 256, "mtime": "2026-12-28 03:07:30", "sha256": "6ca0027e6f190cfcac81cdb01191c4a5f395bce9aaae0687de2b52978d82e280", "note": "插件自己写的菜单状态"},
+    "G95DBG.BIN": {"size": 1024, "mtime": "2026-12-28 03:19:20", "sha256": "8018a04baa67864c9f5e763d7355c55835b01de9b607eae0a8102cef23c352ec", "note": "插件调试记录"},
+    "G95GYRO.BIN": {"size": 16896, "mtime": "2026-12-28 02:54:14", "sha256": "029ef06407243b149e2fe1c3d2b167b54e1b263bc0cf7013e0603f7cad61ca38", "note": "陀螺仪导出文件"}
+  },
+  "slots": [
+   "富士 Velvia 50", "富士 Provia 100F", "经典正片 Cl.Chrome", "经典负片 Cl.Neg", "黑白 Acros 100", "电影 Eterna",
+   "柔和 Astia 100F", "富士 Pro 400H", "富士 Pro 160C", "富士 Pro 800Z", "富士 Reala 100", "Superia 400",
+   "Kodak Portra 400", "Kodak Portra 800", "Kodak Ektar 100", "Kodak Tri-X 400", "Kodak 2383", "Agfa Ultra Color 100",
+   "Fuji 3513", "Ilford HP5 400", "Ilford Delta 3200", "Polaroid 669", "Kodak Kodachrome 64", "False colour"
+  ],
+  "reading": [
+   "程序 + 字库 = v13.17（22d0f073… + 53d6ffe3…），和发布包里的完全相同。",
+   "24 槽 = 推荐 24，唯独第 24 槽是 False colour（默认是 Agfa Vista 200）：用户 01:50 在 LUT 管理临时换的；所以相机菜单里找不到 Agfa Vista 200，不是版本不对。",
+   "和软件现在的默认包（8bf2726d… / c64144c7…）逐槽比较：24 槽里 23 槽的表字节和 flags 完全相同，只有第 24 槽不同。",
+   "卡根的 G95__V13.bin 就是底座固件本身（68eb2f0a…），留在卡根会让相机每次按回放先问“是否更新固件”。",
+   "没有 MC381e.upd，没有其他固件文件。"
+  ],
+  "not_done": [
+   "没有删卡上的 G95__V13.bin（等用户决定）。",
+   "没有把第 24 槽换回 Agfa Vista 200（等用户决定；可用新版软件“插件更新 → 高级选项 → 写插件 + 字体 + 推荐 24 槽”一次解决）。"
+  ],
+  "backup": "firmware/dumps/card_backups/card_backup_2026-12-28_wizard_first_install/（8 个插件/数据文件 + MANIFEST.sha256；G95__V13.bin 未拷贝，它与 artifacts/base/postboot1_probe/G95__V13.bin 相同）"
+ }

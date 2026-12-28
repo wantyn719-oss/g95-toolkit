@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_b4a_install_diagnostic",
+  "plugin": {
+    "path": "archive/experiments/menu_proto/G95LDR.BIN",
+    "sha256": "dddd555f7af382b5e91f1f5fa409ac20273349349233589bedabd0ae2656ea7c",
+    "change": "installer logs key-site word (+0x2C) and patch status (+0x30)",
+    "audit": "g95-tools/g95_menu_proto_audit.py -> MENU PROTO (B4a) STATIC AUDIT PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once (load); wait 3 s; power off; card to PC",
+    "note": "no key presses; camera stayed in playback"
+  },
+  "log": {
+    "path": "A:\\G95MENU.BIN",
+    "size": 128,
+    "sha256": "e3867f336ae478de9c7dbc99a3f4fcf6ab2d0afb595c0470f2723b28a4949f6a",
+    "fields": {
+      "magic": "MENU",
+      "key_site_word": "0xFE84F177 (original)",
+      "install_status": 1,
+      "scans": 0
+    }
+  },
+  "finding": {
+    "hook_installed": true,
+    "why_scans_zero": "the diagnostic test stayed in playback and pressed no shooting-mode keys; the normal-mode key scan is not exercised in playback, so the stub's scans counter stayed 0",
+    "not_a_failure": "the hook is now installed; the state machine simply was not exercised",
+    "next": "rerun the full B4a sequence with the diagnostic build: half-press to shooting, short Playback, long-hold Playback, dial 2+2, long-hold again, Playback flush"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "ks_writes": "none"
+  }
+}

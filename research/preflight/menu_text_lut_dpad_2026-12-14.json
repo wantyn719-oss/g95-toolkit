@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:/g95\\archive/experiments/menu_text_lut_dpad\\G95LDR.BIN",
+  "sha256": "43a7ef68547b9c82720224532277041c9891a279b77529394fff67e2848b7d4a",
+  "size": 87752,
+  "checks": [
+    {
+      "name": "plugin_sha_matches_report",
+      "pass": true,
+      "detail": "43a7ef68547b9c82720224532277041c9891a279b77529394fff67e2848b7d4a"
+    },
+    {
+      "name": "keyscan_orig",
+      "pass": true,
+      "detail": "0xfe84f177"
+    },
+    {
+      "name": "funnel_orig",
+      "pass": true,
+      "detail": "0x3a14b570"
+    },
+    {
+      "name": "live_orig",
+      "pass": true,
+      "detail": "0xfb37f7ff"
+    },
+    {
+      "name": "still_orig",
+      "pass": true,
+      "detail": "0xb8ebf7ff"
+    },
+    {
+      "name": "egl_wait_by_name",
+      "pass": true,
+      "detail": "0x490f873"
+    },
+    {
+      "name": "plugin_calls_it",
+      "pass": true,
+      "detail": "0x8490f872"
+    },
+    {
+      "name": "frozen_sha",
+      "pass": true,
+      "detail": "92e8ad7a17dc455b16b07c93340c69f8c05a09e94f4c3fa815d9c985da15d4fb"
+    },
+    {
+      "name": "only_stub_changed",
+      "pass": true,
+      "detail": {
+        "min": "0x4e6",
+        "max": "0x5e3"
+      }
+    },
+    {
+      "name": "stub_one_external_call",
+      "pass": true,
+      "detail": [
+        "bl #0x840f0c02"
+      ]
+    },
+    {
+      "name": "stub_calls_key_scan",
+      "pass": true,
+      "detail": "bl #0x840f0c02"
+    },
+    {
+      "name": "stub_no_ks_store",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "stub_fits",
+      "pass": true,
+      "detail": {
+        "len": 292,
+        "max": "0x140"
+      }
+    },
+    {
+      "name": "stub_has_0x400",
+      "pass": true,
+      "detail": [
+        "push {r0, r1, r2, r3, r4, r5, r6, r7, lr}",
+        "bl #0x840f0c02",
+        "movw r3, #0xd00",
+        "movt r3, #0x847c",
+        "ldr r0, [r3, #0x34]",
+        "adds r0, #1"
+      ]
+    },
+    {
+      "name": "stub_has_4",
+      "pass": true,
+      "detail": [
+        "push {r0, r1, r2, r3, r4, r5, r6, r7, lr}",
+        "bl #0x840f0c02",
+        "movw r3, #0xd00",
+        "movt r3, #0x847c",
+        "ldr r0, [r3, #0x34]",
+        "adds r0, #1"
+      ]
+    },
+    {
+      "name": "stub_has_8",
+      "pass": true,
+      "detail": [
+        "push {r0, r1, r2, r3, r4, r5, r6, r7, lr}",
+        "bl #0x840f0c02",
+        "movw r3, #0xd00",
+        "movt r3, #0x847c",
+        "ldr r0, [r3, #0x34]",
+        "adds r0, #1"
+      ]
+    },
+    {
+      "name": "stub_has_0x20",
+      "pass": true,
+      "detail": [
+        "push {r0, r1, r2, r3, r4, r5, r6, r7, lr}",
+        "bl #0x840f0c02",
+        "movw r3, #0xd00",
+        "movt r3, #0x847c",
+        "ldr r0, [r3, #0x34]",
+        "adds r0, #1"
+      ]
+    },
+    {
+      "name": "stub_has_1",
+      "pass": true,
+      "detail": [
+        "push {r0, r1, r2, r3, r4, r5, r6, r7, lr}",
+        "bl #0x840f0c02",
+        "movw r3, #0xd00",
+        "movt r3, #0x847c",
+        "ldr r0, [r3, #0x34]",
+        "adds r0, #1"
+      ]
+    },
+    {
+      "name": "sim_pass",
+      "pass": true,
+      "detail": "key: AF/AE opens in playback; Up/Down while closed do nothing\nkey: Down wraps 1,2,0; Up wraps 2,1 (steps=5)\nkey: second AF/AE does not change the selection\nkey: SET closes, guard cleared, close=1 setclose=1\nkey: Left closes as well (close=2 setclose=2)\nkey: Playback exit closes (flags=0, close=3)\nks: no writes outside the key words the test itself set\nMENU DPAD KEY SIM PASS\n"
+    },
+    {
+      "name": "sim_wrap",
+      "pass": true,
+      "detail": "key: AF/AE opens in playback; Up/Down while closed do nothing\nkey: Down wraps 1,2,0; Up wraps 2,1 (steps=5)\nkey: second AF/AE does not change the selection\nkey: SET closes, guard cleared, close=1 setclose=1\nkey: Left closes as well (close=2 setclose=2)\nkey: Playback exit closes (flags=0, close=3)\nks: no writes outside the key words the test itself set\nMENU DPAD KEY SIM PASS\n"
+    },
+    {
+      "name": "sim_afae_no_cycle",
+      "pass": true,
+      "detail": "key: AF/AE opens in playback; Up/Down while closed do nothing\nkey: Down wraps 1,2,0; Up wraps 2,1 (steps=5)\nkey: second AF/AE does not change the selection\nkey: SET closes, guard cleared, close=1 setclose=1\nkey: Left closes as well (close=2 setclose=2)\nkey: Playback exit closes (flags=0, close=3)\nks: no writes outside the key words the test itself set\nMENU DPAD KEY SIM PASS\n"
+    }
+  ],
+  "pass": true,
+  "notes": "rule 10: hook words from the real firmware, eglWaitClient resolved by name; display and LUT halves byte-identical to the hardware-verified 92e8ad7a snapshot"
+}

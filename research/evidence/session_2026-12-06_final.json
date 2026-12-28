@@ -1,0 +1,95 @@
+{
+  "ts": "2026-12-06 15:35:44",
+  "title": "2026-12-06 完整发现存档：地址模型错误是所有失败的根源",
+  "camera_state": "已刷回官方 V1.2，完好可用",
+  "confirmed_facts": [
+    {
+      "fact": "MMU 页表基址 = 0x83E70000（loader3 @0x4F8-0x510: TLBIALL / TTBR0=r0 / DACR=0xFFFFFFFF）",
+      "evidence": "02_loader3.bin 反汇编 + 实机读 0x83E70000 得描述符 0x00015C06"
+    },
+    {
+      "fact": "页表是 1:1 恒等映射，虚拟 == 物理",
+      "evidence": "实机读页表全部 80 项：VA 0x04000000 -> PA 0x04000000 等"
+    },
+    {
+      "fact": "全部 0x00000000..0x0FFFFFFF 属性 0x15C06 = Cached, XN-clear, AP=7",
+      "evidence": "与 Luminol S5 页表属性完全一致 -> 同代 Venus Engine"
+    },
+    {
+      "fact": "program (9.9MB) 全片 0 条 CP15 / 0 条 dsb/isb/dmb",
+      "evidence": "capstone 分块全片扫描",
+      "implication": "program 无缓存同步能力 -> RAM 热补丁改代码后 CPU 取到旧 I-cache -> 黑屏。纯内存热补丁路线在 G95 不成立"
+    },
+    {
+      "fact": "0x83E80000 / 0x83E70000 / 0x84000000 在 program 里作为字面量出现 0 次",
+      "evidence": "全片 4 字节对齐扫描",
+      "implication": "服务模式 USB 的读写地址不在 program 地址空间内 -> USB 命令走独立地址路径（可能经 MMIO 桥或另一 CPU 核），不是 CPU 直接用的虚拟地址"
+    }
+  ],
+  "the_core_contradiction": {
+    "observation_1": "服务窗口 0x83E80000 读到 program 偏移 0（74 f0 9f e5）",
+    "observation_2": "虚拟地址 0x04000000 读到 a0 42 f1 dc（不是 program）",
+    "observation_3": "全物理内存扫描（0x00000000..0x90000000，每 4KiB）找不到 program 开头",
+    "observation_4": "probe7 的 stub 写在 0x847C0000（服务窗口），读回完好；但 CPU 执行的虚拟 0x04940000 是数据表(11 14 17 1a...)",
+    "conclusion": "服务模式 0x5C/0x9C 命令的地址语义未明。它不是简单的物理地址直读——否则虚拟 0x04000000（=物理 0x04000000）应该能读到 program。必须先搞清这个语义，才能设计正确的 stub 地址。"
+  },
+  "hook_sites_tested": [
+    {
+      "site": "0x040F8910 开机分发器",
+      "method": "flash(v1) + RAM(校准)",
+      "result": "服务模式失效，拔电池恢复",
+      "reason": "在开机模式判定链里"
+    },
+    {
+      "site": "0x04270C24 周期任务",
+      "method": "flash(v2) + RAM",
+      "result": "写挂点立即断线（两次一致）",
+      "reason": "服务模式自身依赖它"
+    },
+    {
+      "site": "0x042A8320 SEPENV 读主路径",
+      "method": "flash(v3)",
+      "result": "刷入成功、相机正常，但正常开机不触发",
+      "reason": "该分支正常开机不走"
+    },
+    {
+      "site": "0x042A832C SEPENV 第二调用点",
+      "method": "RAM",
+      "result": "补丁活过开关机但不触发",
+      "reason": "同上"
+    },
+    {
+      "site": "0x040F8946 bootcheck",
+      "method": "RAM",
+      "result": "黑屏，拔电池恢复",
+      "reason": "开机早期，stub 位置未映射/无缓存同步"
+    },
+    {
+      "site": "0x040F9060 RTOS 消息循环（消息 0xE001）",
+      "method": "flash(probe7)",
+      "result": "挂点确认生效（按快门黑屏/拍照失败），但 stub 未执行（魔数未写）",
+      "reason": "stub 虚拟地址 0x04940000 不是 CPU 执行的那份内存"
+    }
+  ],
+  "what_worked": [
+    "probe3/probe7 flash 刷入流程（arm2 -> 拔USB -> 回放键）",
+    "官方包救砖（回放键直接刷回，签名有效无需解锁）",
+    "纯内存可逆测试（拔电池即恢复）",
+    "g95_sdcard.py 安全卡操作（GetDriveTypeW==REMOVABLE）"
+  ],
+  "errors_i_made": [
+    "地址模型错误：长期假设『物理 = 虚拟 + 0x7FE80000』，实机证明是 1:1 恒等映射",
+    "误判用户观察：把『按快门黑屏』先当成 stub 触发，后当成相机正常现象，用户纠正",
+    "SD 卡脚本安全隐患：宽松判据把 C 盘误判为 SD 卡（用户指出），已修为 REMOVABLE 硬判断",
+    "反复盲试挂点，浪费了用户的电池拔插次数"
+  ],
+  "next_step": {
+    "blocker": "服务模式 0x5C/0x9C 命令的地址语义",
+    "how_to_resolve": [
+      "离线：找服务模式 USB handler 的实现（op 0x5C/0x9B/0x9C 的分发点），看它如何把 USB 传来的地址转成实际内存访问",
+      "实机（需用户配合）：用同一物理地址在两个不同窗口读取，比对内容是否一致，确定别名关系",
+      "参考：G97/GX9 的 lumix_scan.py / gx9_usb_capture 文档里是否说明了地址语义"
+    ],
+    "until_resolved": "不要设计任何新的 stub 地址或挂点——今天的 probe7 就是教训：挂点对了，stub 地址错了"
+  }
+}

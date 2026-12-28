@@ -1,0 +1,130 @@
+{
+  "ts": "2026-12-07",
+  "module": "文件系统 (FS)",
+  "status": "结构已定位，签名待精确定义",
+  "entry_points": [
+    {
+      "va": "0x42E9238",
+      "runtime": "0x841E9238",
+      "callers": 10,
+      "stack_frame": "0x44 + 14 pushed regs",
+      "role_guess": "fs_open (File 方法 1)",
+      "evidence": [
+        "返回 0xA401 当 r0/r1/r2/r4 任一为 NULL",
+        "调 0x42E7A7C 做参数校验",
+        "取 [r1+8]/[r1+0xc]/[r1+6] 判断驱动/模式",
+        "内部调 0x411C3C0 / 0x411C2CC 分支",
+        "错误码 0xA401/0xA200/0xA411/0xB001"
+      ]
+    },
+    {
+      "va": "0x42E93B2",
+      "runtime": "0x841E93B2",
+      "callers": 10,
+      "stack_frame": "small",
+      "role_guess": "fs_close (File 方法 2)",
+      "evidence": [
+        "先调 0x42E9382 再判断 [sp]==2",
+        "错误码 0xA401/0xC301",
+        "调 0x411D548 / 0x4265FCE"
+      ]
+    },
+    {
+      "va": "0x42E93F2",
+      "runtime": "0x841E93F2",
+      "callers": "?",
+      "stack_frame": "0x248 (584 B)",
+      "role_guess": "fs_read (大缓冲区特征)",
+      "evidence": [
+        "栈帧 584 字节",
+        "调 0x411C810 / 0x411EA22 / 0x412B59C",
+        "错误码 0xA401/0xB001"
+      ]
+    },
+    {
+      "va": "0x42E8872",
+      "runtime": "0x841E8872",
+      "callers": "from 0x437F61A",
+      "role_guess": "File 方法 (可能 stat/seek)"
+    },
+    {
+      "va": "0x42E8F40",
+      "runtime": "0x841E8F40",
+      "callers": "from 0x437F658",
+      "role_guess": "File 方法"
+    },
+    {
+      "va": "0x42E7A7C",
+      "runtime": "0x841E7A7C",
+      "role": "参数校验, 返回 0xA401",
+      "evidence": [
+        "movw r2, #0xa401 在函数开头"
+      ]
+    },
+    {
+      "va": "0x437F5B0",
+      "runtime": "0x845F5B0",
+      "callers": 6,
+      "role": "文件存在性检查 (返回 0=存在,1=不存在)",
+      "evidence": [
+        "调 0x42E9238 + 0x42E93B2",
+        "sub r0,r4,#0xa500 / subs #8 判断返回码",
+        "被更新引擎 0x40FBD32/0x40FBD40 调用"
+      ]
+    }
+  ],
+  "error_codes": {
+    "0xA401": "参数错误 — Luminol S5 文档确认: FS_SEEK 传 POSIX whence=0 返回 0xA401",
+    "0xA200": "未知 (0x42E92AE 做 sub #0xa200; subs #2)",
+    "0xA411": "未知 (0x42E92D8 / 0x42E934E)",
+    "0xB001": "未知 (0x42E92D2 / 0x42E9424)",
+    "0xC301": "未知 (0x42E9396)"
+  },
+  "sd_paths_found": [
+    {
+      "va": "0x41D1320",
+      "text": "A:\\DCIM\\G_DW.TXT"
+    },
+    {
+      "va": "0x41D1334",
+      "text": "A:\\DCIM\\HORI.TXT"
+    },
+    {
+      "va": "0x41D1348",
+      "text": "A:\\DCIM\\G_UP.TXT"
+    },
+    {
+      "va": "0x41D135C",
+      "text": "A:\\DCIM\\SEP_NG.TXT"
+    },
+    {
+      "va": "0x41D1370",
+      "text": "A:\\DCIM\\SEP_OK.TXT"
+    },
+    {
+      "va": "0x40FBE08",
+      "text": "a:\\%s.upd  (官方更新路径模板)"
+    },
+    {
+      "va": "0x40FBE14",
+      "text": "a:\\%se.upd  (⚠️ mode=3 抹校准, 禁用)"
+    },
+    {
+      "va": "0x42529EC",
+      "text": "A:\\LCD_PIC1"
+    },
+    {
+      "va": "0x4257D2C",
+      "text": "A:\\koutei.dyc"
+    },
+    {
+      "va": "0x434EADC",
+      "text": "A:\\gyro_yaw.txt"
+    },
+    {
+      "va": "0x43BCAC4",
+      "text": "A:\fRes_NG.txt"
+    }
+  ],
+  "next": "精确定义 fs_open/read/close 的参数签名 — 需要对比 Luminol S5 的 ABI (fs_parse_path/fs_open/fs_read/fs_close) 并在 G95 上验证参数顺序"
+}

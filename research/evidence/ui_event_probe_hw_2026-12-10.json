@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "kind": "hardware_read_only_diagnostic",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "run1": {
+    "plugin": "archive/experiments/ui_event_probe/G95LDR.BIN",
+    "plugin_sha256": "56c6c995620e893a14738d1e918c83b44bfeaaa64012bef0e1ccab0598fd9b30",
+    "log": "A:\\G95EVT.BIN, 72 B, count=16",
+    "log_sha256": "df6a180e20112296fe0e9b141cb89d782e37e9e9f2c0145db37eabbf897c2df5",
+    "events": "0x6D101 once, then 0x0FF001 x15 (ring filled)",
+    "note": "Battery pull was needed first; without it the loader guard skipped the plugin."
+  },
+  "run2": {
+    "plugin": "archive/experiments/ui_event_filter/G95LDR.BIN",
+    "plugin_sha256": "aca60ea8cbaa7af884ef9012b43f52fa770bba50c250ada8be9c28bd22421adb",
+    "ignore_type": "0x0FF001",
+    "log": "A:\\G95EVT.BIN, 72 B, count=2",
+    "log_sha256": "86a188a4be917629179a5641c45b5919431e3f469a4ae81968434ba4c90700d6",
+    "events": "0x6D101, 0x6D101",
+    "keys_pressed": "Playback (load), DISP, AF/AE LOCK, Playback",
+    "conclusion": "No key-specific event types; the UI event loop only emitted parameter events. 0x0FF001 is a recurring flood. The 0x6D10x path is not the physical key mapping."
+  },
+  "tests": {
+    "plugin_loaded": true,
+    "log_written": true,
+    "flash_touched": false,
+    "key_mapping": "negative"
+  },
+  "next": "Use the RAM snapshot plugin with a simple trigger on 0x6D101; compare memory before/after keys."
+}

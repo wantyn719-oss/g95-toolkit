@@ -1,0 +1,68 @@
+{
+  "version": "NOVA v13.1-zh",
+  "date": "2026-12-21",
+  "plugin_sha256": "482445da96e927270a5367a8d086b0f17889d56193741e365303a92e86854215",
+  "font_sha256": "69a2719abefdb908aa9dc589e71fd2afe410a14e34a2054c1b032ade1d40a046",
+  "font_version": 2,
+  "state_magic": "N13F",
+  "total_checks": 11,
+  "passed": 11,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "g95_addr_self_test",
+      "pass": true,
+      "detail": "g95_addr self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 2 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_crc32",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "font_v2_hdr_crc32",
+      "pass": true,
+      "detail": "ver=2, payload=36976 B, slots=255, goff=256, crc=0x728a1d1b"
+    },
+    {
+      "name": "font_v2_pad_budget",
+      "pass": true,
+      "detail": "va=0x847b6f00..0x847c0000, free_pad=85760 B"
+    },
+    {
+      "name": "legacy_widths_zero",
+      "pass": true,
+      "detail": "256 B zeroed"
+    },
+    {
+      "name": "reserve_zero",
+      "pass": true,
+      "detail": "25896 B free"
+    },
+    {
+      "name": "data_budget",
+      "pass": true,
+      "detail": "8416/8704 B"
+    },
+    {
+      "name": "text_aa_v131_budget",
+      "pass": true,
+      "detail": "168/256 B"
+    },
+    {
+      "name": "glyph_card",
+      "pass": true,
+      "detail": "glyphs=254/846, max_card=219/240px"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "incident": "postboot1 UI-loop loader base froze normal boot",
+  "date": "2026-12-09",
+  "camera": "Panasonic DC-G95 (MC381), official V1.2",
+  "flashed_image": {
+    "path": "artifacts/base/postboot1_probe/G95__V13.bin",
+    "sha256": "231f2e0c1c1f52f005226808e0fc4cfeb01e40ae61c853bbe0fb28e323bd0a66",
+    "archived_as": "archive/legacy/images/G95__V13_231f2e0c_bricked.bin",
+    "hook": "postboot1 file 0x30, bl 0x47F0030 -> program tail bridge 0x04940000 (runtime 0x847C0000)",
+    "payload_runtime": "0x847C0800"
+  },
+  "test_plugin": {
+    "path": "archive/experiments/ui_loader_probe/G95LDR.BIN",
+    "sha256": "aa83a6349bf9ac9e627c86ca4c36dbb80b6ab6ab84c3a71e21b405ea9b4995ca",
+    "expected_marker": "UILOAD at A:\\G95W.TXT"
+  },
+  "symptom": "After the update completed, the camera did not boot (froze). A:\\G95W.TXT still contained the old G95WRITE record; UILOAD never appeared.",
+  "rescue": {
+    "package": "firmware/official/MC381.upd",
+    "sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c",
+    "method": "official MC381.upd on card -> power off -> Playback -> confirm; fallback channel 4 (drive dial self-timer + hold DISP+AF/AE LOCK at power-on)",
+    "result": "camera recovered to official V1.2 (user confirmed 2026-12-09)"
+  },
+  "root_causes_found_statically": [
+    {
+      "id": "hook-target-bias",
+      "detail": "The actual cause of BOTH postboot1 freezes. The builder encoded the postboot1 BL as 'bl 0x04940000', copied from the program link address of the bridge. postboot1 is linked at 0x047F0000 with a +0x80000000 runtime bias, so the CPU computed 0x847F0030 + (0x04940000 - 0x047F0030) = 0x84940000, not the bridge at 0x847C0000. The payload never executed; the CPU jumped to unmapped/garbage memory. The correct encoded target is 0x047C0000 (common address), giving runtime 0x847C0000.",
+      "fix": "use L2.encode_bl(HOOK_PB1_VA, BRIDGE_CPU) with BRIDGE_CPU=0x047C0000; Capstone now shows 'bl 0x47c0000' at 0x047F0030, and runtime = 0x847C0000. Corrected image ca9ac2e6...",
+      "post_fix_audit": "bridge entry 0x847C0000; bl 0x8424285E (cache flush) correct; bx 0x847C0801 (Thumb bit set) correct; all 8 payload FS call deltas resolve to 0x841FF534 / 0x84168268 / 0x841693F2 / 0x84168490 / 0x8416839E / 0x8424285E; program tail windows 0x940000/0x940800/0x940E00/0x941000/0x941400 are all 0xFF in the official program. No other address-bias error found."
+    },
+    {
+      "id": "ui-callee-offset-retraction",
+      "detail": "The first post-mortem disassembled file 0x1F3850 (runtime 0x84073850) and concluded the UI callee consumed r7. That offset was wrong: the BL target 0x041F3850 is a common-virtual address; the actual callee runtime is 0x841F3850, program link 0x04373850, file 0x373850. The real function starts with push {r4,r5,r6,lr}, uses only r4/r5/r6, and does not read r7. The r7-clobber hypothesis is RETRACTED; moving the UI call to the front and adding 4 B alignment are precautionary, not proven necessary.",
+      "fix": "precautionary only: call the UI callee first and keep SP 8-byte aligned"
+    },
+    {
+      "id": "fs-before-mount",
+      "detail": "The UI loop runs from the first normal-mode UI message, possibly before the cross-core FS server has mounted A:. fs_parse_path/open then sit in a blocking RPC wait, freezing the UI task.",
+      "fix": "read the A: handle at BSS 0x05EC78C4 (identity-mapped, plain load, no RPC) before any FS call; if 0, clear the guard and return; the next UI iteration retries"
+    },
+    {
+      "id": "cbz-out-of-range",
+      "detail": "The first corrected build used 'cbz r1, fs_not_ready' with the not-ready block at the payload tail (>126 B away). Keystone silently truncated the 7-bit CBZ offset: the branch landed at 0x47C08CC, inside a 32-bit cmp.w in the size check.",
+      "fix": "use cmp/bne over a short forward jump plus an inline not-ready block whose 'b done' is an unconditional 16-bit B (range +/-2 KB); verified by Capstone"
+    }
+  ],
+  "postboot2_mount_candidate": {
+    "finding": "postboot2 (06_postboot2.bin, runtime 0x84C30000) is the media component and contains the closest G95 analog of NOVA's media-task mount hook: a drive mount loop that mounts A:/B:/C:.",
+    "mount_call_sites": [
+      "0x04C42A72 -> bl 0x416986E (inside mount_one 0x04C42A3E, r4 = drive index)",
+      "0x04C42B16 -> bl 0x416986E (inside mount_loop 0x04C42AD8, loops r4=0..2, path built as 'A'+r4)"
+    ],
+    "call_chain": "handler 0x04C6D148 -> mount_all 0x04E1978C -> mount_one 0x04C42A3E -> fs_mount 0x416986E",
+    "pro": "runs after the mount call returns (card readable), in the media component, cold path; wrapper can call the original mount, then fs_open/read the plugin, then return the mount status - exactly the NOVA call-through shape.",
+    "con": "the handler 0x04C6D148 has no direct literal or BL xref in any decoded component; it is probably reached through a computed/dispatch table. Normal-mode reachability is NOT proven. A hook here must not be flashed on this evidence alone.",
+    "status": "static candidate only; no image built, no flash",
+    "live_result_2026_12_09": {
+      "method": "read-only service-mode block reads (no writes)",
+      "table_0x08031A00_sha256": "32e759a626e5eaacdc3bf39fb39d4e25fabdda04585700fea1ea059a439aab1a",
+      "table_0x08030000_16k_sha256": "6543d2492813c544604c2185606c452bedd2b22847bafea7bd2ebbe88fb0d39b",
+      "finding": "0x08031A88 is an event-handler table (entries 0x04C6E5D4, 0x04C6E663, 0x04C6E70D, ...). 0x04C6D148 is NOT in the 1 KiB table, NOT in the 16 KiB range, and the event-handler region contains no mount_all/mount_one/fs_mount calls.",
+      "conclusion": "The postboot2 event-table -> mount-handler route is FALSIFIED. A direct-RPC route remains conceivable but has no static or read-only evidence in this range; deprioritized."
+    }
+  },
+  "failed_test_e5275117": {
+    "date": "2026-12-09",
+    "image_sha256": "e5275117a03acfbed0e220433e4b8981df55937000aaa23496c16134f25c0f60",
+    "plugin_sha256": "aa83a6349bf9ac9e627c86ca4c36dbb80b6ab6ab84c3a71e21b405ea9b4995ca",
+    "procedure": "write card -> service mode -> arm2 (policy=1, version gate=1) -> Playback update -> boot",
+    "symptom": "camera froze after the update; A:\\G95W.TXT still had the old G95WRITE record (mtime 2026-12-08 22:28), no UILOAD",
+    "cause": "postboot1 hook target bias bug (hook-target-bias above); the payload never ran",
+    "rescue": "official MC381.upd written back to the card (b9a1511d...), Playback/channel 4 pending user confirmation"
+  },
+  "partial_test_ca9ac2e6": {
+    "date": "2026-12-09",
+    "image_sha256": "ca9ac2e6af5cf3259f6267a7e4d9168ed3d81daf9c36ce3dbcc4ce025aabdb2a",
+    "result": "camera booted (version 1.0), but A:\\G95W.TXT stayed old; bridge magic 0x847C0100 was written, MAGIC3/guard/status slots were all 0xFF",
+    "cause": "bridge called the cache-flush wrapper 0x8424285E, which spins on the 0x60440 lock with IRQs disabled; the payload never started",
+    "followup": "built a bridge without that wrapper; see failed_test_942f510c"
+  },
+  "failed_test_942f510c": {
+    "date": "2026-12-09",
+    "image_sha256": "942f510c932bf4e9d4db14a697bbd62bf0df3cd68637cb85b4cc9a72c419140b",
+    "procedure": "official V1.2 -> card -> service mode -> arm2 -> Playback update",
+    "symptom": "camera froze after the update",
+    "cause": "raw ARM cache call address bias: 0x44CB110 is the link address; runtime is 0x8434B110. The build used 0x844CB110 (+0x180000), so the bridge/payload blx jumped to invalid memory.",
+    "rescue": "official MC381.upd via channel 4; camera recovered to V1.2 (user confirmed)"
+  },
+  "corrected_offline_image": {
+    "path": "artifacts/base/postboot1_probe/G95__V13.bin",
+    "sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+    "payload_sha256": "1303ff06c9a3c9308a8563f6b08ae64daa0c08c30d5955e93f0588c9ee2b1cd2",
+    "payload_len": 760,
+    "hook": "postboot1 0x047F0030: bl 0x047C0000 (runtime 0x847C0000)",
+    "raw_cache": "0x8434AF3C (dcache clean+invalidate), 0x8434B110 (icache invalidate all)",
+    "checks": "10/10 true, 0 non-program byte diffs, address audit PASS",
+    "status": "built offline; NOT written to card; NOT flashed; awaits explicit user authorization"
+  },
+  "address_audit_gate": {
+    "tool": "g95-tools/g95_addr_audit.py",
+    "what": "decrypts the image, resolves the postboot1 hook BL and every bridge/payload bl / movw+movt+blx target to a runtime address, and checks it against a whitelist",
+    "gate": "g95_postboot1_probe_build.py runs it after building and refuses to bless the image on FAIL",
+    "validated": {
+      "68eb2f0a": "PASS",
+      "231f2e0c": "FAIL at hook -> 0x84940000",
+      "e9b2ef43": "FAIL at 0x844CAF3C/0x844CB110 (same raw-cache bug as 942f510c)"
+    }
+  },
+  "stack_analysis": {
+    "descriptor_table_va": "0x040E341C (program .data)",
+    "ui_entry": "0x047F0025 (postboot1 UI loop, Thumb)",
+    "ui_stack_top": "0x06C25FF0",
+    "adjacent_stack_tops": ["0x06C1F5A0 (previous task)", "0x06C2BE00 (next task)"],
+    "inferred_ui_stack_size": "0x5E10-0x6650 (24-26 KB) depending on which adjacent top is the base; even the conservative 0x4200 pair is 16.5 KB",
+    "payload_frame": "push 52 B + sub 0x100 + FS call frames, well under 1 KB",
+    "conclusion": "the UI task stack is far larger than the payload needs; stack overflow is not the freeze cause",
+    "confidence": "entry and stack-top fields exact; size inferred from adjacent stack tops, not a formal size field"
+  },
+  "architecture_note": "NOVA/GX80 hooks a cold BL in the media task (0x1A7EE0 -> 0x1A77E6) after the card is mounted, with a 96 B transparent wrapper (fs_open/read/close -> magic/CRC -> cache clean/invalidate -> blx payload -> tail jump). G95's FS is a cross-core RPC; the main-core equivalent of that post-mount client context is the postboot1 UI task, so the UI loop is the trigger and the payload must wait for the A: handle before calling the FS. The wrapper semantics (original callee first, transparent return, load-once guard) follow NOVA.",
+  "lessons": [
+    "Do not call the FS from a normal-mode task before A: is mounted; check the handle table 0x05EC78C4 first.",
+    "A payload that interposes on a firmware function must not clobber callee-saved registers before calling the original callee; call the original first.",
+    "Verify assembler-encoded branch targets, not just source labels: Keystone silently truncates out-of-range CBZ offsets.",
+    "No flash without explicit authorization; keep the official rescue package ready and the battery charged."
+  ]
+}

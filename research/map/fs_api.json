@@ -1,0 +1,477 @@
+{
+  "ts": "2026-12-07",
+  "module": "G95 FS API — 精确定位结果",
+  "method": {
+    "disasm": "capstone 5.0.7, CS_MODE_THUMB (FS 层全部 Thumb-2) + CS_MODE_ARM (0x44CAF00..0x44CB180 已扫)",
+    "byte_scan": "bytes.fromhex + find 用于定位表/指针; capstone 仅用于语义确认",
+    "callgraph": "research/map/callgraph.json (138,219 edges) 用于 caller 计数与调用点验证",
+    "literal_resolve": "Thumb ldr rX,[pc,#imm]: lit = ((addr+4) & ~3) + imm",
+    "address_model": "link = 0x04000000 + off ; runtime = link + 0x7FE80000 (已实机验证)"
+  },
+  "address_model_note": "所有地址标注 link / RT 两个值。stub 内绝对跳转必须用 RT。",
+
+  "api": [
+    {
+      "name": "fs_parse_path",
+      "link": "0x437F534", "runtime": "0x845F534", "mode": "Thumb",
+      "sig": "int fs_parse_path(const char *fullpath /*r0*/, void **out_drive_handle /*r1*/, const char **out_relpath /*r2*/)",
+      "evidence": [
+        "0x437F53C movs r1,#0x3a ; bl 0x4385DD4  -> strchr(path, ':')",
+        "0x437F54C subs r2,r4,r5 ; cmp r2,#3 ; ble -> 驱动部分 <=3 字符, 否则返回 0x8000000F (= -15)",
+        "0x437F560-0x437F576 循环: 字节 'A'..'Z' (sub #0x41, cmp #0x19) 转小写",
+        "0x437F57C adr r1,#0x330 -> 0x437F8B0 = \"a\" ; 0x437F586 adr r1,#0x32c -> 0x437F8B4 = \"b\"",
+        "0x437F59A add r1,sp,#4 ; bl 0x42E9690 -> 驱动索引 -> 驱动句柄",
+        "0x437F5A8 str r0,[r7] (*out_drive_handle) ; 0x437F5AC str r4,[r6] (*out_relpath = ':' 之后)"
+      ],
+      "ret": "0 = OK | 0x8000000F (-15) 驱动串非法/无 ':' | 0xA401 | 0xC301"
+    },
+    {
+      "name": "fs_drive_index_to_handle",
+      "link": "0x42E9690", "runtime": "0x841E9690", "mode": "Thumb",
+      "sig": "int fs_drive_index_to_handle(uint idx /*r0, 0=A: 1=B:*/, void **out_handle /*r1*/)",
+      "evidence": [
+        "0x42E9696 cbz r1 ; 0x42E9698 movs r2,#0 ; str r2,[r1] ; 0x42E969C cmp r0,#2 ; blo -> idx 必须 <2 否则 0xA401",
+        "0x42E96A4 bl 0x411D142",
+        "0x411D14C ldr r2,[pc,#0x44] -> lit 0x411D194 = 0x05EC7894 ; adds r2,#0x30 -> 0x05EC78C4",
+        "0x411D150 ldr.w r0,[r2,r0,lsl#2]  -> handle = [0x05EC78C4 + idx*4]",
+        "0x411D154 cbz r0 -> 0xB001 (驱动未挂载)"
+      ],
+      "drive_table": { "link": "0x05EC78C4", "runtime": "0x85D478C4", "entries": 2, "stride": 4,
+                       "note": "[0] = A: 驱动句柄, [1] = B: 驱动句柄; 为 0 表示未挂载 -> 0xB001" },
+      "ret": "0 | 0xA401 (idx>=2 或 out==NULL) | 0xB001 (未挂载) | 0xC301"
+    },
+    {
+      "name": "fs_open",
+      "link": "0x42E9238", "runtime": "0x841E9238", "mode": "Thumb",
+      "callers": 10,
+      "sig": "int fs_open(void *drive_h /*r0*/, fs_open_param *p /*r1*/, void **out_file /*r2*/, uint a3 /*r3*/, uint a4 /*sp+0x44*/, uint a5 /*sp+0x48*/, uint a6 /*sp+0x4C*/, uint a7 /*sp+0x50*/, void *a8 /*sp+0x54*/, void *a9 /*sp+0x58*/, void **out_ctx /*sp+0x5C*/, uint a11 /*sp+0x60*/)",
+      "frame": "push{r0,r1,r2,r3,r4,r5,r6,r7,r8,sb,sl,fp,lr} (13 regs = 0x34) + sub sp,#0x44 = 0x78",
+      "evidence": [
+        "0x42E9238 push.w {r0,r1,r2,r3,r4..fp,lr} ; 0x42E923C sub sp,#0x44",
+        "0x42E9242 mov r5,r2  -> r2 = OUT 文件句柄指针",
+        "0x42E924A ldrd sl,r4,[sp,#0x7C]  -> arg9=sl, arg10=r4",
+        "0x42E924E ldr.w sb,[sp,#0x78]      -> arg8=sb",
+        "0x42E9252 ldr r0,[sp,#0x44]        -> arg4 = 传给 0x42E7A7C 的句柄",
+        "0x42E9254 cbz r0 / 0x42E9256 cbz r1 / 0x42E925C cbz r5 / 0x42E925E cmp.w sb,#0 -> 0xA401",
+        "0x42E9258 ldr r0,[r1,#8] ; cbnz -> param[+8] 必须 == 0",
+        "0x42E9264 ldr r0,[r1,#0xC] ; 0x42E9266 ldr r2,[sp,#0x50] ; orrs r2,r0 ; beq -> param[+0xC] | arg7 必须非 0",
+        "0x42E926C ldrh r2,[r1,#6] ; cbnz skip ; cbz r0 -> 0xA401  (param[+6]==0 时 param[+0xC] 必须非 0)",
+        "0x42E9272 cbz r4 -> arg10 必须非 0",
+        "0x42E9274 movs r2,#0x14 ; add r0,sp,#0x10 ; blx 0x43291F4  -> memset(param_local, 0, 0x14)",
+        "0x42E927C str.w fp,[r4]   -> *arg10 = 0 (初始化)",
+        "0x42E9284 ldr r0,[sp,#0x44] ; add r1,sp,#0x24 ; bl 0x42E7A7C -> 参数校验, 得出 drive idx",
+        "0x42E9290 cmp r0,#2 ; blo continue ; else 0xA401",
+        "0x42E92A8 bl 0x415A498  -> 底层 open-by-name",
+        "0x42E92AE sub.w r1,r0,#0xA200 ; subs r1,#2 -> r0==0xA202 视为可继续",
+        "0x42E92C6 and r0,r0,#0x3F ; cmp #0xC / #0xD -> 0xA411 ; else 0xB001",
+        "0x42E92E0 movs r0,#3 ; strh.w r0,[sp,#0x14]  -> 内部 attr mode = 3",
+        "0x42E92E6 str r0,[r5]   -> *out_file = 0 (先清零)",
+        "0x42E9314 cmp r1,#8 ; beq 0x42E9348 -> 分支: 0x411C3C0 (普通) / 0x411C2CC (mode 8)",
+        "0x42E9320 bl 0x411C3C0 ; 0x42E9348 bl 0x411C2CC  -> 底层 open, r6 = 返回码",
+        "0x42E9352 ldr r0,[r5] ; cbz -> 成功路径 0x42E9364",
+        "0x42E9366 bl 0x4265FCE (释放) ; 0x42E9374 bl 0x432915C (sem unlock) ; 0x42E937A str r0,[r4] (*arg10 = 0)"
+      ],
+      "ret": "0 = OK | 0xA401 参数错误 | 0xA200 | 0xA202 | 0xA411 (底层 0x_ _C/0x_ _D) | 0xB001 | 0xA508 (文件不存在, 来自 0x411C324/0x411C3CA)",
+      "open_param_struct": {
+        "size": "0x1C (28) 字节 — 由 0x42E9274 memset(...,0x14)+调用点 0x437F5B0/0x43C1192 推断",
+        "fields": [
+          { "off": "0x00", "type": "char*", "meaning": "相对路径 (不含盘符, 不含前导反斜杠)" },
+          { "off": "0x04", "type": "u16",   "meaning": "访问模式 — 所有调用点均为 3" },
+          { "off": "0x06", "type": "u16",   "meaning": "标志 — 调用点用 1 或 0x3E7(999); 为 0 时要求 param[+0xC]!=0" },
+          { "off": "0x08", "type": "u32",   "meaning": "必须 == 0 (0x42E9258 cbnz -> 0xA401)" },
+          { "off": "0x0C", "type": "u32",   "meaning": "必须 != 0 (除非 +0x06!=0); 与 arg7(sp+0x50) OR" },
+          { "off": "0x10", "type": "u32",   "meaning": "调用点全 0" }
+        ],
+        "verified_call_site": "0x43C1166-0x43C1192 (r1 = sp+0x90) 与 0x437F5C6-0x437F5EE (r1 = sp+0x90)"
+      }
+    },
+    {
+      "name": "fs_close",
+      "link": "0x42E93B2", "runtime": "0x841E93B2", "mode": "Thumb",
+      "callers": 10,
+      "sig": "int fs_close(void *drive_h /*r0*/, void *file_h /*r1*/)",
+      "frame": "push {r2,r3,r4,r5,r6,lr} (24) — r2/r3 兼作 out 槽",
+      "evidence": [
+        "0x42E93B4 mov r5,r1 (file_h) ; 0x42E93B6 mov r2,sp ; 0x42E93B8 add r1,sp,#4 ; bl 0x42E9382",
+        "0x42E9382: cbz r0 / cbz r4 -> 0xA401 ; bl 0x411D5DE (file_h -> ctx) ; movw r6,#0xC301 ; cbnz -> 0xC301",
+        "0x42E93A2 ldr r0,[r4] (ctx) ; mov r1,r5 ; bl 0x411C7B4 (ctx -> drive idx, 2 项表) ; cmp #0 ; beq ok",
+        "0x42E93C2 ldr r0,[sp] ; cmp r0,#2 ; blo 0x42E93CE ; else 0xA401   -> idx 必须 <2",
+        "0x42E93D0 mov r0,r5 ; bl 0x4265FCE  (file 释放)",
+        "0x42E93D6-0x42E93E0: ldr r0,[pc,#0x198]->0x0434BBE0 ; subs r0,#8 ; ldr.w r0,[r0,r1,lsl#2] ; bl 0x432915C (sem unlock)",
+        "0x42E93E4 mov r0,r5 ; bl 0x411D548  (注销 slot 表项)",
+        "0x42E93EA mov r0,r4 (r4 = 0x42E9382 的返回值)"
+      ],
+      "ret": "0 | 0xA401 (drive_h/file_h NULL 或 idx>=2) | 0xC301 (file_h 不在 slot 表)"
+    },
+    {
+      "name": "fs_getsize (曾被误判为 fs_read)",
+      "link": "0x42E93F2", "runtime": "0x841E93F2", "mode": "Thumb",
+      "callers": 6,
+      "sig": "int fs_getsize(void *drive_h /*r0*/, uint32_t out[2] /*r1*/)",
+      "frame": "push {r4,r5,r6,lr} (16) + sub sp,#0x248 = 584 字节",
+      "evidence": [
+        "0x42E93F4 movs r5,r1 (out) ; 0x42E93F6 mov r6,r0 ; 0x42E93F8 sub.w sp,sp,#0x248",
+        "0x42E9406 strd r0,r0,[r5]  -> 先把 out[0], out[1] 双字清零",
+        "0x42E940C bl 0x411C810  -> drive_h -> idx",
+        "0x42E9416 cmp r0,#3 ; beq 0x42E9436  -> idx==3 走 0x412B59C",
+        "0x42E941A mov r1,sp ; bl 0x411EA22   -> idx<3 走 fstat 路径",
+        "0x42E9424 movw r4,#0xB001 (0x411EA22 失败)",
+        "0x42E943A bl 0x412B59C ; 0x42E943E uxth r4,r0",
+        "0x42E9442 ldrd r0,r1,[sp,#0x208] ; strd r0,r1,[r5]  -> out = {lo, hi}",
+        "0x411E804 (fstat 内核): 0x411E836 ldrd r0,r1,[r6,#0x60] ; 0x411E83A add.w r5,r5,#0x208 ; 0x411E842 strd r0,r1,[r5]",
+        "  => out[0..1] = 64-bit 文件大小, 源 = file_h+0x60",
+        "0x411E846-0x411E916: 填 FAT 目录项风格时间戳 (year = 0x7BC + (v>>25), month = (v>>21)&0xF, day = (v>>16)&0x1F, hour = (v>>11)&0x1F, min = (v>>5)&0x3F, sec = (b/100)+(v&0x1F)*2)",
+        "调用点 0x43C12B0: ldrd r0,r1,[sp,#0xB8] ; movw r2,#0x148 (328) ; subs r0,r0,r2 ; sbcs r0,r1,#0 ; blo -> 64 位比较, 确认是 64-bit 数值"
+      ],
+      "ret": "0 | 0xA401 (drive_h 或 out 为 NULL) | 0xB001",
+      "correction": "这是 fstat/getsize, 不是数据读取。Luminol S5 的 'fs_read 第二个输出字是 count' 在 G95 对应的是 64-bit 文件大小 (lo,hi)。数据读取走 0x42E8490。"
+    },
+    {
+      "name": "fs_seek",
+      "link": "0x42E8672", "runtime": "0x841E8672", "mode": "Thumb",
+      "callers": 8,
+      "sig": "int fs_seek(void *drive_h /*r0*/, void *file_h /*r1*/, int64 offset /*r2=lo, r3=hi*/, int reverse /*sp+0x28*/, int fs_whence /*sp+0x2C*/)",
+      "frame": "push {r2,r3,r4,r5,r6,r7,r8,sb,sl,lr} (10 regs = 0x28)",
+      "evidence": [
+        "0x42E8678 mov r7,r2 (off_lo) ; 0x42E867C mov r6,r3 (off_hi) ; 0x42E867E ldrd sb,r8,[sp,#0x28] (arg4=sb, arg5=r8)",
+        "0x42E8682 add r1,sp,#4 ; bl 0x411C810 -> file_h -> idx",
+        "0x42E8690 ldr r0,[sp,#4] ; cmp r0,#2 ; blo ok ; cmp r0,#3 ; beq ok ; else 0xA401   -> idx<2 或 idx==3",
+        "0x42E86A0 cmp.w sb,#1 ; beq 0x42E86B8  -> arg4==1 则偏移取负",
+        "0x42E86B8 movs r3,#0 ; rsbs r1,r7,#0 ; sbc.w r3,r3,r6  -> offset = -offset (64-bit)",
+        "0x42E86AA cmp.w r8,#0 ; beq 0x42E86C2  -> whence 0 (SET)",
+        "0x42E86B0 cmp.w r8,#2 ; bne 0x42E86CC -> whence 2 (END); 其他值 fallthrough = CUR",
+        "0x42E86C2 movs r5,#0 ; movs r4,#1   -> SET: {r4=1, r5=0}",
+        "0x42E86C8 movs r5,#2 ; movs r4,#4   -> END: {r4=4, r5=2}",
+        "(默认) r4=2, r5=1                     -> CUR: {r4=2, r5=1}",
+        "0x42E86CC cmp r0,#3 ; beq 0x42E86F4   -> idx==3 走 0x412B526(file_h, r5)",
+        "0x42E86D0 mov r2,r1 ; mov r0,sl ; str r4,[sp] ; bl 0x419048A  -> idx<3 走 0x419048A(file_h, off_lo, off_hi, r4)",
+        "0x42E86DA movs r1,#0xA ; cmp.w r1,r0,lsr#12 ; beq 0x42E869C (直接返回原码)",
+        "0x42E86E2 and r1,r0,#0x3F ; cmp #0xC / #0xD -> 0xA411"
+      ],
+      "whence_encoding": { "0": "SEEK_SET (FAT {1,0})", "2": "SEEK_END (FAT {4,2})", "其他": "SEEK_CUR (FAT {2,1})" },
+      "posix_wrapper": {
+        "link": "0x4290156", "runtime": "0x841E9156",
+        "evidence": [
+          "0x4290166 cmp r1,#1 ; beq -> r1=0 (SEEK_SET)",
+          "0x429016A cmp r1,#2 ; beq -> r1=1 (SEEK_CUR)",
+          "0x429016E cmp r1,#4 ; beq -> r1=2 (SEEK_END)",
+          "0x4290172 mov r1,r4 (#0xFFFF) -> 非法 whence",
+          "0x4290174 cmp r6,#1 -> r4=0 ; 0x4290178 cmp r6,#2 -> r4=1 ; else r4=0xFFFF",
+          "0x4290192 strd r4,r1,[sp] ; bl 0x42E8672"
+        ],
+        "note": "与 Luminol S5 文档一致: POSIX whence 1/2/4 映射到 FS 0/1/2; 传 POSIX 0 落 0xFFFF -> 0xA401"
+      },
+      "ret": "0 | 0xA401 | 0xA411 | 0xB001"
+    },
+    {
+      "name": "fs_write (数据写入/读取主通道)",
+      "link": "0x42E8490", "runtime": "0x841E8490", "mode": "Thumb",
+      "callers": 17,
+      "sig": "int fs_write(void *drive_h /*r0*/, void *buf /*r1*/, uint len /*r2*/, uint32_t *out /*r3*/, uint sync /*sp+0x38*/, uint8_t *mode_byte /*sp+0x3C*/)",
+      "frame": "push {r4,r5,r6,r7,r8,sb,sl,fp,lr} (9 regs = 0x24) + sub sp,#0x14 = 0x38",
+      "evidence": [
+        "0x42E8496 mov sl,r2 (len) ; 0x42E8498 movs r5,r3 (out) ; 0x42E849A mov fp,r1 (buf) ; 0x42E849C mov r8,r0 (drive_h)",
+        "0x42E84A2 ldrd sb,r6,[sp,#0x38]  -> arg4=sb(sync), arg5=r6(mode ptr)",
+        "0x42E84A6 beq -> r0==0 则 0xA401",
+        "0x42E84A8 movs r7,#0 ; str r7,[r5]  -> *out = 0",
+        "0x42E84AC add r1,sp,#8 ; bl 0x411C810  -> drive_h -> idx",
+        "0x42E84B6 ldr r0,[sp,#8] ; cmp r0,#3 ; beq 0x42E84D2  -> idx==3 走 0x412B43C(drive_h,buf,len,out)",
+        "0x42E84BC ldr r1,[pc,#0x2F4] ; ldr.w r2,[r1,r0,lsl#2] ; cmp r2,r8 ; bne 0x42E84E2 ; movw r0,#0xB001  (句柄所有权校验)",
+        "0x42E84E2 cbz r6 -> mode 0 ; 0x42E84E4 ldrb r1,[r6] ; cbz -> 0 ; cmp #1 -> mode 1 ; else mode 2",
+        "0x42E84F4 add r0,sp,#0xC ; mov r3,sl ; mov r2,r4(mode) ; mov r1,fp ; strd r7,r0,[sp] ; mov r0,r8 ; bl 0x4174E10",
+        "0x4174E10 (内核): 0x4174E22 ldrd r5,r4,[sp,#0x40] ; 0x4174E36-0x4174E4C sem lock on idx+0xD7",
+        "0x4174E78 ldr r0,[pc,#0x3B8] ; ldrh r0,[r6,r0] ; cmp r0,#7 -> 0x4174920 ; cmp r0,#0x10 -> 0x41743BA",
+        "0x4174EA2 ldr r2,[sp,#0x14] ; mov r3,fp(len) ; mov r1,sb(buf) ; mov r0,sl(handle) ; bl 0x4174920",
+        "0x4174EE2 ldrh r0,[r4,#2] ; cbnz ; strh r5,[r4,#2]  -> 把状态码写回 out[1] (半字)"
+      ],
+      "ret": "0 | 0xA401 | 0xA411 | 0xB001",
+      "note": "0x42E8552 (11 callers) 是同族变体, 内核 0x41C4648, 额外带 sb/r8 两个栈参数; 0x42E944C (1 caller) 是 6 参数变体, 内核 0x411CD5A"
+    },
+    {
+      "name": "fs_stat",
+      "link": "0x42E8872", "runtime": "0x841E8872", "mode": "Thumb",
+      "callers": 14,
+      "sig": "int fs_stat(void *drive_h /*r0*/, const char *path /*r1*/, uint follow /*r2*/, void *out /*r3*/, uint arg4 /*sp+0x24*/)",
+      "frame": "push {r3,r4,r5,r6,r7,r8,sb,lr} (8 regs = 0x20)",
+      "evidence": [
+        "0x42E8876 movs.w sb,r0 ; 0x42E887A mov r5,r3 (out) ; 0x42E887C mov r6,r2 (follow) ; 0x42E887E mov r8,r1 (path)",
+        "0x42E8884 beq -> drive_h==0 则 0xA401 ; 0x42E8886 cmp.w r8,#0 ; beq -> path==0 则 0xA401",
+        "0x42E888C mov r1,sp ; bl 0x42E7A7C -> idx ; 0x42E8898 ldr r0,[sp] ; cmp r0,#2 ; bhs -> 0xA401",
+        "0x42E889E cmp r6,#1 ; beq 0x42E8944 -> follow==1 则 r7=2",
+        "0x42E88A2 movs r7,#1 ; 0x42E88A4 cbz r5 ; orr r7,r7,#4 -> out!=NULL 则 r7 |= 4",
+        "0x42E88B0 ldr r5,[pc,#0x3F4] -> 0x0434BBE0 ; ldr.w r0,[r5,r0,lsl#2] ; bl 0x432905C (sem lock)",
+        "0x42E88BC mov r2,r7 ; mov r1,r8 ; mov r0,sb ; bl 0x41CA12A   -> 内核 stat",
+        "0x42E88C6 sub.w r1,r0,#0xA500 ; subs r1,#0xB -> r0==0xA50B 时不清 sem 表",
+        "0x42E88E4-0x42E8902: 0xA40D / 0xA603 / 0xA405 / 0xA604 / 0xA607 视为 'retry-able', 重试一次 0x41CA12A",
+        "0x42E8916-0x42E89CE: 逐码映射 0xA40F 0xA402 0xA405 0xA409 0xA412 0xA413 0xA301 0xA601 0xA504 0xA603 0xA411 0xB001",
+        "调用点 0x437F61A-0x437F636: r0=[sp+4](drive_h) r1=[sp+8](path) r2=0 r3=0 [sp]=0"
+      ],
+      "ret": "0 | 0xA301 | 0xA401 | 0xA402 | 0xA405 | 0xA409 | 0xA40F | 0xA412 | 0xA413 | 0xA504 | 0xA601 | 0xA603 | 0xA411 | 0xB001"
+    },
+    {
+      "name": "fs_unlink / fs_remove",
+      "link": "0x42E839E", "runtime": "0x841E839E", "mode": "Thumb",
+      "callers": 28,
+      "sig": "int fs_unlink(void *handle /*r0*/)",
+      "frame": "push {r4,r5,r6,r7,r8,lr} (24) + sub sp,#0x28",
+      "evidence": [
+        "0x42E83A4 mov r5,r0 ; 0x42E83AA mov r1,sp ; bl 0x411C810 -> idx",
+        "0x42E83B6 cmp r0,#3 ; beq 0x42E8438 -> idx==3 走 0x412B40C",
+        "0x42E83BA ldr r7,[pc,#0x3F8] ; ldr.w r2,[r7,r0,lsl#2] ; cmp r2,r5 ; bne 0x42E842A  (句柄所有权校验)",
+        "0x42E83D2 ldr r0,[r0,#4] ; bl 0x432905C ; 0x42E83E4 bl 0x43651BC(...,0)",
+        "0x42E83F6 bl 0x411C538  -> slot 分配/属性写入",
+        "0x42E840C bl 0x436C614 ; 0x42E841C bl 0x432915C (unlock)",
+        "0x42E8426 movw r6,#0xB014",
+        "0x42E842E bl 0x41CB192(handle,0) -> 删除; 0x42E8444 bl 0x411D166 -> idx 解析 + 0x411CB78 准备",
+        "0x42E8452-0x42E845A: 清 slot 表两项 ([r7+idx*4]=0, [r2+idx*4]=0)"
+      ],
+      "ret": "0 | 0xA401 | 0xA411 | 0xB001 | 0xB014"
+    },
+    {
+      "name": "fs_mkdir / fs_rmdir / fs_opendir 候选 (未定名)",
+      "candidates": [
+        { "link": "0x42E8B1A", "runtime": "0x841E8B1A", "callers": 1,
+          "sig": "(void *drive_h /*r0*/, const char *path /*r1*/, uint a2 /*r2*/, uint a3 /*r3*/)",
+          "inner": "0x412046E", "ret": "0 | 0xA301 | 0xA401 | 0xA402 | 0xA405 | 0xA409 | 0xA40F | 0xA413 | 0xA504 | 0xA601 | 0xA603 | 0xA411 | 0xB001",
+          "evidence": "0x42E8B2E cbz r7(path) -> 0xA401 ; 0x42E8B3E sem lock ; 0x42E8B50 bl 0x412046E ; 0x42E8B72 movw r4,#0xA40C" },
+        { "link": "0x42E8C2A", "runtime": "0x841E8C2A", "callers": 1,
+          "sig": "(uint a0 /*sp+0x30=drive_h*/, uint a1 /*sp+0x34*/, uint64 v /*r2,r3*/, uint a4 /*sp+0x68=sb*/, uint a5 /*sp+0x6C=r8*/)",
+          "inner": "0x41212BE", "ret": "0 | 0xA101 | 0xA301 | 0xA401 | 0xA402 | 0xA405 | 0xA406 | 0xA409 | 0xA412 | 0xA413 | 0xA502 | 0xA504 | 0xA505 | 0xA50A | 0xA601 | 0xA603 | 0xA604 | 0xA411 | 0xB001",
+          "evidence": "0x42E8C3C ldrd sb,r8,[sp,#0x68] ; 0x42E8C3E ldr r0,[sp,#0x30] ; 0x42E8C6A-0x42E8CA4: 0x415A498 + 0x4326794 (64 位除法) ; 0x42E8CD6 bl 0x41212BE" },
+        { "link": "0x42E904C", "runtime": "0x841E904C", "callers": 1,
+          "sig": "(void *drive_h /*r0*/, uint a1 /*r1*/, uint *out /*r2*/)",
+          "evidence": "0x42905D2 wrapper: r2=0 ; str r2,[sp] ; mov r2,sp ; bl 0x42E904C ; 然后按位提取 out (bit0|bit1|bit2|(8>>2)|bit4)",
+          "ret": "0 | 0xA401 | 0xA411 | 0xB001", "role_guess": "get drive/media status bits" },
+        { "link": "0x42E912E", "runtime": "0x841E912E", "callers": 4,
+          "sig": "(void *drive_h /*r0*/, const char *path /*r1*/, uint flags /*r2*/)",
+          "evidence": "0x4290608 wrapper: 把 flags 的 bit0/bit1/bit2/(0x20<<2)/bit4 归一化后传入",
+          "ret": "0 | 0xA401 | 0xA411 | 0xB001", "role_guess": "set drive attributes / mount flags" },
+        { "link": "0x42E8F40", "runtime": "0x841E8F40", "callers": 9,
+          "sig": "(void *drive_h /*r0*/, const char *path /*r1*/)",
+          "inner": "0x41497C6", "ret": "0 | 0xA401 | 0xA411 | 0xB001",
+          "evidence": "0x42E8F46 mov r1,sp ; bl 0x42E7A7C ; cmp idx,#2 ; blo ; 0x42E8F68 bl 0x41497C6 ; 0x42E8F8E bl 0x411CB78",
+          "role_guess": "fs_remove / fs_unlink by path" },
+        { "link": "0x42E8FAE", "runtime": "0x841E8FAE", "callers": 1,
+          "sig": "(void *drive_h /*r0*/, const char *path /*r1*/, uint a2 /*r2*/)",
+          "inner": "0x4129606", "ret": "0 | 0xA401 | 0xA411 | 0xB001",
+          "evidence": "0x42E8FD0 cmp r5,#1 -> r4=2 ; else r4=1 ; 0x42E8FF4 bl 0x4129606" },
+        { "link": "0x42E970A", "runtime": "0x841E970A", "callers": 2,
+          "sig": "(void *drive_h /*r0*/, const char *path /*r1*/, uint a2 /*r2*/, uint a3 /*r3*/, void *a4 /*sp+0x70*/, uint *out /*sp+0x78*/)",
+          "inner": "0x411C538 / 0x411C878", "ret": "0 | 0xA401 | 0xB001",
+          "evidence": "0x42E972C orrs.w r0,r6,r5 ; beq -> 0xA401 ; 0x42E9798 bl 0x411C5EC ; 0x42E97AA bl 0x411C878" }
+      ],
+      "not_found_statement": "未找到带明确 'opendir/readdir' 语义 (返回目录项数组) 的独立 API。用方法: (1) 对 0x42E7A00..0x42E9F60 逐 2 字节用 capstone 找 push{..lr} 入口 (得 51 个函数), 全部反汇编并按签名归类; (2) 对 0x411C000..0x411D800 / 0x412B000..0x412BC00 / 0x4174E00..0x4174F00 / 0x41C4600..0x41C4700 / 0x41CA100..0x41CA200 / 0x4190400..0x4190500 反汇编全部 0xA000-0xCFFF 错误码产生点; (3) callgraph.json 全部 138,219 边中按 caller 计数排序 FS 区域函数; (4) ARM 模式扫描 0x44CAF00..0x44CB180 (该区只有 CP15 缓存/屏障函数, 无 FS 代码)。上述 7 个候选是签名最接近目录操作的函数, 但没有一个出现目录项枚举结构。"
+    }
+  ],
+
+  "fs_file_handle": {
+    "object_table": { "link": "0x062B2264", "runtime": "0x86132264", "count": 13, "stride": "0x0C (12 字节)" },
+    "validator": { "link": "0x412B3E2", "runtime": "0x812B3E2",
+      "evidence": [
+        "0x412B3E2 ldr r2,[pc,#0x1F0] -> lit 0x412B5D4 = 0x062B2264",
+        "0x412B3EA add.w r4,r1,r1,lsl#1 ; add.w r4,r2,r4,lsl#2  -> r4 = base + i*12",
+        "0x412B3F2 cmp r4,r0 ; beq found",
+        "0x412B3FA cmp r1,#0xD (13) ; blo loop ; else 0xB001",
+        "=> 合法句柄必须 == 0x062B2264 + i*12, i in [0,13)"
+      ] },
+    "layout": [
+      { "off": "0x00", "type": "u32", "meaning": "state — 0 = 已关闭 (0x412B424/0x412B5C8 返回 0xA503) ; 1 = 已打开" },
+      { "off": "0x04", "type": "u32", "meaning": "未完全确定 — 0x411C560 在 slot 分配时写入 (0x411C538: str r7,[r0,#4])" },
+      { "off": "0x08", "type": "u32", "meaning": "inner 指针 — 0x412B5BE ldr r0,[r5,#8] ; 0x412B5C0 ldr r0,[r0,#4] -> 读出的字节数/计数" }
+    ],
+    "related_tables": [
+      { "name": "slot 表 (handle <-> ctx)", "link": "0x06154D40", "runtime": "0x85FD4D40", "count": 18, "stride": 8,
+        "layout": "{u32 ctx, u32 handle}",
+        "evidence": "0x411C7E6 lit 0x411C874=0x06154D40 ; 0x411C7EA add.w r4,r3,r2,lsl#3 ; 0x411C7EE ldr r4,[r4,#4] (handle) ; 0x411C7F4 ldr.w r0,[r3,r2,lsl#3] (ctx) ; cmp r2,#0x12 (18)" },
+      { "name": "slot 表 B (10 项, 用于 0x411D500/0x411D548/0x411D5DE)", "link": "0x06154DD0", "runtime": "0x85FD4DD0", "count": 10, "stride": 8,
+        "evidence": "0x411D514 lit 0x411D58C=0x06154D40 ; adds r1,#0x90 -> 0x06154DD0 ; 0x411D5E4 lit 0x411D644=0x06154DD0 ; cmp r2,#0xA (10)。0x06154D40+0x90 = 0x06154DD0, 0x90 = 18*8, 两表相邻 — 交叉验证通过" },
+      { "name": "drive 表 (2 项)", "link": "0x05EC78C4", "runtime": "0x85D478C4", "count": 2, "stride": 4,
+        "evidence": "0x411C7B8 lit 0x411C86C=0x05EC78AC ; adds r3,#0x18 -> 0x05EC78C4 ; 0x411D14C lit 0x411D194=0x05EC7894 ; adds r2,#0x30 -> 0x05EC78C4 (两处独立推出同一地址)" },
+      { "name": "semaphore 表 (per drive idx)", "link": "0x0434BBE0", "runtime": "0x841CBBE0", "stride": 4,
+        "evidence": "0x42E92E8/0x42E936A/0x42E93D6/0x42E88B0/0x42E94FA/0x42E950C 均 lit 0x42E9570 = 0x0434BBE0 ; subs r0,#8 -> 0x0434BBD8 ; ldr.w r0,[r0,r1,lsl#2] ; bl 0x432905C(lock) / 0x432915C(unlock)" },
+      { "name": "第二个 sem 表", "link": "0x05EB0018", "runtime": "0x85D30018", "stride": 4,
+        "evidence": "0x42E92F6 lit 0x42E9578 = 0x05EB0018 ; ldr.w fp,[r7,r0,lsl#2]" }
+    ],
+    "open_param_struct": "见 fs_open.open_param_struct (0x1C 字节)",
+    "stat_out_struct": {
+      "size": "0x240 字节",
+      "source": "0x411E804 (link) / 0x811E804 (runtime)",
+      "fields": [
+        { "off": "0x000", "size": "0x204", "meaning": "名称/属性块 — 0x411E82A addw r1,r6,#0xE24 ; bl 0x42E74EA (从 file_h+0xE24 拷 0x204 字节)" },
+        { "off": "0x208", "size": 8, "meaning": "u64 文件大小 — 0x411E836 ldrd r0,r1,[r6,#0x60] ; 0x411E842 strd r0,r1,[r5]" },
+        { "off": "0x210", "size": 2, "meaning": "属性 — 0x411E846 ldrb r0,[r4,#4] ; and r0,r0,#0x37" },
+        { "off": "0x212", "size": 2, "meaning": "创建年 = 0x7BC + ([h+0x2C+0xC] >> 25)" },
+        { "off": "0x214", "size": 2, "meaning": "创建月 = ([h+0x2C+0xC] >> 21) & 0xF" },
+        { "off": "0x216", "size": 2, "meaning": "创建日 = ([h+0x2C+0xC] >> 16) & 0x1F" },
+        { "off": "0x218", "size": 2, "meaning": "创建时 = ([h+0x2C+0xC] >> 11) & 0x1F" },
+        { "off": "0x21A", "size": 2, "meaning": "创建分 = ([h+0x2C+0xC] >> 5) & 0x3F" },
+        { "off": "0x21C", "size": 2, "meaning": "创建秒 = ([h+0x2C+0x15]/100) + ([h+0x2C+0xC] & 0x1F)*2" },
+        { "off": "0x21E", "size": 2, "meaning": "创建 100ms = ([h+0x2C+0x15] % 100) * 10" },
+        { "off": "0x220..0x236", "size": 22, "meaning": "访问时间 (同格式, 源 [h+0x2C+8]/[h+0x2C+0x14])" },
+        { "off": "0x238..0x24E", "size": 22, "meaning": "写入时间 (同格式, 源 [h+0x2C+0x10])" }
+      ]
+    }
+  },
+
+  "drive": {
+    "A": 0, "B": 1,
+    "evidence": [
+      "0x437F534: strchr(path,':'), 盘符部分 <=3 字符, 转小写后 strcmp 对 \"a\" (0x437F8B0) 和 \"b\" (0x437F8B4)",
+      "0x437F57C adr r1,#0x330 -> 0x437F8B0 内容 = \"a\" ; 0x437F586 adr r1,#0x32C -> 0x437F8B4 内容 = \"b\"",
+      "0x437F57E blx 0x44CB188 (strcmp) ; cbz -> 匹配 'a' 则 r0=0 落 0x437F592 (idx 0)",
+      "0x437F58A blx 0x44CB188 ; cbnz -> 不匹配 'b' 则 0x437F5A2 (错误)",
+      "0x42E9690(idx, &handle): cmp r0,#2 ; blo -> idx 上限 2 (即 0/1)",
+      "0x411D142: handle = [0x05EC78C4 + idx*4] ; cbz -> 0xB001 (未挂载)",
+      "SD 卡路径字符串证据: 'A:\\DCIM\\G_DW.TXT' @0x41D1320, 'A:\\DCIM\\HORI.TXT' @0x41D1334, 'A:\\DCIM\\G_UP.TXT' @0x41D1348, 'A:\\koutei.dyc' @0x4257D2C, 'A:\\LCD_PIC1' @0x42529EC, 'a:\\%s.upd' @0x40FBE08, 'A:\\gyro_yaw.txt' @0x434EADC",
+      "=> A: 就是 SD 卡 (单卡槽机器, B: 未使用/为空 -> 0xB001)"
+    ],
+    "drive_table": { "link": "0x05EC78C4", "runtime": "0x85D478C4", "entry_size": 4, "count": 2 },
+    "mount_check": "先调 0x42E9690(0, &drive_h) ; 返回 0xB001 说明卡未挂载, 不要继续",
+    "media_ready": "0x42E7AEC (6 callers) 内含 0x4122134 / 0x426612C / 0x415A498 挂载/媒体准备序列, 返回 0xA502 / 0xA00A / 0xA00A / 0xA002"
+  },
+
+  "error_codes": {
+    "0xA002": "媒体/挂载状态错误 (0x42E7C7C, 0x42E81EA, 0x429045C)",
+    "0xA004": "0x42E8082 / 0x411C084 / 0x4290456 — 0x42902D6 属性归一化里的 '属性非法'",
+    "0xA007": "0x42E98BE",
+    "0xA008": "0x42E7FFC",
+    "0xA009": "0x42E7FF0 / 0x42E993E",
+    "0xA00A": "0x42E7C6A / 0x42E7CCA / 0x42E81AE — 挂载序列中 '状态非 5'",
+    "0xA101": "0x42E8AFE / 0x42E8C7A / 0x42E8F32 / 0x411C78E / 0x4149854 / 0x41CA1D4 — 内核层错误 (6 处)",
+    "0xA102": "0x4174E84 — 写路径: 介质类型既非 7 也非 0x10",
+    "0xA200": "0x42E92AE 附近 sub #0xA200 — fs_open 底层码域",
+    "0xA202": "0x42E92AE sub.w r1,r0,#0xA200 ; subs r1,#2 -> 视为可继续",
+    "0xA301": "0x42E8848 / 0x42E89B4 / 0x42E8AF8 / 0x42E8C0C / 0x42E8D82 / 0x42E8EEA (13 处) — 路径/名字层错误",
+    "0xA401": "参数错误 (66 处) — 最常见; Luminol S5 文档确认 FS_SEEK 传 POSIX whence=0 亦返回此码",
+    "0xA402": "0x42E883C / 0x42E892A / 0x42E8BF4 / 0x42E8D72 / 0x42E8EDA / 0x42E9110 (7 处)",
+    "0xA403": "0x42E8B7E",
+    "0xA404": "0x42E95F4",
+    "0xA405": "0x42E87D0 / 0x42E88EE / 0x42E8C00 / 0x42E8D04 / 0x42E8E6C / 0x42E9072 (8 处)",
+    "0xA406": "0x42E885A / 0x42E8D94 / 0x42E8F00 (3 处)",
+    "0xA407": "0x411C798 / 0x412B47C",
+    "0xA409": "0x42E8836 / 0x42E89A0 / 0x42E8BEE / 0x42E8D6C / 0x42E8ED4 / 0x42E910A (8 处)",
+    "0xA40A": "0x41C468E — 写路径: sb(arg4)!=0 时拒绝",
+    "0xA40C": "0x42E8B72",
+    "0xA40D": "0x42E8B0A / 0x42E967A — stat 重试列表",
+    "0xA40E": "0x411C75A",
+    "0xA40F": "0x42E87C4 / 0x42E891E / 0x42E8BFA / 0x42E9116 / 0x42E920E / 0x42E95E8 (6 处)",
+    "0xA411": "底层码 (r0 & 0x3F) == 0xC 或 0xD 的统一映射 (31 处) — 'I/O 层错误'",
+    "0xA412": "0x42E8866 / 0x42E899A / 0x42E8CF8 / 0x42E8E60 (4 处)",
+    "0xA413": "0x42E8842 / 0x42E89AE / 0x42E8C06 / 0x42E8D7C / 0x42E8EE4 / 0x42E911C (8 处)",
+    "0xA502": "0x42E7B6E / 0x42E8B04 / 0x42E8DAC / 0x42E8F18 / 0x42E9C7A / 0x42E9CC0 (6 处)",
+    "0xA503": "0x411C79E / 0x412B42A / 0x412B482 / 0x412B4FE / 0x412B560 / 0x412B5C8 (6 处) — 句柄 state==0 (已关闭)",
+    "0xA504": "0x42E8854 / 0x42E89C0 / 0x42E8C18 / 0x42E8D88 / 0x42E8EF0 / 0x42E922C (8 处)",
+    "0xA505": "0x42E8DA6 / 0x42E8F12 / 0x42900B6 — FS 对象池满 (0x428F95C 返回 0 时)",
+    "0xA508": "文件不存在 — 0x411C324 / 0x411C3CA 产生; 0x43C11A6 与 0x437F5FE 均按此判定 'not found'",
+    "0xA50A": "0x42E8D9A / 0x42E8F06 / 0x411CC0C (3 处)",
+    "0xA50B": "0x4149874 — stat 里 0xA50B 表示 '不清 sem 表'",
+    "0xA601": "0x42E7EBA / 0x42E7FC4 / 0x42E884E / 0x42E89BA / 0x42E8C12 / 0x42E9226 (10 处)",
+    "0xA603": "0x42E8860 / 0x42E88E8 / 0x42E8C1E / 0x42E8D8E / 0x42E8EF6 / 0x42E9674 (7 处) — stat 重试列表",
+    "0xA604": "0x42E8DA0 / 0x42E8F0C / 0x42E9680 (3 处)",
+    "0xA60A": "0x42E7F96",
+    "0xA607": "0x4174F26",
+    "0xB001": "通用失败 / 句柄不在表 / 驱动未挂载 (19 处) — 0x412B3E2 句柄校验失败即此码",
+    "0xB00E": "0x42E7EF0 / 0x4290268 / 0x4290798 / 0x4290820 — 0x4290806 错误字符串表查不到",
+    "0xB00F": "0x42E7EE2 / 0x42E9D06",
+    "0xB014": "0x42E8426 — unlink 时 0x436C614 返回负值",
+    "0xB018": "0x42E8B10 / 0x42E9D00",
+    "0xC101": "0x42E9AC2",
+    "0xC102": "0x411C11C",
+    "0xC103": "0x42E960E",
+    "0xC201": "0x42E7E9E",
+    "0xC202": "0x42E7DEC",
+    "0xC301": "0x42E7AA0 / 0x42E9396 / 0x42E96AC / 0x42E9BA2 / 0x42E9BC0 / 0x411C830 (6 处) — '句柄/驱动不在注册表'",
+    "0xC401": "0x411C114",
+    "0x8000000F": "0x437F544 ldr.w r8,[pc,#0x364] -> 0x80000010 - 1 = -15 — path parser 盘符非法 / 无 ':'"
+  },
+
+  "error_code_table_at_0x4290806": {
+    "link": "0x0434BA94", "runtime": "0x841CBA94",
+    "structure": "18 项 (cmp r1,#0x22 = 34? 实测 0x22), 每项 8 字节 {u16 code, u32 ptr}",
+    "note": "0x4290806 = 错误码 -> 资源指针查找。表基址 0x0434BA94 落在 Thumb 代码区内, 8 字节记录 {u16 code, u32 ptr} 读到的是指令字节而非数据 — 说明该表由运行时填充或基址需实机复核。表本身在 link 地址空间里不是有效静态数据, 标为 '未确认'。",
+    "callers": "0x4290806 被 0x4290xxx 层所有 wrapper 尾部调用 (b.w 0x4290806), 用于把返回码翻译成资源 ID"
+  },
+
+  "wrapper_layer": {
+    "range_link": "0x428F95C .. 0x4290820", "range_runtime": "0x828F95C .. 0x841E0820",
+    "role": "公共 API 包装层: 每个 wrapper 把 POSIX 风格参数归一化后 tail-call 到 0x42E7xxx 核心, 并在尾部 b.w 0x4290806 做错误码翻译",
+    "entries": [
+      { "link": "0x4290000", "runtime": "0x841E8000", "to": "0x42E9F88 + 0x42E9EC8", "note": "drive 初始化 + 0x42E8268" },
+      { "link": "0x42900BC", "runtime": "0x841E80BC", "to": "0x42E839E / 0x42E9F48", "note": "FS 对象 acquire/release" },
+      { "link": "0x42900F6", "runtime": "0x841E80F6", "to": "0x42E8490", "note": "4 栈参数转发" },
+      { "link": "0x4290108", "runtime": "0x841E8108", "to": "0x42E8490", "note": "带回调 blx r4" },
+      { "link": "0x4290132", "runtime": "0x841E8132", "to": "0x42E8552" },
+      { "link": "0x4290148", "runtime": "0x841E8148", "to": "0x42E93F2", "note": "fs_getsize 直通 (r0,r1,r2)" },
+      { "link": "0x4290156", "runtime": "0x841E8156", "to": "0x42E8672", "note": "POSIX whence -> FS whence 映射 (1->0, 2->1, 4->2, 其他->0xFFFF)" },
+      { "link": "0x42901BA", "runtime": "0x841E81BA", "to": "0x42E8700" },
+      { "link": "0x42901C8", "runtime": "0x841E81C8", "to": "0x42E9238", "note": "fs_open 直通 (3 栈参数)" },
+      { "link": "0x42901E0", "runtime": "0x841E81E0", "to": "0x42E93B2", "note": "fs_close 直通" },
+      { "link": "0x42901EE", "runtime": "0x841E81EE", "to": "0x42E8872", "note": "fs_stat, r3 强制 0" },
+      { "link": "0x4290200", "runtime": "0x841E8200", "to": "0x42E8C2A", "note": "3 栈参数转发" },
+      { "link": "0x429021A", "runtime": "0x841E821A", "to": "0x42E8B1A" },
+      { "link": "0x429022C", "runtime": "0x841E822C", "to": "0x42E8736", "note": "路径拼接 (strchr 0x5C + strcat)" },
+      { "link": "0x429026E", "runtime": "0x841E826E", "to": "0x42E8736" },
+      { "link": "0x429027C", "runtime": "0x841E827C", "to": "0x42E8F40" },
+      { "link": "0x429028A", "runtime": "0x841E828A", "to": "0x42E944C" },
+      { "link": "0x42902A6", "runtime": "0x841E82A6", "to": "0x42E7A7C", "note": "仅参数校验, 之后查表返回资源 ID" },
+      { "link": "0x42902D6", "runtime": "0x841E82D6", "note": "属性结构归一化 (0x68 字节), 内部 0x4328F64 memcpy" },
+      { "link": "0x4290466", "runtime": "0x841E8466", "to": "0x42E96C2 + 0x42902D6", "note": "0x42E96C2 填 0x74 字节 drive 信息" },
+      { "link": "0x42904C2", "runtime": "0x841E84C2", "to": "0x42E7AEC", "note": "fs_open 变体 (0xB0 缓冲)" },
+      { "link": "0x42905D2", "runtime": "0x841E85D2", "to": "0x42E904C" },
+      { "link": "0x4290608", "runtime": "0x841E8608", "to": "0x42E912E" },
+      { "link": "0x4290680", "runtime": "0x841E8680", "to": "0x42E96C2", "note": "0xC000 / 0x3F 分支" },
+      { "link": "0x42906F2", "runtime": "0x841E86F2", "to": "0x42E97C2" },
+      { "link": "0x4290710", "runtime": "0x841E8710", "to": "0x42E8DD2" },
+      { "link": "0x4290724", "runtime": "0x841E8724", "to": "0x428FF9A + 0x42E9AD4" },
+      { "link": "0x4290756", "runtime": "0x841E8756", "to": "0x42E9B90 + 0x42900BC + 0x42E912E" },
+      { "link": "0x42907A0", "runtime": "0x841E87A0", "to": "0x42E8490" },
+      { "link": "0x42907B6", "runtime": "0x841E87B6", "to": "0x42E9B90 + 0x42E8552" },
+      { "link": "0x4290806", "runtime": "0x841E8806", "note": "错误码 -> 资源 ID 查表 (0x22 项 x 8 字节)" }
+    ],
+    "fs_object_pool": { "link": "0x05EDB7B4", "runtime": "0x85D5B7B4", "count": 2, "stride": "0x6C",
+      "evidence": "0x428F95E ldr r5,[pc,#0x3FC] -> lit 0x428FD5C = 0x05EDB7B4 ; 0x428F962 add.w r1,r4,r4,lsl#3 ; add.w r1,r1,r1,lsl#1 (x9) ; add.w r1,r5,r1,lsl#2 (x36=0x24) ; cmp r4,#2 ; 0x428F97A movs r1,#0x6C ; blx 0x43291A0 (memset)" },
+    "vtable_note": "未找到包含 0x4290xxx wrapper 地址的静态函数指针表。用方法: (1) 全镜像 4 字节对齐 + 2 字节对齐双扫 0x428F95C..0x4290820 全部 44 个入口 (含 |1 thumb 位), 只命中 0x4513780->0x04290657 与 0x453AC80->0x04290149 两处, 且 0x453AC80 周围是随机数据 (非表), 0x4513780 属于另一张 12 字节记录的命名导出表 (id/ptr/ptr2)。(2) callgraph.json 中这些 wrapper 除 0x42900BC(来自 0x4290774) 与 0x428F95C/0x428F9A0 外无直接 caller, 说明是经运行时函数指针表间接调用, 该表在 RAM 中而非固件镜像内。"
+  },
+
+  "cache_sync_arm_region": {
+    "range_link": "0x44CAF00..0x44CB180", "range_runtime": "0x84E2AF00..0x84E2B180", "mode": "ARM",
+    "scan": "capstone CS_MODE_ARM 完整反汇编该区 0x280 字节 — 只有 CP15 缓存/屏障代码, 无 FS 相关逻辑",
+    "functions": [
+      { "link": "0x44CAF00", "runtime": "0x84E2AF00", "desc": "dcache clean+invalidate (DCCIMVAC, mcr p15,0,r4,c7,c14,#1), 64 字节步进 + dmb sy" },
+      { "link": "0x44CAF3C", "runtime": "0x84E2AF3C", "desc": "dcache clean+invalidate 全集 (按 CLIDR/CCSIDR 遍历)" },
+      { "link": "0x44CAFFC", "runtime": "0x84E2AFFC", "desc": "dcache_clean(addr, len): r0=addr r1=len; DCCMVAC (mcr p15,0,r4,c7,c10,#1), 64 字节步进" },
+      { "link": "0x44CB050", "runtime": "0x84E2B050", "desc": "dcache clean 到 PoU (DCCMVAU, mcr p15,0,r8,c7,c10,#2)" },
+      { "link": "0x44CB110", "runtime": "0x84E2B110", "desc": "icache_invalidate_all: mcr p15,0,r0,c7,c5,#0 (ICIALLU) + mcr p15,0,r0,c7,c5,#6 (BPIALL) + dsb + isb + dmb" },
+      { "link": "0x44CB158", "runtime": "0x84E2B158", "desc": "strcpy 循环 (ldrb/strb) — 非缓存函数" },
+      { "link": "0x44CB164", "runtime": "0x84E2B164", "desc": "strcat 循环 (ldrb/strb) — 非缓存函数; 被 0x411C408 / 0x411C2FC 调用 (拼 'X:' 前缀)" },
+      { "link": "0x44CB188", "runtime": "0x84E2B188", "desc": "strcmp — 被 0x437F57E / 0x437F58A 调用 (盘符匹配)" }
+    ],
+    "multicore_warning": "0x44CB110 用 ICIALLU (只当前核). G95 是 4 核, 可能需 ICIALLUIS/BPIALLIS 广播版本 — 全镜像 ARM 模式扫描未发现这两个指令, 见 arm_regions.json"
+  },
+
+  "loader_recipe": {
+    "note": "基于以上签名, 最小 loader 序列 (全部用运行时地址)",
+    "steps": [
+      "1. drive_h = 0; r = fs_drive_index_to_handle(0 /*A:*/, &drive_h)  // 0x42E9690 -> RT 0x841E9690; r!=0 说明卡未挂载 (0xB001)",
+      "2. 构造 0x1C 字节 param: {0x00=relpath, 0x04=u16 3, 0x06=u16 1, 0x08=0, 0x0C=nonzero, 0x10=0}",
+      "3. r = fs_open(drive_h, &param, &file_h, 0, drive_h, 0, 0, 0, 0, 0, &ctx, 0)  // 0x42E9238 -> RT 0x841E9238",
+      "4. r == 0xA508 -> 文件不存在; r == 0 -> 成功, file_h 有效",
+      "5. r = fs_getsize(drive_h, size_pair)  // 0x42E93F2 -> RT 0x841E93F2; size_pair[0..1] = 64-bit 文件大小",
+      "6. r = fs_write(drive_h, buf, len, &out, 0, 0)  // 0x42E8490 -> RT 0x841E8490  (读/写主通道)",
+      "7. r = fs_close(drive_h, file_h)  // 0x42E93B2 -> RT 0x841E93B2",
+      "8. 缓存同步: dcache_clean(buf, len) @ RT 0x84E2AFFC ; icache_invalidate_all() @ RT 0x84E2B110",
+      "9. 跳转执行"
+    ],
+    "caveat": "步骤 6 的 fs_write 内核 0x4174E10 按介质类型分派到 0x4174920 (type 7) 或 0x41743BA (type 0x10); 该函数同时服务读写, 具体读写方向由 0x42E8490 的 mode 参数与内核状态决定 — 写 loader 前需 Unicorn 模拟确认。",
+    "drive_h_note": "fs_open 的 arg0 是 drive handle, 由 0x42E9690 得到; 0x437F534 path parser 的 *out 也是同一个 drive handle, 两者交叉验证一致。"
+  },
+
+  "reproduce": {
+    "scripts": "fsapi/*.py (common.py, lit.py, d1..d21.py, arm_scan.py, errs.py, final.py)",
+    "image": "firmware/decoded/03_program.bin (9,895,936 B), link base 0x04000000",
+    "disasm": "python fsapi/d1.py  # fs_open/close/paramcheck",
+    "arm": "python fsapi/arm_scan.py  # 0x44CAF00..0x44CB180 全 ARM 反汇编",
+    "errors": "python fsapi/errs.py  # FS 区域全部 0xA000-0xCFFF movw 立即数",
+    "literals": "python fsapi/lit.py 0x411c7b8 0x42e92e8 ...  # Thumb pc-relative 解析"
+  }
+}

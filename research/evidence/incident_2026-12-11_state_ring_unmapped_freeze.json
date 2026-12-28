@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_stale_lut_hook_and_state_ring_freeze",
+  "plugin": {
+    "path": "archive/experiments/ui_action_probe/G95LDR.BIN",
+    "bad_sha256": "5c0a1fb90f688fc9b59806edadad728079f82d143beb51ab9d1dbdcece534db3",
+    "fixed_sha256": "2d0d940cb72f8901123bab390a314f566fd97586cf1571e10e5bb0439b2756ce",
+    "bad_ring": "0x847E0000",
+    "fixed_ring": "0x847D3000"
+  },
+  "symptom": {
+    "test": "swap the 24-in-1 plugin for the probe, Playback once, half-press shutter",
+    "expected": "plugin loads, stock menu/keys can be pressed, log written",
+    "observed": "Playback showed photos (plugin loaded); half-press shutter froze the camera",
+    "recovery": "battery pull 5-10 s; program hooks are RAM, flash not written"
+  },
+  "root_cause": {
+    "primary": "The 24-in-1 plugin had patched the program's live LUT hook 0x8405C506 to 'bl 0x847C0F00' (word 0xF4FBF364); the new probe installer did not restore it. Half-press starts live view, the old live trampoline jumps to the 24-in-1 shared stub at 0x847D0600, which the 0x700-byte probe image had overwritten -> crash. Playback does not call the live LUT hook, so it worked.",
+    "secondary": "The probe's ring at 0x847E0000 was not a proven writable address for a small plugin. The selector's hardware-tested LOG_BUF at 0x847D3000 is the proven page.",
+    "stale_words": {
+      "live": "0x8405C506: 0xF4FBF364 (bl 0x847C0F00); original 0xFB37F7FF",
+      "still": "0x8405C99E: 0xB2CFF364 (b.w 0x847C0F40); original 0xB8EBF7FF",
+      "ui": "0x847F0034: 0xFFA4F7D0 (bl 0x847C0F80) or 0xFF64F7D0 (bl 0x847C0F00); original 0x22149905"
+    },
+    "why_audit_missed_it": "The audit checked the probe's own three hooks and the ring layout, but not hooks left by the previously active plugin. The loader-sim did not pre-seed the 24-in-1 stale words.",
+    "confidence": "high for the stale live LUT hook (Playback-vs-live-view ordering, exact stub overwrite); the ring address was also unsafe and is fixed at the same time"
+  },
+  "fix": {
+    "build_change": [
+      "installer restores live 0x8405C506, still 0x8405C99E and UI 0x847F0034 to their stock words when they contain the known 24-in-1/diagnostic words",
+      "installer also replaces the previous probe build's old stub BL words 0xF28DF0F5 / 0xF445F2DF / 0xF19CF2DF",
+      "ring moved to 0x847D3000 (selector LOG_BUF page, proven writable), end 0x847D3790, below the toggle STOCK 0x847D4000",
+      "cache flush covers the restored hook pages"
+    ],
+    "assertions": [
+      "build/audit: RING_VA == 0x847D3000 and RING_VA + RING_WRITE_BYTES <= 0x847D4000",
+      "audit: installer contains the live/still/UI stale and original words",
+      "loader sim pre-seeds the three stale words and asserts they are restored to stock"
+    ],
+    "regression": [
+      "event stub: id/arg logged, original args preserved, guard=0, sp restored",
+      "state stub: 0x54-byte copy, original args preserved, guard=0, sp restored",
+      "ring full/magic mismatch: no write, original still called",
+      "full chain: real 68eb2f0a payload restores stale live/still/UI hooks, patches the three probe call sites, stub events, 0x790-byte A:\\G95ACT.BIN flush"
+    ],
+    "verification": "g95_addr PASS; build SHA 63315e9e...; static audit PASS; stub sim PASS; full-chain sim PASS"
+  },
+  "prevention": [
+    "Every plugin installer must restore known hooks left by the previously active plugin before installing its own; plugin swaps are not isolated.",
+    "A plugin swap without a battery pull must be treated as a hook-state change; the installer must clean or explicitly replace every known hook site.",
+    "Plugin RAM buffers need a proven writable address and a build-time page assertion; do not infer mapping from a larger plugin.",
+    "The loader sim must pre-seed the previous plugin's hooks and the previous probe build's words, not just the original words."
+  ]
+}

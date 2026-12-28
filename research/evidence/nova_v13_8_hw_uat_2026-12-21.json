@@ -1,0 +1,38 @@
+{
+  "version": "NOVA v13.8-zh",
+  "date": "2026-12-21",
+  "verdict": "HW_PASS_PER_LUT_RECIPES_WITH_2_PRESET_UX_GAPS",
+  "plugin_sha256": "0fbf503dc8f0a8ede46a6cd5a8a286f89bab2245b818a24396f2e0229723a3c3",
+  "font_sha256": "b17cbd5e2f20e85b6a35db36915f37f569dd4bbbb47581d489ab791482d60695",
+  "state_magic": "N13M",
+  "artifacts": {
+    "rec_bin": "firmware/dumps/hwlogs/G95REC_2026-12-21_v138_e411b374.BIN",
+    "cfg_bin": "firmware/dumps/hwlogs/G95CFG_2026-12-21_v138_ed01b192.BIN",
+    "dbg_bin": "firmware/dumps/hwlogs/G95DBG_2026-12-21_v138_6ab6b618.BIN",
+    "menu_bin": "firmware/dumps/hwlogs/G95MENU_2026-12-21_v138_1389516d.BIN",
+    "photos": ["P1104643.JPG", "P1104644.JPG", "P1104645.JPG"]
+  },
+  "rec_bin_verified": {
+    "magic": "RCP1",
+    "ver": 1,
+    "bytes": 148,
+    "crc32_ok": true,
+    "crc32": "f84a6002",
+    "saved_slots": {
+      "slot_1_LUT1": {"raw": [4, 1, 5, 3, 6], "meaning": "cont=+1 hi=-2 shad=+2 sat=0% hsl=6(金橙翠绿)"},
+      "slot_17_LUT17": {"raw": [3, 3, 3, 3, 2], "meaning": "cont=0 hi=0 shad=0 sat=0% hsl=2(复古青橙)"}
+    }
+  },
+  "photo_results": {
+    "green_cast": false,
+    "dirty_now_hex": "0x10000",
+    "P1104643": {"meanRGB": [104.73, 103.30, 95.30], "sat": 0.152, "luma": 102.82, "p5": 57.6, "p95": 160.8},
+    "P1104644": {"meanRGB": [118.64, 112.47, 107.18], "sat": 0.168, "luma": 113.71, "p5": 55.1, "p95": 184.2},
+    "P1104645": {"meanRGB": [105.00, 101.96, 97.23], "sat": 0.190, "luma": 102.33, "p5": 28.8, "p95": 189.4},
+    "note": "No green cast or dark screen. P1104644 (warm golden-amber clouds + rich ridge + clean white 8:52, p95 160.8->184.2) and P1104645 (cool moody cine teal/slate, p5 28.8, p95 189.4, sat 0.190) show clear, clean color differentiation. Framing/exposure differed slightly across shots."
+  },
+  "user_reported_gaps_fixed_in_v13_9": [
+    "Saving 8th preset required manually clicking '+ 新增预设槽' first then saving in a 2nd step (PRE_CAP=7->8).",
+    "Saved preset detail inspector (Page 7 right card) did not show or snapshot fine-tune settings (G95CFG.BIN had no fine-tune bytes)."
+  ]
+}

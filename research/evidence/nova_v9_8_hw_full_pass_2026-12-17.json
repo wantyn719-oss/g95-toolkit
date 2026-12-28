@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-17",
+  "version": "G95 NOVA v9.8 (5d1ff0e4)",
+  "status": "100% FULL 8-SCENARIO HARDWARE ACCEPTANCE PASS",
+  "verified_milestones": {
+    "short_press_menu_replay": "PASS — exact 3-scan hardware waveform (1 PRESS / 0 REPEAT / 1 RELEASE), zero multi-fire",
+    "command_dial_isolation": "PASS — Bank-1 virtual dial bits (0xFF on KEY_STATE+0x10..+0x1C) + raw deltas (+0x3d..+0x42) muted while NOVA open",
+    "touchscreen_isolation": "PASS — TOUCH_SITE (0x040F8F98 -> 0x83F78F98) drains stock touch_scan and returns 0 while NOVA open",
+    "cinema_4k_in_camera_playback": "PASS — 4096x2160 @ 23.976p (PANA=0x12) via eng=0x1C w6=6/w15=1001 plays natively in camera & PC (P1104477.MP4, P1104478.MP4)",
+    "open_gate_4_3": "PASS — 3328x2496 @ 23.976p clean 4-stage pipeline, zero flicker, zero bottom strip, in-camera & PC playable (P1104472.MP4)",
+    "playback_lut_and_overlay_bypass": "PASS — CAM_MODE_VA (0x05EC82E8 != 1) restores stock LUT and hides Guides/SafeFrame/RecTally in Playback",
+    "one_click_colorchecker_25_shots": {
+      "status": "PASS (25/25 EXACT 1-TO-1)",
+      "files": "P1104505.JPG..P1104529.JPG (25 pairs JPG+RW2)",
+      "landmarks": {
+        "shot_01_stock": "Y=111.4, Sat=29.6",
+        "shot_02_film00_velvia": "Y=101.2, Sat=30.7",
+        "shot_06_film04_bw": "Y=113.3, Sat=0.3 (neutral grayscale)",
+        "shot_07_film05_eterna": "Y=114.1, Sat=16.3 (low-sat cinema)",
+        "shot_19_film17_vibrant": "Y=112.4, Sat=40.7",
+        "shot_23_film21_bw2": "Y=112.5, Sat=0.3 (neutral grayscale)",
+        "shot_25_film23_last": "Y=108.9, Sat=107.3 (R=53.1 G=127.3 B=160.3)"
+      }
+    }
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "program_bytes": 9895936,
+  "call_sites": 125803,
+  "distinct_callees": 46667,
+  "forbidden_closure_size": 28274,
+  "boot_reachable_size": 28273,
+  "forbidden_roots": {
+    "0x40f8910": "v1 hook site: boot dispatcher call (killed service mode)",
+    "0x40f8b3c": "boot-mode dispatcher body",
+    "0x4270d92": "dispatcher gate 1",
+    "0x4270dbe": "dispatcher gate 2",
+    "0x4270ebc": "dispatcher gate 3",
+    "0x40fbc8c": "channel-4 LED loop / update reader",
+    "0x4270c24": "v2 hook site: periodic task (writing it kills the dispatcher)",
+    "0x42705b8": "periodic task body, sole caller is 0x04270C24",
+    "0x42a8320": "v3 hook site: SEPENV call A (never fires on normal boot)",
+    "0x42a832c": "SEPENV call B (RAM-patched, never fires on normal boot)",
+    "0x42a780e": "SEPENV reader"
+  },
+  "boot_call_sites": [
+    {
+      "site": "0x40f8904",
+      "callee": "0x43d949c",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f890c",
+      "callee": "0x437894a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 110
+    },
+    {
+      "site": "0x40f8910",
+      "callee": "0x40f8b3c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8914",
+      "callee": "0x40f7ff8",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8918",
+      "callee": "0x43b913e",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f891e",
+      "callee": "0x435fb74",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8922",
+      "callee": "0x435fbd4",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8926",
+      "callee": "0x432939c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f892c",
+      "callee": "0x434854a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f893a",
+      "callee": "0x41cb656",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f893e",
+      "callee": "0x40f1e60",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8942",
+      "callee": "0x40f8b0a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8946",
+      "callee": "0x4190974",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f894c",
+      "callee": "0x419092a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 3
+    },
+    {
+      "site": "0x40f8952",
+      "callee": "0x419087c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 38
+    },
+    {
+      "site": "0x40f895a",
+      "callee": "0x4328ace",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f895e",
+      "callee": "0x419087c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 38
+    },
+    {
+      "site": "0x40f8962",
+      "callee": "0x4190870",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f896a",
+      "callee": "0x435039a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 6
+    },
+    {
+      "site": "0x40f8972",
+      "callee": "0x435039a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 6
+    },
+    {
+      "site": "0x40f8976",
+      "callee": "0x43b8bee",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f897a",
+      "callee": "0x41c0804",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8980",
+      "callee": "0x434854a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8984",
+      "callee": "0x4462e56",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f898a",
+      "callee": "0x40f8a80",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8998",
+      "callee": "0x439474c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 23
+    },
+    {
+      "site": "0x40f89a2",
+      "callee": "0x4139af2",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89aa",
+      "callee": "0x432956c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f89b2",
+      "callee": "0x435341a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 6
+    },
+    {
+      "site": "0x40f89ba",
+      "callee": "0x432f190",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89be",
+      "callee": "0x437bf78",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89c2",
+      "callee": "0x41c03d4",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89c6",
+      "callee": "0x42f23b6",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89d6",
+      "callee": "0x4344484",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f89da",
+      "callee": "0x419b4f8",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89de",
+      "callee": "0x40f8eae",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89e2",
+      "callee": "0x40f7e8a",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f89f2",
+      "callee": "0x426366c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 3
+    },
+    {
+      "site": "0x40f8a0c",
+      "callee": "0x42a5270",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 13
+    },
+    {
+      "site": "0x40f8a14",
+      "callee": "0x42a5f18",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 3
+    },
+    {
+      "site": "0x40f8a18",
+      "callee": "0x434c890",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8a5e",
+      "callee": "0x40f8a26",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8a84",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8a8a",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8a90",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8a96",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8a9c",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8aa2",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8aa8",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8aae",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ab4",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8aba",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ac0",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ac6",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8acc",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ad2",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ad8",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ade",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8ae4",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8aea",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8af0",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8af6",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8afc",
+      "callee": "0x4328e58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 28
+    },
+    {
+      "site": "0x40f8b3e",
+      "callee": "0x4270d92",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8b54",
+      "callee": "0x4270dbe",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8b5c",
+      "callee": "0x43b8bee",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8b60",
+      "callee": "0x435b530",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 4
+    },
+    {
+      "site": "0x40f8b6a",
+      "callee": "0x4232dc0",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 14
+    },
+    {
+      "site": "0x40f8b72",
+      "callee": "0x4232d20",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 50
+    },
+    {
+      "site": "0x40f8b78",
+      "callee": "0x438a584",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 5
+    },
+    {
+      "site": "0x40f8b7c",
+      "callee": "0x40fbc8c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8b80",
+      "callee": "0x438a602",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8b86",
+      "callee": "0x4328c88",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 136
+    },
+    {
+      "site": "0x40f8b92",
+      "callee": "0x4270ebc",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8b98",
+      "callee": "0x4372250",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8b9c",
+      "callee": "0x4270e30",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8ba4",
+      "callee": "0x4270e60",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8bae",
+      "callee": "0x4232dc0",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 14
+    },
+    {
+      "site": "0x40f8bb6",
+      "callee": "0x4232d20",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 50
+    },
+    {
+      "site": "0x40f8bd4",
+      "callee": "0x4328e00",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 240
+    },
+    {
+      "site": "0x40f8bf0",
+      "callee": "0x426369e",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8c20",
+      "callee": "0x4332e50",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8c48",
+      "callee": "0x43c20ec",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8c56",
+      "callee": "0x43c25fc",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8c5e",
+      "callee": "0x41d16fa",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 12
+    },
+    {
+      "site": "0x40f8c6a",
+      "callee": "0x445fc4c",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 8
+    },
+    {
+      "site": "0x40f8c70",
+      "callee": "0x43c2582",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 8
+    },
+    {
+      "site": "0x40f8cb6",
+      "callee": "0x43c25f0",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8cc8",
+      "callee": "0x43c253a",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8cd4",
+      "callee": "0x43c2546",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": false,
+      "caller_count": 1
+    },
+    {
+      "site": "0x40f8cf2",
+      "callee": "0x435bd58",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    },
+    {
+      "site": "0x40f8cf6",
+      "callee": "0x43c255e",
+      "callee_forbidden": true,
+      "callee_in_boot_reach": true,
+      "caller_count": 3
+    }
+  ],
+  "usable_boot_sites": [
+    {
+      "site": "0x40f8904",
+      "callee": "0x43d949c",
+      "callee_forbidden": false,
+      "callee_in_boot_reach": true,
+      "caller_count": 2
+    }
+  ],
+  "limitations": [
+    "indirect calls (vtables, function pointers) are invisible",
+    "reachability is not execution: a reachable callee may sit behind a branch a normal boot does not take (SEPENV proved this)",
+    "call-site attribution is per-site, not per-function; the forbidden closure is therefore conservative"
+  ]
+}

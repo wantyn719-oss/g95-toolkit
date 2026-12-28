@@ -1,0 +1,15 @@
+{
+  "ts": "2026-12-08",
+  "incident": "probe29 button lockup",
+  "symptom": "live view still updates, all buttons dead, camera not hard-frozen",
+  "cause": "fs_write (0x42E8552) called with an fs_open (0x42E9238) handle blocked in the key/message thread",
+  "recovery": "battery pull 5-10 s; flash untouched",
+  "post_recovery_check": {
+    "control": "0x2BFE",
+    "policy": "0/0",
+    "hook": "46f0cedf",
+    "guard": "0x600D0000",
+    "plugin_magic": "0x47393557"
+  },
+  "lesson": "never call blocking FS APIs in the key thread; fs_open handles are not I/O handles"
+}

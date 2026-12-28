@@ -1,0 +1,356 @@
+{
+  "version": "NOVA v13.14-zh Film-Luts 24",
+  "path": "C:\\g95\\artifacts/plugins/nova_v13_14_zh_filmluts\\G95LDR.BIN",
+  "size": 131024,
+  "sha256": "fd77493ed336d2ee47cd224a6ec117950d01abccb8d6bd470453fca5f0163832",
+  "state_va": "0x847c0d00",
+  "state_magic": "N13N",
+  "plugin_load": "0x847d0000",
+  "font": {
+    "version": 2,
+    "path": "C:\\g95\\artifacts/plugins/nova_v13_14_zh_filmluts\\G95FONT.BIN",
+    "size": 46144,
+    "sha256": "affb6a060c4d9933f7ed5daa3421c9aa615ebca63dc0b08e845596cfd8e7bc9b",
+    "payload_bytes": 46112,
+    "n_slots": 318,
+    "n_glyphs": 317,
+    "max_glyphs": 846,
+    "glyphs_off": 320,
+    "payload_crc32": "bd839275",
+    "va": "0x847b4b00",
+    "tag_va": "0x847bff20",
+    "tag_magic": "NVF2",
+    "slot_bytes": 46336
+  },
+  "scheme1_recipes": {
+    "sd_path": "A:\\G95REC.BIN",
+    "file_bytes": 208,
+    "magic": "RCP2",
+    "ver": 2,
+    "migrates_from": "RCP1 (148 B)",
+    "slots": 25,
+    "pre_slots": 12,
+    "bss_va": "0x847c0f20",
+    "bss_sz": 224,
+    "pre_save_va": "0x847ddd10",
+    "pre_load_va": "0x847dddd0",
+    "io_va": "0x847dd890",
+    "ft_worst_px": 192
+  },
+  "film_finetune": {
+    "apply_va": "0x847dc020",
+    "ps_fam_edit_count": 5,
+    "ps_dirty_set_written": false
+  },
+  "dbg_dump": {
+    "va": "0x847dcc20",
+    "bss_va": "0x847b4400",
+    "stage_va": "0x847b4000",
+    "font_guard_bytes": 1728,
+    "ver": 3,
+    "sd_path": "A:\\G95DBG.BIN"
+  },
+  "gyro_probe": {
+    "ver": 3,
+    "multi_clip": true,
+    "full_max": 16,
+    "cmp_max": 1650,
+    "buf_va": "0x847a2100",
+    "clr_bytes": 73216,
+    "guard_hi_bytes": 256,
+    "sd_path": "A:\\G95GYRO.BIN"
+  },
+  "max_card_px": 226,
+  "max_card_key": "hv0_1='加 FHD 24-60p AAC'",
+  "reserve_free": 4000,
+  "budget": {
+    "installer_v139": {
+      "off": "0x20",
+      "len": 1170,
+      "max": 1280,
+      "free": 110
+    },
+    "fs_write": {
+      "off": "0x520",
+      "len": 78,
+      "max": 96,
+      "free": 18
+    },
+    "cfg_read_v130": {
+      "off": "0x580",
+      "len": 102,
+      "max": 112,
+      "free": 10
+    },
+    "sync_v130": {
+      "off": "0x5f0",
+      "len": 404,
+      "max": 448,
+      "free": 44
+    },
+    "helper": {
+      "off": "0x7b0",
+      "len": 24,
+      "max": 32,
+      "free": 8
+    },
+    "tramp": {
+      "off": "0x810",
+      "len": 30,
+      "max": 40,
+      "free": 10
+    },
+    "swap_v96": {
+      "off": "0x838",
+      "len": 1236,
+      "max": 1248,
+      "free": 12
+    },
+    "text_aa_tramp": {
+      "off": "0xd18",
+      "len": 4,
+      "max": 144,
+      "free": 140
+    },
+    "toggle": {
+      "off": "0xda8",
+      "len": 106,
+      "max": 112,
+      "free": 6
+    },
+    "fmt_u32_v81": {
+      "off": "0xe18",
+      "len": 88,
+      "max": 96,
+      "free": 8
+    },
+    "draw_v139": {
+      "off": "0xe78",
+      "len": 8060,
+      "max": 8448,
+      "free": 388
+    },
+    "bg_task_tramp": {
+      "off": "0x2f78",
+      "len": 4,
+      "max": 384,
+      "free": 380
+    },
+    "redraw_v42": {
+      "off": "0x30f8",
+      "len": 200,
+      "max": 208,
+      "free": 8
+    },
+    "erase": {
+      "off": "0x31c8",
+      "len": 212,
+      "max": 224,
+      "free": 12
+    },
+    "vid_apply_v130": {
+      "off": "0x32a8",
+      "len": 3340,
+      "max": 3712,
+      "free": 372
+    },
+    "touch_hook_v96": {
+      "off": "0x4128",
+      "len": 40,
+      "max": 48,
+      "free": 8
+    },
+    "sscan_hook_v130": {
+      "off": "0x4158",
+      "len": 154,
+      "max": 176,
+      "free": 22
+    },
+    "fw4k_hook_v130": {
+      "off": "0x4208",
+      "len": 168,
+      "max": 224,
+      "free": 56
+    },
+    "nat_vis_v130": {
+      "off": "0x42e8",
+      "len": 100,
+      "max": 128,
+      "free": 28
+    },
+    "idgen_v130": {
+      "off": "0x4368",
+      "len": 102,
+      "max": 112,
+      "free": 10
+    },
+    "ae_night_v84": {
+      "off": "0x43d8",
+      "len": 420,
+      "max": 432,
+      "free": 12
+    },
+    "live_tramp": {
+      "off": "0x4588",
+      "len": 22,
+      "max": 24,
+      "free": 2
+    },
+    "still_tramp": {
+      "off": "0x45a0",
+      "len": 22,
+      "max": 24,
+      "free": 2
+    },
+    "lut_stub_v97": {
+      "off": "0x45b8",
+      "len": 1106,
+      "max": 1120,
+      "free": 14
+    },
+    "key_stub_v139": {
+      "off": "0x4a18",
+      "len": 3546,
+      "max": 3968,
+      "free": 422
+    },
+    "vis_hook": {
+      "off": "0x5998",
+      "len": 80,
+      "max": 80,
+      "free": 0
+    },
+    "vis_reap": {
+      "off": "0x59e8",
+      "len": 56,
+      "max": 64,
+      "free": 8
+    },
+    "lut_read": {
+      "off": "0x5a28",
+      "len": 284,
+      "max": 352,
+      "free": 68
+    },
+    "widths_legacy_pad": {
+      "off": "0x5b88",
+      "len": 0,
+      "max": 256,
+      "free": 256
+    },
+    "ps_fam_rom": {
+      "off": "0x5c88",
+      "len": 3500,
+      "max": 3500,
+      "free": 0
+    },
+    "ps_desc_rom": {
+      "off": "0x6a34",
+      "len": 1080,
+      "max": 1080,
+      "free": 0
+    },
+    "ps_cbuf": {
+      "off": "0x6e6c",
+      "len": 0,
+      "max": 3784,
+      "free": 3784
+    },
+    "font_read_v131": {
+      "off": "0x7e88",
+      "len": 1236,
+      "max": 1536,
+      "free": 300
+    },
+    "livend_poll_v130": {
+      "off": "0x8488",
+      "len": 788,
+      "max": 960,
+      "free": 172
+    },
+    "text_aa_v131": {
+      "off": "0x8848",
+      "len": 168,
+      "max": 256,
+      "free": 88
+    },
+    "bg_task_v139": {
+      "off": "0x8948",
+      "len": 394,
+      "max": 512,
+      "free": 118
+    },
+    "gyro_tick_v139": {
+      "off": "0x8b48",
+      "len": 1120,
+      "max": 1152,
+      "free": 32
+    },
+    "data_v139": {
+      "off": "0x9020",
+      "len": 9272,
+      "max": 12288,
+      "free": 3016
+    },
+    "film_apply_v139": {
+      "off": "0xc020",
+      "len": 1302,
+      "max": 2560,
+      "free": 1258
+    },
+    "film_tab_v139": {
+      "off": "0xca20",
+      "len": 512,
+      "max": 512,
+      "free": 0
+    },
+    "dbg_dump_v139": {
+      "off": "0xcc20",
+      "len": 828,
+      "max": 1152,
+      "free": 324
+    },
+    "hsl_tab_v139": {
+      "off": "0xd538",
+      "len": 128,
+      "max": 128,
+      "free": 0
+    },
+    "rec_sync_v139": {
+      "off": "0xd5d0",
+      "len": 188,
+      "max": 256,
+      "free": 68
+    },
+    "rec_save_v139": {
+      "off": "0xd6d0",
+      "len": 200,
+      "max": 256,
+      "free": 56
+    },
+    "rec_reset_v139": {
+      "off": "0xd7d0",
+      "len": 180,
+      "max": 192,
+      "free": 12
+    },
+    "rec_io_v139": {
+      "off": "0xd890",
+      "len": 990,
+      "max": 1152,
+      "free": 162
+    },
+    "rec_pre_save_v139": {
+      "off": "0xdd10",
+      "len": 176,
+      "max": 192,
+      "free": 16
+    },
+    "rec_pre_load_v139": {
+      "off": "0xddd0",
+      "len": 218,
+      "max": 256,
+      "free": 38
+    }
+  }
+}

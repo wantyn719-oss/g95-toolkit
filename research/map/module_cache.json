@@ -1,0 +1,607 @@
+{
+ "ts": "2026-12-07",
+ "module": "缓存 / 内存 (cache & memory)",
+ "address_model": {
+  "link_base": "0x04000000",
+  "runtime_offset": "0x7FE80000",
+  "note": "所有 va 字段为链接地址，runtime 字段 = va + 0x7FE80000"
+ },
+ "summary": {
+  "cache_primitives_arm": "5 个 ARM 模式函数，全部位于 0x44CAEC8..0x44CB158",
+  "cache_wrapper_thumb": "Thumb 模式包装层 0x43C2684..0x43C28FE（含每核自旋锁）",
+  "broadcast_variant": "未找到。ICIALLUIS/BPIALLIS 在整个 program（9,895,936 字节）中 0 命中",
+  "cores": "固件按 5 核设计（0x491ACA8 处 5 个指针槽，间隔 4 字节）",
+  "verdict": "0x44CB110 只刷当前核；多核场景必须自己写广播版（ICIALLUIS=0xEE071F15 / BPIALLIS=0xEE077FD5）"
+ },
+ "irq_lock": [
+  {
+   "name": "irq_lock / cpsr_I_set",
+   "va": "0x44CAEC8",
+   "runtime": "0x8434AEC8",
+   "mode": "ARM",
+   "size": "0x10",
+   "signature": "void irq_lock(void)  — 无参数、无返回值",
+   "asm": [
+    "044CAEC8  mrs r3, apsr",
+    "044CAECC  orr r3, r3, #0x80",
+    "044CAED0  msr cpsr_c, r3",
+    "044CAED4  bx lr"
+   ],
+   "semantics": "读 CPSR，置 I 位（bit7），写回。**不保存旧 CPSR** —— 调用方必须自己保存",
+   "callers": [
+    "0x44CAF00",
+    "0x44CAF4C",
+    "0x44CB014",
+    "0x44CB060",
+    "0x44CB120"
+   ],
+   "evidence": "5 个调用点全部在缓存函数内部（0x44CAEE8/0x44CAF3C/0x44CAFFC/0x44CB050/0x44CB110）"
+  },
+  {
+   "name": "irq_unlock / cpsr_I_clear",
+   "va": "0x44CAED8",
+   "runtime": "0x8434AED8",
+   "mode": "ARM",
+   "size": "0x10",
+   "signature": "void irq_unlock(void)  — 无参数、无返回值",
+   "asm": [
+    "044CAED8  mrs r3, apsr",
+    "044CAEDC  bic r3, r3, #0x80",
+    "044CAEE0  msr cpsr_c, r3",
+    "044CAEE4  bx lr"
+   ],
+   "semantics": "读 CPSR，清 I 位，写回。**无条件开中断** —— 不恢复原状态",
+   "callers": [
+    "0x44CAF30",
+    "0x44CAFF0",
+    "0x44CB044",
+    "0x44CB104",
+    "0x44CB14C"
+   ],
+   "usage_pattern": "缓存函数用法 = mrs r3,apsr / str r3,[sp,#4] / bl irq_lock / ... / ldr r3,[sp,#4] / tst r3,#0x80 / bne skip / bl irq_unlock —— 只有原本开中断时才重新开"
+  }
+ ],
+ "cache_primitives": [
+  {
+   "name": "dcache_clean_invalidate_range",
+   "va": "0x44CAEE8",
+   "runtime": "0x8434AEE8",
+   "mode": "ARM",
+   "size": "0x54",
+   "signature": "void dcache_clean_invalidate_range(uint32_t addr, uint32_t len)",
+   "cp15": "MCR p15,0,Rt,c7,c14,#1  = DCCIMVAC（clean+invalidate by MVA to PoC）",
+   "step": "0x40 = 64 字节（cache line）",
+   "barriers": "结尾 dmb sy",
+   "asm_evidence": [
+    "044CAF10  mcr p15, #0, r4, c7, c14, #1",
+    "044CAF14  add r4, r4, #0x40"
+   ],
+   "callers_via_blx": [
+    "0x43C26DE"
+   ],
+   "note": "0x44CAEE8 是函数入口；0x44CAF00 是它内部的 bl irq_lock"
+  },
+  {
+   "name": "dcache_clean_invalidate_all (by set/way)",
+   "va": "0x44CAF3C",
+   "runtime": "0x8434AF3C",
+   "mode": "ARM",
+   "size": "0xC0",
+   "signature": "void dcache_clean_invalidate_all(void)  — 全片按 set/way 遍历，无参数",
+   "cp15": [
+    "MRC p15,1,r0,c0,c0,#1  = CCSIDR",
+    "MCR p15,2,r6,c0,c0,#0  = CSSELR（选 cache level）",
+    "MRC p15,1,r1,c0,c0,#0  = CCSIDR（读当前 level）",
+    "MCR p15,0,r8,c7,c14,#2 = DCCISW（clean+invalidate by set/way）"
+   ],
+   "masks": {
+    "0x44CB158": "0x000003FF  (set index mask)",
+    "0x44CB15C": "0x00007FFF  (way mask)"
+   },
+   "barriers": [
+    "dmb sy（开头）",
+    "dsb sy",
+    "isb sy",
+    "dmb sy（结尾）"
+   ],
+   "callers_via_blx": [
+    "0x40FA33A",
+    "0x43C270A",
+    "0x43C2872"
+   ],
+   "note": "只处理调用核的 D-cache。set/way 遍历，无广播"
+  },
+  {
+   "name": "dcache_clean_range",
+   "va": "0x44CAFFC",
+   "runtime": "0x8434AFFC",
+   "mode": "ARM",
+   "size": "0x54",
+   "signature": "void dcache_clean_range(uint32_t addr, uint32_t len)",
+   "cp15": "MCR p15,0,Rt,c7,c10,#1  = DCCMVAC（clean by MVA to PoC）",
+   "step": "0x40 = 64 字节",
+   "barriers": "结尾 dmb sy",
+   "asm_evidence": [
+    "044CB024  mcr p15, #0, r4, c7, c10, #1",
+    "044CB028  add r4, r4, #0x40"
+   ],
+   "callers_via_blx": [
+    "0x43C28AA"
+   ],
+   "confirmed": "AGENTS.md §4 已记录，GX80 0x43413C ↔ G95 0x44CAFFC"
+  },
+  {
+   "name": "dcache_clean_all_to_PoU (by set/way)",
+   "va": "0x44CB050",
+   "runtime": "0x8434B050",
+   "mode": "ARM",
+   "size": "0xC0",
+   "signature": "void dcache_clean_all_to_PoU(void)  — 全片按 set/way，无参数",
+   "cp15": "MCR p15,0,r8,c7,c10,#2  = DCCSW（clean by set/way）",
+   "barriers": [
+    "dmb sy",
+    "dsb sy",
+    "isb sy",
+    "dmb sy"
+   ],
+   "callers_via_blx": [
+    "0x43C28CA"
+   ],
+   "note": "PoU（Point of Unification）—— 用于 I-cache 一致性，不落到内存"
+  },
+  {
+   "name": "icache_invalidate_all + bpiall",
+   "va": "0x44CB110",
+   "runtime": "0x8434B110",
+   "mode": "ARM",
+   "size": "0x48",
+   "signature": "void icache_invalidate_all(void)  — 无参数",
+   "cp15": [
+    "044CB12C  mcr p15, #0, r0, c7, c5, #0  = ICIALLU（invalidate all I-cache，LOCAL）",
+    "044CB130  mcr p15, #0, r0, c7, c5, #6  = BPIALL（invalidate branch predictor，LOCAL）"
+   ],
+   "barriers": [
+    "dsb sy（ICIALLU 前）",
+    "dsb sy",
+    "isb sy",
+    "dmb sy"
+   ],
+   "callers_via_blx": [
+    "0x43C2876"
+   ],
+   "warning": "ICIALLU / BPIALL 只影响调用核。G95 是 4 核（固件按 5 核预留），其余核的 I-cache 不受影响 —— 自己写的代码在其他核上执行会命中陈旧 I-cache",
+   "confirmed": "AGENTS.md §4 + 铁律 8"
+  }
+ ],
+ "broadcast_search": {
+  "question": "是否存在广播版（ICIALLUIS / BPIALLIS）缓存刷新函数？",
+  "answer": "未找到",
+  "method": [
+   "方法 1（字节模式，ARM）：全片 4 字节对齐扫描 32-bit 字，精确匹配 0xEE071F15 (ICIALLUIS) 和 0xEE077FD5 (BPIALLIS)，同时用掩码 0x0FFFFFFF 覆盖所有条件码（cond=0x0..0xE）",
+   "方法 2（字节模式，Thumb）：全片 2 字节对齐扫描半字对 (0xEE07,0x0F1D) 和 (0xEE07,0x0FDD)",
+   "方法 3（字段掩码，ARM）：CRn=7 且 cp=15 且 bit4=1 且 CRm=5 且 opc2∈{1,7}，任意 cond",
+   "方法 4（字段掩码，Thumb）：hw1&0xFF0F==0xEE07 且 hw2&0x0F00==0x0F00 且 hw2&0x10 且 CRm==5 且 opc2∈{1,7}",
+   "方法 5（对照验证）：同样方法搜 LOCAL 版 ICIALLU(0xEE070F15)/BPIALL(0xEE070FD5) —— 各命中 1 处（0x44CB12C / 0x44CB130），证明方法有效"
+  ],
+  "range": "firmware/decoded/03_program.bin 全部 9,895,936 字节（0x04000000..0x04970000）",
+  "false_positive_note": "字段掩码法（方法 3/4）曾报 0x485985C 为 ICIALLUIS —— 实为误报：raw=0x1E272F35，cond=0x1(NE) 且该处是数据表（ARM/Thumb 双向反汇编均为乱码）。已用精确字 + AL 条件码复核排除",
+  "result": {
+   "ICIALLUIS": {
+    "arm": 0,
+    "thumb": 0
+   },
+   "BPIALLIS": {
+    "arm": 0,
+    "thumb": 0
+   },
+   "ICIALLU": {
+    "arm": 1,
+    "thumb": 0,
+    "at": [
+     "0x44CB12C"
+    ]
+   },
+   "BPIALL": {
+    "arm": 1,
+    "thumb": 1,
+    "at": [
+     "0x44CB130",
+     "0x44CB12E"
+    ]
+   }
+  },
+  "conclusion": "固件**没有**广播版缓存刷新。若 loader 需要跨核 I-cache 一致性，必须自己生成 stub：ICIALLUIS = 0xEE071F15，BPIALLIS = 0xEE077FD5（ARM，cond=AL）",
+  "stub_encodings": {
+   "ICIALLUIS": "EE 71 1F 15",
+   "BPIALLIS": "EE 77 1F D5",
+   "DSB": "0F F0 7F F5  (0xF57FF04F)",
+   "ISB": "0F F0 7F F6  (0xF57FF06F)"
+  }
+ },
+ "cp15_census": {
+  "method": "字节模式全片扫描 + capstone 逐条验证（mcr/mrc 且 p15）",
+  "arm_total": 80,
+  "thumb_total": 171,
+  "arm_c7_cache_ops": [
+   {
+    "va": "0x44CAF10",
+    "insn": "mcr p15, #0, r4, c7, c14, #1",
+    "name": "DCCIMVAC"
+   },
+   {
+    "va": "0x44CAFB0",
+    "insn": "mcr p15, #0, r8, c7, c14, #2",
+    "name": "DCCISW"
+   },
+   {
+    "va": "0x44CB024",
+    "insn": "mcr p15, #0, r4, c7, c10, #1",
+    "name": "DCCMVAC"
+   },
+   {
+    "va": "0x44CB0C4",
+    "insn": "mcr p15, #0, r8, c7, c10, #2",
+    "name": "DCCSW"
+   },
+   {
+    "va": "0x44CB12C",
+    "insn": "mcr p15, #0, r0, c7, c5, #0",
+    "name": "ICIALLU"
+   },
+   {
+    "va": "0x44CB130",
+    "insn": "mcr p15, #0, r0, c7, c5, #6",
+    "name": "BPIALL"
+   }
+  ],
+  "mpidr_sites": [
+   "0x4000004",
+   "0x4000060",
+   "0x4328EE8",
+   "0x44B9E4C",
+   "0x44BA188",
+   "0x44C7A5C",
+   "0x44C7A80",
+   "0x44C7AB8",
+   "0x44C9C5C",
+   "0x44CA710",
+   "0x44CA73C",
+   "0x44CA788",
+   "0x44CA9B8",
+   "0x44CADD8",
+   "0x44CB76C",
+   "0x44CB7EC",
+   "0x44CB8C8",
+   "0x44CB96C",
+   "0x44CB9D8"
+  ],
+  "sctlr_sites": [
+   "0x411BB74",
+   "0x411BBF4"
+  ],
+  "note": "MPIDR (mrc p15,0,Rt,c0,c0,#5) 出现 19 次 —— 固件大量使用 per-core 数据结构（ThreadX SMP）。0x44CA708/0x44CA734 是 SMP 自旋锁原语"
+ },
+ "barriers": {
+  "method": "精确 32-bit 字匹配（ARM）+ 半字对匹配（Thumb）",
+  "ARM": {
+   "DSB_0xF57FF04F": [
+    "0x44CAFD8",
+    "0x44CB0EC",
+    "0x44CB124",
+    "0x44CB134"
+   ],
+   "ISB_0xF57FF06F": [
+    "0x44CAF80",
+    "0x44CAFDC",
+    "0x44CB094",
+    "0x44CB0F0",
+    "0x44CB138"
+   ],
+   "DMB_0xF57FF05F": [
+    "0x44CAF20",
+    "0x44CAF50",
+    "0x44CAFE0",
+    "0x44CB034",
+    "0x44CB064",
+    "0x44CB0F4",
+    "0x44CB13C"
+   ]
+  },
+  "THUMB": {
+   "DSB": [],
+   "ISB": [
+    "0x44CAFDA",
+    "0x44CB0EE",
+    "0x44CB136"
+   ],
+   "DMB": [
+    "0x44CAFDE",
+    "0x44CB0F2",
+    "0x44CB13A"
+   ]
+  },
+  "finding": "ARM 模式 DSB 4 条 / ISB 5 条 / DMB 7 条，全部集中在 0x44CAF20..0x44CB13C（即 5 个缓存函数内）。Thumb 的 3+3 条是同一批指令的 2 字节错位假象（0x44CAFDA = 0x44CAFD8+2）",
+  "conclusion": "program 中没有其它缓存同步点 —— 除这 5 个 ARM 函数外，全片无屏障指令"
+ },
+ "cache_wrapper_layer_thumb": {
+  "description": "Thumb 模式缓存管理层。调用 ARM 原语前先取 per-core 自旋锁（0x11 = cache lock id），完成后释放",
+  "spinlock": {
+   "acquire": {
+    "va": "0x43C2684",
+    "runtime": "0x84242684",
+    "mode": "Thumb",
+    "signature": "void spinlock_acquire(uint32_t lock_id, uint32_t *saved_cpsr)",
+    "impl": "mrs r4,apsr / cpsid i / ldrex-strex 在 (0x60000 + lock_id*64) 上置 bit0 / 调用 0x43C28D8 延时 / str r4,[r1] 保存 CPSR"
+   },
+   "release": {
+    "va": "0x43C28FE",
+    "runtime": "0x842428FE",
+    "mode": "Thumb",
+    "signature": "void spinlock_release(uint32_t lock_id, uint32_t *saved_cpsr)",
+    "impl": "延时后 ldrex / and ~1 / strex 清 bit0"
+   },
+   "lock_base": "0x00060000 + lock_id*64  （lock_id=0x11 用于 cache）",
+   "delay_fn": "0x43C28D8"
+  },
+  "functions": [
+   {
+    "va": "0x43C26BE",
+    "runtime": "0x842426BE",
+    "role": "dcache_clean_invalidate_range_wrapped",
+    "signature": "void (uint32_t addr, uint32_t len)",
+    "impl": "按 0x200000 (2MB) 分块循环，每块：spinlock(0x11) → blx 0x44CAEE8 → release",
+    "callers": 70,
+    "note": "最常被调用的 cache 函数 —— 70 个调用点，典型 DMA 缓冲一致性"
+   },
+   {
+    "va": "0x43C288A",
+    "runtime": "0x8424288A",
+    "role": "dcache_clean_range_wrapped",
+    "signature": "void (uint32_t addr, uint32_t len)",
+    "impl": "按 2MB 分块，spinlock(0x11) → blx 0x44CAFFC → release",
+    "callers_direct": 0,
+    "note": "作为函数指针被调用"
+   },
+   {
+    "va": "0x43C26F6",
+    "runtime": "0x842426F6",
+    "role": "dcache_clean_invalidate_all_wrapped",
+    "signature": "void (void)",
+    "impl": "spinlock(0x11) → blx 0x44CAF3C → release",
+    "callers_direct": 0
+   },
+   {
+    "va": "0x43C28C0",
+    "runtime": "0x842428C0",
+    "role": "dcache_clean_all_PoU_wrapped",
+    "signature": "void (void)",
+    "impl": "spinlock(0x11) → blx 0x44CB050 → release",
+    "callers_direct": 0
+   },
+   {
+    "va": "0x43C285E",
+    "runtime": "0x8424285E",
+    "role": "cache_full_flush",
+    "signature": "void (void)",
+    "impl": "spinlock(0x11) → blx 0x44CAF3C (D-cache clean+inval all) → blx 0x44CB110 (I-cache+BPIALL) → release",
+    "callers": [
+     "0x435BA6E"
+    ],
+    "note": "这是固件里唯一的「全缓存刷新」组合入口。仍只覆盖调用核"
+   },
+   {
+    "va": "0x43C271E",
+    "runtime": "0x8424271E",
+    "role": "drain_write_buffer",
+    "signature": "void (void)",
+    "impl": "向 0x10000000+0x20000000 区域写 16 个 0（清 write buffer），无 CP15",
+    "callers": [
+     "0x40ED6A2",
+     "0x427EBBE",
+     "0x432DA46"
+    ],
+    "callers_count": 3
+   },
+   {
+    "va": "0x43C2742",
+    "runtime": "0x84242742",
+    "role": "drain + delay",
+    "impl": "cpsid i → 0x43C271E → 0x270 次 nop 循环",
+    "callers_count": 15
+   },
+   {
+    "va": "0x43C278A",
+    "runtime": "0x8424278A",
+    "role": "invalidate + delay",
+    "impl": "cpsid i → 0x43C271E → 0x270 nop → bl 0x435C1E2 → 0x43C271E → 0x270 nop",
+    "callers_count": 16,
+    "note": "16 个调用点 —— DMA 接收路径（invalidate 后读）"
+   },
+   {
+    "va": "0x43C27E8",
+    "runtime": "0x842427E8",
+    "role": "dcache_clean_inval_range + 区域属性写",
+    "signature": "void (uint32_t a, uint32_t b, uint32_t c)",
+    "impl": "0x43C26BE → 0x43C271E → 0x270 nop → spinlock(1) → bfi 写 bit12-15 两次（4 字节对齐）",
+    "note": "同时改内存区域属性 —— 可能是 DMA buffer 的 cacheability 设置"
+   }
+  ],
+  "dma_evidence": "0x43C26BE（clean+invalidate range）70 个调用点 + 0x43C278A（invalidate+delay）16 个调用点 = 固件的 DMA 缓冲一致性路径。调用点集中在 0x40EC51A/0x40EE1FA/0x40F5D92 等（外设驱动区）"
+ },
+ "memory_allocator": {
+  "status": "部分定位",
+  "found": [
+   {
+    "name": "heap_alloc (SIGRTMEM)",
+    "va": "0x44A1B94",
+    "runtime": "0x84321B94",
+    "mode": "Thumb",
+    "size": "0x24",
+    "signature": "int heap_alloc(void *pool)  — 返回 0 成功 / -0x10(参数 NULL) / -0x18(非本核)",
+    "impl": "blx 0x44CA708（取 core id）→ 若非本核返回 -0x18 → ldr r0,[r4] → bl 0x44AC054",
+    "callers_direct": 0,
+    "note": "无直接 bl 调用者 —— 经函数指针调用"
+   },
+   {
+    "name": "heap_report_error",
+    "va": "0x44A1BB8",
+    "runtime": "0x84321BB8",
+    "mode": "Thumb",
+    "size": "0x16",
+    "signature": "int heap_report_error(int fatal)",
+    "strings": [
+     "0x44A1BD0 'SIGRTMEM: Out of heap memory'",
+     "0x44A1BF0 ': Heap memory corrupted'"
+    ],
+    "callers": [
+     "0x44989C4"
+    ]
+   },
+   {
+    "name": "heap_core (per-core current block)",
+    "va": "0x44AC054",
+    "runtime": "0x8432C054",
+    "mode": "Thumb",
+    "size": "0x14",
+    "impl": "blx 0x44CA734（自旋锁）→ str r4,[pool] → b.w 0x4328EDC",
+    "callers": [
+     "0x44A1BAE"
+    ]
+   },
+   {
+    "name": "stack_probe / sbrk-like",
+    "va": "0x44989D0",
+    "runtime": "0x843189D0",
+    "mode": "Thumb",
+    "impl": "sp 与 [0x4498A20] 比较，按 0x1000 递增 —— 栈增长检查"
+   }
+  ],
+  "not_found": {
+   "what": "标准 malloc/free 符号或明确的 tx_block_pool/tx_byte_pool 创建调用",
+   "method": "(1) 全片 raw ASCII 搜索 malloc/free/calloc/realloc/heap/pool —— 仅命中 2 条 SIGRTMEM 字符串和 1 条 dfpe 字符串；(2) string_xrefs.json 514 条无相关；(3) 84 个 RTOS wrapper（见 module_rtos.json）按 0x05ECC000 对象表分类，无 block_pool/byte_pool 专用表",
+   "range": "03_program.bin 全片 9,895,936 字节，ARM+Thumb 双模式",
+   "interpretation": "固件内存管理走自定义 per-core 堆（0x44A1B94/0x44AC054，函数指针分派），不是标准 malloc。线程栈按 0x1000 页面在 0x44989D0 检查"
+  }
+ },
+ "arm_code_regions": {
+  "method": [
+   "1KB 窗口逐窗 capstone 顺序解码，统计 Thumb 指令数；ARM 代码在 Thumb 解码下指令数塌缩",
+   "判据：ARM 覆盖率 >= 95% 且 Thumb 指令数 <= 窗口字数*0.60",
+   "再用 ARM prologue（stmdb sp! 含 lr / str lr,[sp,#-4]!）切分函数"
+  ],
+  "range": "03_program.bin 全片",
+  "total_arm_bytes": "0x13000 (76 KB)",
+  "regions": [
+   {
+    "link_start": "0x44BA800",
+    "link_end": "0x44BAC00",
+    "size": "0x400",
+    "runtime_start": "0x8433A800",
+    "runtime_end": "0x8433AC00"
+   },
+   {
+    "link_start": "0x44BC000",
+    "link_end": "0x44C1400",
+    "size": "0x5400",
+    "runtime_start": "0x8433C000",
+    "runtime_end": "0x84341400",
+    "note": "ThreadX SMP 内核区"
+   },
+   {
+    "link_start": "0x44C1C00",
+    "link_end": "0x44C2000",
+    "size": "0x400",
+    "runtime_start": "0x84341C00",
+    "runtime_end": "0x84342000"
+   },
+   {
+    "link_start": "0x44C2C00",
+    "link_end": "0x44C3800",
+    "size": "0xC00",
+    "runtime_start": "0x84342C00",
+    "runtime_end": "0x84343800"
+   },
+   {
+    "link_start": "0x44C4400",
+    "link_end": "0x44C6800",
+    "size": "0x2400",
+    "runtime_start": "0x84344400",
+    "runtime_end": "0x84346800"
+   },
+   {
+    "link_start": "0x44C7000",
+    "link_end": "0x44C7400",
+    "size": "0x400",
+    "runtime_start": "0x84347000",
+    "runtime_end": "0x84347400"
+   },
+   {
+    "link_start": "0x44C7C00",
+    "link_end": "0x44CB800",
+    "size": "0x3C00",
+    "runtime_start": "0x84347C00",
+    "runtime_end": "0x8434B800",
+    "note": "含全部 5 个缓存函数 + SMP 自旋锁"
+   },
+   {
+    "link_start": "0x4513800",
+    "link_end": "0x4513C00",
+    "size": "0x400",
+    "runtime_start": "0x84393800",
+    "runtime_end": "0x84393C00"
+   },
+   {
+    "link_start": "0x46AE000",
+    "link_end": "0x46B0C00",
+    "size": "0x2C00",
+    "runtime_start": "0x8452E000",
+    "runtime_end": "0x84530C00"
+   },
+   {
+    "link_start": "0x46D4800",
+    "link_end": "0x46D7000",
+    "size": "0x2800",
+    "runtime_start": "0x84554800",
+    "runtime_end": "0x84557000"
+   },
+   {
+    "link_start": "0x4847800",
+    "link_end": "0x4847C00",
+    "size": "0x400",
+    "runtime_start": "0x846C7800",
+    "runtime_end": "0x846C7C00"
+   },
+   {
+    "link_start": "0x48E5C00",
+    "link_end": "0x48E6000",
+    "size": "0x400",
+    "runtime_start": "0x84765C00",
+    "runtime_end": "0x84766000"
+   },
+   {
+    "link_start": "0x48E6800",
+    "link_end": "0x48E6C00",
+    "size": "0x400",
+    "runtime_start": "0x84766800",
+    "runtime_end": "0x84766C00"
+   }
+  ],
+  "arm_function_count": 82,
+  "caveat": "functions.json 里 2,455 个 mode='arm' 标注不可信 —— 实际只有 82 个真 ARM 函数。判据见 method。arm_regions.json 里 80 个 cp15 + 16 barrier 命中是准确的（已逐条 capstone 验证）"
+ },
+ "smp_core_slots": {
+  "va": "0x491ACA8",
+  "runtime": "0x8479ACA8",
+  "data": "7F058000 / 7F058100 / 7F058200 / 7F058300 / 7F058400（5 个，间隔 0x100）",
+  "adjacent": "0x491AC9C = 0x00000008（count）；0x491AC98 = 0x000763BB",
+  "banner": "0x491ACC0 'ThreadX SMP/Cortex-A7/RVDS Version G5.6.1.5.1 / v2.0rel2.6'",
+  "interpretation": "ThreadX SMP 内核数据，5 个 core 槽。G95 硬件 4 核，固件按 5 核预留（可能是 APU/协处理器槽）",
+  "caveat": "该表在 program 镜像内（0x491ACA8 落在 0x04970000 之前），但值 0x7F058000 是运行期地址 —— 这是初始化镜像，非运行时快照"
+ },
+ "next": [
+  "写 loader stub 时自己生成广播刷新：ICIALLUIS(0xEE071F15) + BPIALLIS(0xEE077FD5) + DSB + ISB",
+  "或改用 0x43C285E（cache_full_flush）—— 但它同样只覆盖调用核",
+  "验证：多核场景下 0x44CB110 是否够用（铁律 8 的开放问题）",
+  "0x44A1B94 堆分配器的调用方（函数指针表）待定位"
+ ]
+}

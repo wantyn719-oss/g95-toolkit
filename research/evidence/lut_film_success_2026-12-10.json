@@ -1,0 +1,28 @@
+{
+  "ts": "2026-12-10",
+  "event": "NOVA LUT port works on live view AND JPEG: Acros 100 B&W confirmed on hardware",
+  "plugins": {
+    "v5_swap": {
+      "sha256": "374685e0bc2c7b216a7bc5e763879ccba40684a3356254d2a7670374de2beb8b",
+      "evidence": "Cb/Cr swap: blue keyboard spacebar rendered warm; service-mode live also warm"
+    },
+    "v6_classic_neg": {
+      "sha256": "3f0ab03a26d96f0818688db4904f0ae294c79e5e588b4eb9f699f9d3f4bb7ea3",
+      "record": 313,
+      "evidence": "UL6T/A5/counter 16922/guard 0x600D0001; natural film look, subtle on keyboard"
+    },
+    "v7_acros": {
+      "sha256": "2d027120afa041f30d2332b28914ff4ab1288af4ac29bfdfc0414994038b885f",
+      "record": 289,
+      "evidence": "after boot + Playback + shutter, live view and photo are B&W; before the loader runs the image is normal colour"
+    }
+  },
+  "loader_timing": "the old 68eb2f0a loader retries every UI loop and loads the plugin after the card mount. The reliable trigger is the first Playback press after boot (playback accesses/mounts the card); the shutter alone did not trigger it in the 2026-12-10 test.",
+  "conclusion": "The NOVA port (lut3d_pack, flags 0x05, mode 7, active r0 = image+0x14E4) is validated for both live view and still/JPEG on the G95. Classic Neg is a subtle recipe; Acros 100 is the definitive B&W proof.",
+  "next": [
+    "Velvia 50 v8 (built, sim PASS, SHA ae0f0c83) for vivid Fuji colour",
+    "Provia 100F / Superia 200",
+    "film selection / user .cube",
+    "auto-load loader (FS wait) later"
+  ]
+}

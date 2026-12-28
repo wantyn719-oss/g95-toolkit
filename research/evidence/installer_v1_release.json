@@ -1,0 +1,16 @@
+{
+  "ts": "2026-12-08",
+  "item": "G95 installer v1 final (modern UI, single-file EXE)",
+  "exe": "g95-installer/dist/G95Installer.exe",
+  "size": 34466562,
+  "sha256": "f44a874c0137517fbf503b99dcc86ca1c9f01d981f50c046ac500d3f8f326503",
+  "features": [
+    "five-step wizard: official firmware -> SD card -> camera -> flash -> verify",
+    "local build from the user's official V1.2 (byte-identical to tested loader_v2 base 3dc7adcc)",
+    "auto SHA check of the official file; removable-card detection; plugin optional",
+    "USB service-mode detection; volatile policy injection; hook/plugin verification",
+    "modern dark customtkinter UI; built-in driver help; self-contained (no Python needed)"
+  ],
+  "selftest": "dist/G95Installer.exe --selftest -> ui ok, key_len=16",
+  "next": "first real feature: LUT/JPEG pipeline or video mode table (RE continues)"
+}

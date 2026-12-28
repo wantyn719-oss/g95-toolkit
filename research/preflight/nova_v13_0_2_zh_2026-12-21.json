@@ -1,0 +1,47 @@
+{
+  "version": "NOVA v13.0.2-zh",
+  "date": "2026-12-21",
+  "plugin_sha256": "bf73622652961d95133e3178c58e127745d4af4f3880457a9ccb1958b4a9d6dc",
+  "font_sha256": "1458a71e718f458d7a094f9a59719b41024baeae95b38b7d6a34caaefb39c878",
+  "state_magic": "N132",
+  "total_checks": 7,
+  "passed": 7,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "g95_addr_self_test",
+      "pass": true,
+      "detail": "g95_addr self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 2 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_crc32",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "font_crc32",
+      "pass": true,
+      "detail": "36752 B"
+    },
+    {
+      "name": "glyph_card",
+      "pass": true,
+      "detail": "glyphs=254/254, max_card=219/240px"
+    },
+    {
+      "name": "livend_budget",
+      "pass": true,
+      "detail": "788/960 B"
+    }
+  ]
+}

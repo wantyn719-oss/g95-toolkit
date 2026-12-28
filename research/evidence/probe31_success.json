@@ -1,0 +1,34 @@
+{
+  "ts": "2026-12-08",
+  "probe": "probe31",
+  "purpose": "write-to-existing-file test: open r3=1 [sp]=1 -> fs_write 32B -> close -> open-read -> fs_read -> copy 32B",
+  "image": "archive/probes/probe31/G95__V13.bin",
+  "image_sha256": "1e4d91b5fef112e6241a3a16c75d69a09562db13d2970ed61ef24781a347e310",
+  "payload_sha256": "bdf81e3d4d316263286d92f8bd4ea8800dfc0e2b1622cd939b78e145a1a09508",
+  "payload_phys": "0x847C0800",
+  "path": "A:\\G95W.TXT",
+  "slots": {
+    "0x847C0100": "0x47393550 MAGIC1 loader ran",
+    "0x847C0108": "0x47393552 MAGIC3 payload ran",
+    "0x847C0110": "0x00000000 open-for-write rc",
+    "0x847C0114": "0x00000000 fs_write rc",
+    "0x847C0118": "0x00000020 bytes written",
+    "0x847C011C": "0x00000000 open-for-read rc",
+    "0x847C0120": "0x00000000 fs_read rc",
+    "0x847C0124": "0x00000020 bytes read",
+    "0x847C0128": "0x00000000 parse rc",
+    "0x847C012C": "0x00000000 close(write) rc",
+    "0x847C0130": "0x00000000 close(read) rc",
+    "0x847C0140": "0x47393559 MAGIC4 copy done",
+    "0x847C0144": "0x18D7DE70 writable handle"
+  },
+  "readback": "G95WRITE0123456789ABCDEFGHIJKLMN",
+  "guard_0x847C0E00": "0x600D0000",
+  "verdict": "PASS — FS write works; existing-file open uses r3=1 [sp]=1 (0x802 retry) and returns a writable handle",
+  "camera_state": "normal, service mode; flash unchanged (loader_v2 base)",
+  "next": [
+    "plugin can now save config/logs",
+    "first real feature plugin (LUT/menu)",
+    "FS write recipe: parse 0x437F534 -> open 0x42E8268 r3=1 [sp]=1 -> write 0x42E8552 -> close 0x42E839E"
+  ]
+}

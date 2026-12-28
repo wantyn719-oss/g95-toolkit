@@ -1,0 +1,54 @@
+{
+  "version": "NOVA v13.14-zh Film-Luts 24",
+  "sha256": "fd77493ed336d2ee47cd224a6ec117950d01abccb8d6bd470453fca5f0163832",
+  "font_sha256": "affb6a060c4d9933f7ed5daa3421c9aa615ebca63dc0b08e845596cfd8e7bc9b",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "font_guard",
+      "pass": true,
+      "detail": "1728 B"
+    },
+    {
+      "name": "dirty_set_banned",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": "free=4000 B"
+    },
+    {
+      "name": "rec_no_overlap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ft_worst_px",
+      "pass": true,
+      "detail": "192/240 px"
+    }
+  ]
+}

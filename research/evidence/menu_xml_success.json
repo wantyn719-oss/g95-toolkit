@@ -1,0 +1,22 @@
+{
+  "ts": "2026-12-08",
+  "stage": "52",
+  "item": "rootfs extraction + G95 menu XML",
+  "tools": [
+    "g95-tools/lzo1x.py (pure-python LZO1X)",
+    "PySquashfsImage monkey-patch"
+  ],
+  "artifacts": {
+    "menu_xml": "archive/experiments/rootfs1_extract/etc__menuxml__MC381_allmenu.xml",
+    "menu_xml_size": 206925,
+    "psm": "archive/experiments/rootfs2_extract/psm",
+    "psm_size": 409220
+  },
+  "findings": [
+    "menuset model=G90 version=2.0; Photo Style includes Cinelike D, Cinelike V, V-Log L",
+    "13 language blocks incl. zh-CN and zh-TW; simplified Chinese titles present",
+    "psm colormode strings include cinelike_d/cinelike_v/vlog_gamma/custom1-4/709like/hlg",
+    "postboot2 runtime base inferred 0x04D0C000 (static; needs hardware confirmation)"
+  ],
+  "next": "check camera Photo Style and Language menus, then find psm filter if hidden"
+}

@@ -1,0 +1,29 @@
+{
+  "ts": "2026-12-08",
+  "stage": "36 (BASE FLASHED)",
+  "probe": "probe24 image installed",
+  "image": "archive/probes/probe24/G95__V13.bin",
+  "image_sha256": "58b583a7b3b2992ef8811e819c2bea243872d16b5c19ae150cb257a8195dc1e6",
+  "flash_flow": "arm2 (0x83F1801A=1, 0x83F1801C=1) -> unplug USB -> Playback -> confirm Ver.1.3 -> progress -> auto reboot",
+  "readback": {
+    "control_0x80208000": "0x2BFE",
+    "policy_0x83F1801A": "0x0000 (volatile reset after reboot)",
+    "policy_0x83F1801C": "0x0000",
+    "hook_0x83F79060": "46f0cedf = bl loader",
+    "loader_0x847C0000": "0fb543f25050c4f2397040f20011c8f2",
+    "payload_0x847C0800": "ffb5b0b0002743f25250c4f2397040f2",
+    "plugin_magic_0x847C0D00": "0x47393557 (plugin EXECUTED from SD after key press)",
+    "plugin_bytes_0x847D0000": "43f25750c4f2397040f60051c8f27c41086007207047 == G95LDR.BIN"
+  },
+  "verdict": "PASS — flash-once base works; key press loads and runs A:G95LDR.BIN with no USB",
+  "camera_state": "boots normally; official rescue MC381.upd untouched",
+  "significance": "the user's target form is now real: base flashed once, features come from SD card, battery pull/card removal restores stock RAM state",
+  "next": [
+    "load-once guard",
+    "plugin format/API",
+    "crash skip + log",
+    "first real feature plugin",
+    "menu rollback test (official package)",
+    "installer for other users"
+  ]
+}

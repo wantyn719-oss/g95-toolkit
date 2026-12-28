@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-23",
+  "card": "F:/",
+  "purpose": "Page-6 MENU row-preserving fix + AGFA uppercase demo mix",
+  "status": "written_pending_camera_test",
+  "previous_backup": "firmware/dumps/card_backups/card_backup_2026-12-23_v1315_old/ (2e663929/38313daa old general names build)",
+  "stable_backup": "firmware/dumps/card_backups/card_backup_2026-12-23/ (v13.11 stable)",
+  "written": {
+    "G95LDR.BIN": "001217f0d5b25ac6feb8db1ae674938512e9b4192dac9f139f8565966a821eec",
+    "G95FONT.BIN": "bc78378105b463147a9c60ca2aefac941f0096921f70d89fd24c3075d8e100ef",
+    "G95LUTS.BIN": "a5f09a143f2f8bca447ab1f1e6057aefc8ee3f4bc09147bdb16e0cc6fe07ad1f",
+    "G95NAMES.BIN": "af5e941a4ada3945f3427055cce2599db840aaf4943690523323b54bfca09493"
+  },
+  "pack_crc32": "4ad0c819",
+  "mix": "12 NOVA Fuji + 12 Film-Luts; AGFA Vista 200 uppercase",
+  "fix": "MENU page-flip keeps row position; footer shows MENU翻页",
+  "test_steps": [
+    "Safely eject F:/, insert card into camera",
+    "Pull battery 10 s, power on, press Playback once to load plugin",
+    "Open NOVA menu -> 选择胶片",
+    "From row 1 press MENU: next page row 1 should be slot 7 (柔和 Astia 100F), not last row",
+    "Check footer shows 上下选 MENU翻页 左返回",
+    "Check AGFA Vista 200 displays fully; select Kodak 2383 and shoot one photo"
+  ],
+  "rollback": "Write old general build from card_backup_2026-12-23_v1315_old/ or stable v13.11 from card_backup_2026-12-23/ with g95_sdcard.py --keep --confirm.",
+  "category_metadata": true,
+  "note": "LUTS pack rebuilt with category metadata; camera ignores manifest, desktop tool shows categories."
+}

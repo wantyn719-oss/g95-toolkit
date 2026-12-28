@@ -1,0 +1,52 @@
+{
+  "id": "incident_2026-12-19_r10_font_highbuf_fs_read",
+  "date": "2026-12-19",
+  "plugin": "v10.0-zh-r10 (5f4644c55051c626af3b88ffa45015d3fc6f4ad90aba102ed57e3a903f81ee7d, 131024 B) + G95FONT.BIN (e5e3b9ac635058d000e330058ba57f1c4d8e1f070ec37d1f165a97e73b7016f5, 36608 B)",
+  "symptom": {
+    "user_report": "长按 MENU 呼不出来新菜单（开机后已按过一次回放加载插件）",
+    "observed": "相机工作正常、无死机；插件按设计走 fail-closed：字库加载失败 -> 不装任何钩子 -> 相机=纯原厂行为",
+    "evidence_card_log": {
+      "file": "F:/G95FONT.LOG (32 B)",
+      "sha256": "23ad28a508c9b71c79062f47b065056db240de4c6597ff1cbc40a89c0feba515",
+      "raw": "46 4e 54 45 05 00 00 00 15 cf ac f0 47 4b 90 67 ff ff ff ff ff ff ff ff ff ff ff ff 00 00 00 00",
+      "parsed": {
+        "magic": "FNTE",
+        "reason": 5,
+        "meaning": "CRC mismatch",
+        "claimed_crc": "0xF0ACCF15 (== payload CRC in G95FONT.BIN header; correct)",
+        "computed_crc": "0x67904B47",
+        "computed_crc_identity": "== zlib.crc32(0xFF * 36576) -> the 36,576 B font slot was still untouched 0xFF when the CRC ran",
+        "pad_lo_word": "0xFFFFFFFF (pad self-check passed)",
+        "word_below_slot": "0xFFFFFFFF",
+        "old_slot_tag": 0
+      }
+    },
+    "card_other_files": "G95MENU.BIN unchanged (2a0935e1...), G95CFG.BIN / G95LUTS.BIN unchanged -> installer stopped before its state log write, exactly the fail-closed path"
+  },
+  "root_cause": {
+    "summary": "r10 font loader read the 36,576 B payload with FS_READ straight into FONT_VA (0x847B7000 >= 0x10000000). On G95 the firmware's file-read primitive (link 0x04167DC2, statically evidenced in g95_probe20_build.py header) branches on the buffer address: buffer < 0x10000000 && 8-byte aligned -> bounce buffer + CPU memcpy; buffer >= 0x10000000 -> caller buffer handed directly to the media driver. Hardware probes 18/19 (2026-12-0x, low-level) proved that on the real camera the driver path returns success with the full count but the bytes never arrive (even after full cache refresh). Consistent with the project's own documented rule (loader-v3-plan.md:216 'low_buf must be < 0x10000000', verified recipe = 0x148 B chunks via 0x0639A140 + CPU copy).",
+    "why_missed": [
+      "r10 preflight only checked the call ORDER of FS_PARSE/FS_OPEN/FS_READ/... against the hardware-proven LUT pack read; it did not check the BUFFER ADDRESS of the payload read",
+      "the Unicorn virtual FS (StreamVirtualFS) writes the buffer directly regardless of its address, so the simulator could not see the silent no-delivery",
+      "the documented rule was in loader-v3-plan.md / probe20 header, not in the builder's assertions"
+    ],
+    "same_class_latent_bug_found": "lut_pack_read_v50 (A:\\G95LUTS.BIN, since v5.0) also FS_READs its 69,984 B payload straight into FILMS_VA (0x847DEE70 >= 0x10000000) -> on hardware the external LUT pack TABLES never loaded (header read into LOWBUF works so the 24 flags bytes were copied and S_EXT_LUTS_B=1; the tables in FILMS_VA stayed the built-in defaults embedded in the plugin -> invisible when the pack equals the defaults)."
+  },
+  "fix": {
+    "version": "v10.0-zh-r11 (new builder g95_nova_v10_0_zh_build_r11.py; r10 builder and snapshot untouched)",
+    "font_loader": "payload read in 0x148 B chunks into LOWBUF (0x0639A140, low + 8-aligned -> bounce path) then copied with CPU ldrb/strb into FONT_VA; per-chunk count checks; FS_CLOSE in both success and error paths; frame enlarged: font block 0x400 -> 0x600 (loader room 0x400, unhook at +0x400, paths at +0x540/+0x550)",
+    "lut_pack_loader": "new lut_pack_read_v110 in the reserve: same 0x148 B chunked read via LOWBUF -> FILMS_VA; 24 flag bytes copied from the header BEFORE the chunk loop (LOWBUF is reused)",
+    "simulator": "verify_r11 uses a hardware-faithful FS model: FS_READ with buffer >= 0x10000000 (and not in 0xC0000000..0xD0000000) returns 0 with count=len but writes no data (g95_fw_read_buffer_rule)",
+    "regression_gates": [
+      "Gate Q: under the hardware FS model the r10 image must reproduce the camera log byte-for-byte (reason 5, claimed 0xF0ACCF15, computed 0x67904B47 == crc32(0xFF*36576), pad words 0xFFFFFFFF) and must leave all 7 hook sites stock; the r11 image must load the font (hooks armed, no G95FONT.LOG)",
+      "Gate L: with A:\\G95LUTS.BIN in the virtual card, r11 must land the pack's sentinel word in FILMS_VA[0] and film_flags[0] from the pack; r10 must NOT (documents the latent bug)",
+      "preflight r11: decode the final .BIN; every FS_READ in the font loader block and in the relocated lut_read block must pass the LOWBUF pair (movw/movt 0x0639A140) as r1; the font loader must contain a ldrb/strb copy loop; no FS_READ call may load FONT_VA or FILMS_VA as its buffer"
+    ],
+    "prevention": [
+      "rule note added to research/map/loader-v3-plan.md §3.2 and prior-art / memory: FS_READ/FS_WRITE buffers must be < 0x10000000 (bounce path); high-VA buffers silently deliver nothing on hardware",
+      "all plugin FS_READ call sites audited: cfg_read (LOWBUF, ok), font header (LOWBUF, ok), font payload (was high -> fixed), lut pack payload (was high -> fixed)",
+      "simulator now models the address rule so the class cannot silently return"
+    ]
+  },
+  "status": "r11 fixed and hardware PASS 2026-12-19 (menu appears, bug3 fixed); r12 (7b52a593…) = r11 + last-glyph fix + unified Peek, written to card"
+}

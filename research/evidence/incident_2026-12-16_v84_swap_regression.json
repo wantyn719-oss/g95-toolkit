@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "id": "incident_2026-12-16_v84_swap_regression",
+  "severity": "P1_ui_broken_no_crash",
+  "plugin": "artifacts/plugins/nova_v8_4_zh/G95LDR.BIN",
+  "plugin_sha256": "3b41a27cba8bc13c8d4be0fc3fa2afc3a858a88cea892a0b0473edb07f2dd3aa",
+  "symptom": "Playback loaded cleanly without rebooting, but long-pressing MENU showed the NOVA menu for only 1 instant before disappearing, and live-view UI icons subsequently flickered.",
+  "root_cause": {
+    "primary": "build_swap_v82 (introduced in v8.2 and inherited by v8.3/v8.4) rewrote swap from scratch instead of extending hardware-verified build_swap_v60 (v7.3). It dropped 3 mandatory FUNNEL_SITE (0x848DE41E) ABI steps: (1) writing frozen buffer index to *r1 ('mov r5, r1; ...; str r8, [r5]'), (2) calling EGL_WAIT_CLIENT (0x8490F872) before returning 1, and (3) reading SURF_REC from [SCREEN_CTX + 0x2C] via V2._val_surf (instead it mistakenly dereferenced r0 as SURF_REC).",
+    "secondary_audit_finding": "Full STATE_VA offset audit also caught two live byte overlaps introduced in v8.2/v8.3: S_OVL_REC_B overlapped S_PRE_RET_B at +0xFC, and S_VID_MODE_B overlapped S_TEST_STEP_B at +0xFD."
+  },
+  "fix_in_v8_5": [
+    "Rebuilt swap_v85 directly on top of hardware-verified V60.build_swap_v60() so the open-menu freeze path (V2._val_surf, EGL_WAIT_CLIENT, str r8 [r5], return 1) is 100% identical to v7.3, and live Rec Tally uses V2._val_surf + active backbuffer r8 + ARM blx r12 DCACHE_CLEAN.",
+    "Relocated S_OVL_REC_B to +0xEB and S_VID_MODE_B to +0xEC (zero overlap in STATE_VA).",
+    "Added permanent Shift-Left regression gates in g95_nova_v8_5_zh_verify.py: (1) STATE_VA zero-overlap audit, (2) real FUNNEL_SITE swap(r0=0, r1=&out_idx) ABI verification asserting EGL_WAIT_CLIENT + *out_idx write + r0-independence, (3) ARM/Thumb ISA audit + 56+ ARM DCACHE_CLEAN CPSR.T==0 checks."
+  ]
+}

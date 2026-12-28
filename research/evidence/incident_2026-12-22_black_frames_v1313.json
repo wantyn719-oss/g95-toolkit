@@ -1,0 +1,50 @@
+{
+  "incident": "v13.13 black frames on first stills after cold boot",
+  "date": "2026-12-22",
+  "kind": "hardware_defect_self_inflicted",
+  "camera": "Panasonic DC-G95, base flash 68eb2f0a… unchanged",
+  "plugin": {
+    "version": "v13.13-zh",
+    "sha256": "f4212f9c9ee0456d76be37c06cf35c3ee8a46c380c9b635240ec80c1ad3b74d3",
+    "changes_vs_v13.11": [
+      "key_stub: clears ks[3] bit5 while S_FLAGS bit0 is set (bug2 v2)",
+      "installer: diagnostic writes to STATE 0xFD (S_TEST_STEP_B) and 0xFE (S_TEST_TAKEN_B)"
+    ]
+  },
+  "user_report": {
+    "verbatim": "拔了卡、拔了电池之后，完全重新开机，再重新加载新的插件。此时我直接拍摄，拍到2张的照片全是黑的。然后我在胶片与色彩里面把胶片开关关掉，用原厂色彩重新拍摄，发现这是正常的。再把胶片开关打开，重新拍摄，也是正常的画面。后来复现了一次…它又好了。",
+    "note": "user remembered 2 black photos; the card contains 3 consecutive black frames"
+  },
+  "evidence": {
+    "files": [
+      "P1104663.JPG 477,184 B  (17:51:08) uniform RGB value 4",
+      "P1104664.JPG 477,184 B  (17:51:21) uniform 4",
+      "P1104665.JPG 477,184 B  (17:51:28) uniform 4",
+      "P1104666.JPG 5,738,496 B (17:51:51) normal (mean luma 98)"
+    ],
+    "raw_preview": "P1104663.RW2 embedded 1920x1440 preview is also uniform 4; RW2 file size normal (~23.6 MB)",
+    "state_dump": "firmware/dumps/hwlogs/2026-12-22_v1313_G95MENU.BIN: 0xFD=0, 0xFE=0xEE (installer diagnostic on a warm reload; 0xEE is the low byte of the installed BL word)",
+    "debug_dump": "firmware/dumps/hwlogs/2026-12-22_v1313_G95DBG.BIN: apply_cnt=6, film=1, strength=10, flags=7"
+  },
+  "analysis": {
+    "status": "mechanism not fully proven; two v13.13-only writes are suspects",
+    "suspect_1": "installer writes S_TEST_STEP_B=1 on the cold install (site word matches). S_TEST_STEP_B is the 25-shot ColorChecker auto-step counter consumed by the shared LUT stub (g95_nova_v7_0 build_lut_stub_v70, lines 662-677). Activating it changes the selected film automatically once per shot (cooldown counter S_TEST_TAKEN_B).",
+    "suspect_2": "installer writes S_TEST_TAKEN_B=0xEE on warm reloads. The same byte is the ColorChecker live-frame cooldown counter; a nonzero stale value (238 frames) can delay/alter the next LUT state transition.",
+    "why_black_possible": "if the auto-step or cooldown interferes with the WORK_LUT/S_APPLIED_VER timing at the first still commits, the engine can use an empty WORK_LUT (all-zero 729-node table) => every pixel maps to 0 (+black level 4) => uniform gray JPEG and RAW preview.",
+    "caveat": "a second cold boot with the same build did NOT reproduce; timing/live-frame count matters."
+  },
+  "fix": {
+    "action": "revert the card to v13.11-zh (2a465e05… + 7f706a1b…), the user-confirmed good baseline",
+    "source_rule": "never use S_TEST_STEP_B / S_TEST_TAKEN_B for diagnostics — they are live ColorChecker state, not spare bytes",
+    "future_diagnostics": "use a dedicated byte range allocated in STATE (documented, with no readers) or the DBG record tail; never an existing field"
+  },
+  "regression": {
+    "card_after_fix": "G95LDR.BIN 2a465e05… (v13.11), G95FONT.BIN unchanged 7f706a1b…",
+    "checks": "v13.11 previously passed full verification and hardware use"
+  },
+  "safety": {
+    "flash_touched": false,
+    "battery_pull": "recovers",
+    "user_photos": "left untouched on the card"
+  }
+}

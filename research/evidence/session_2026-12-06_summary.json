@@ -1,0 +1,56 @@
+{
+  "ts": "2026-12-06 15:13:00",
+  "status": "相机已刷回官方 V1.2 (用户确认「刷回来了」)",
+  "flash_images_flashed_today": [
+    {
+      "name": "probe3",
+      "hook": "0x042A8320 (SEPENV 读主路径)",
+      "result": "刷入成功, 相机正常, 但挂点正常开机不触发"
+    },
+    {
+      "name": "probe7",
+      "hook": "0x040F9060 (RTOS 消息循环, 消息 0xE001)",
+      "result": "刷入成功, 开机正常, 但按快门黑屏/拍照失败; 魔数未写"
+    }
+  ],
+  "ram_patch_tests_today": [
+    {
+      "site": "0x042A832C",
+      "result": "补丁活过开关机, 但正常开机不触发 (阴性)"
+    },
+    {
+      "site": "0x040F8910 (校准)",
+      "result": "服务模式失效, 拔电池恢复 -> 证明 RAM 补丁被 CPU 执行"
+    },
+    {
+      "site": "0x04270C24",
+      "result": "两次写入立即断线 -> 服务模式自身依赖它"
+    },
+    {
+      "site": "0x040F8946 (bootcheck)",
+      "result": "黑屏, 拔电池恢复"
+    }
+  ],
+  "root_causes_found": [
+    {
+      "finding": "program (9.9MB) 全片 0 条 CP15 / 0 条 dsb/isb/dmb",
+      "implication": "program 无缓存同步能力 -> RAM 热补丁改代码后 CPU 取到旧 I-cache -> 黑屏. 纯内存热补丁路线在 G95 不成立"
+    },
+    {
+      "finding": "MMU 页表提取成功 (02_loader3.bin @0x514): 页表基址 0x83E70000, 属性 0x15C06 = Cached RWX (与 Luminol S5 一致)",
+      "implication": "同代 Venus Engine 架构"
+    },
+    {
+      "finding": "服务模式窗口 0x83E80000 读到 program, 但虚拟地址 0x04000000 读到完全不同的内容",
+      "implication": "我之前的地址换算 (物理=虚拟+0x7FE80000) 是错的. 0x04940000 虚拟地址处是数据表 (11 14 17 1a...), 不是我们写的 stub -> probe7 的 stub 从未被执行"
+    },
+    {
+      "finding": "probe7 挂点处被读到的字节 46 f0 ce df 确认在位, stub 在 0x847C0000 完好, 魔数位全 FF",
+      "implication": "挂点生效(按快门异常)但 stub 未跑 = stub 地址指向的内存不是 CPU 执行的那份"
+    }
+  ],
+  "safety_tools_fixed": [
+    "g95_sdcard.py: 之前内联脚本用宽松判据把 C: 误判为 SD 卡(因 System Volume Information), 现改为 GetDriveTypeW==REMOVABLE + 系统标记 + --confirm 强制 + SHA 校验"
+  ],
+  "next_step_needed": "必须先解决【虚拟地址 <-> 物理内存】的真实映射: 找到 CPU 实际执行的那份 program 在哪. 在此之前任何挂点/地址设计都建立在错误模型上."
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "kind": "incident_still_hook_bl_freeze",
+  "symptom": {
+    "test": "selector2 d72f9bca, still hook at 0x8405C99E",
+    "observed": "pressing Playback froze the camera",
+    "recovery": "battery pull 5-10 s; flash untouched",
+    "card": "safe selector v1 7df4e71a restored before any further camera use"
+  },
+  "root_cause": {
+    "summary": "The still/JPEG LUT commit site 0x041DC99E is a tail branch (`b.w 0x041DBB78`), not a call. Replacing it with a BL set LR to the instruction after the hook, destroying the caller's return address. The trampoline then tail-called the LUT commit, which returned to the hook+4 instead of the original caller, breaking control flow.",
+    "why_not_caught": "The first selector2 audit only checked that a BL targeted the trampoline; the Unicorn test called the trampoline directly with LR=SENT2 instead of executing the hook site. It did not test the LR/return semantics of a tail-branch replacement."
+  },
+  "fix": {
+    "rule": "A tail-branch hook must be replaced by a BRANCH (`b.w`) to the trampoline, never a BL. The trampoline saves/restores LR before calling the stub and tail-branches to the original target.",
+    "build": "archive/experiments/lut_selector2/G95LDR.BIN",
+    "sha256": "50ae7347593195d57287471e6b53a72fbbe79b4e952fc3dc59703cbbded1a879",
+    "still_hook": "0x8405C99E: b.w 0x847C0F40 (branch)",
+    "live_hook": "0x8405C506: bl 0x847C0F00 (original is a BL, so BL is correct)"
+  },
+  "verification": {
+    "static_audit": "PASS; decodes the still hook word as b.w #0x847C0F40 and rejects a BL",
+    "hook_path_sim": "PASS; executes from 0x8405C99E with the caller LR, branch -> trampoline -> stub -> LUT commit -> returns to the caller; live hook path also tested",
+    "card_written": false
+  },
+  "regression_check": "For every hook, check the original instruction type. BL sites may use BL; tail-branch sites must use a branch. The simulator must execute from the hook address with the real LR, not call the trampoline directly."
+}

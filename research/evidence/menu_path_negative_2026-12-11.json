@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-11",
+  "kind": "menu_path_program_level_exhausted",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "sha256": "b0cd03ce8384f8ea7c41dab42df63c1f184c7f1a69d8b6ab5e9cea58739cfac5",
+    "purpose": "suppress the stock menu by dropping UI action event 0x44 and advancing the look"
+  },
+  "test": {
+    "sequence": "battery pull, boot, Playback once, MENU once",
+    "observed": "the stock menu opened; the look did not advance",
+    "log": "A:\\G95LOG.TXT 52 B SHA b7992f03e87e62e4beec2c05bed5e4b4662ae5e79d46e2d4e0e94698e704d3b6",
+    "log_values": {
+      "event_site_word": "0xF7FDF0E5",
+      "event_site_expected": "our BL to 0x847C0F80 at 0x842DAF82",
+      "index": 1,
+      "cur": "0x847D2000 (table0)",
+      "site1": "0xF4FBF364 (installed)",
+      "still": "0xB2CFF364 (installed)",
+      "section": 0
+    }
+  },
+  "conclusion": {
+    "summary": "The event-0x44 hook was installed (site word 0xF7FDF0E5), but the stub never saw event 0x44 (index stayed 1) while the stock menu opened. The physical MENU key does not go through the program UI action dispatcher 0x842DAF82 / event 0x44.",
+    "all_program_candidates": [
+      "0x842DAF82 UI action dispatcher: hook installed, no event 0x44",
+      "0x042D114E key event consumer: hook installed, index stayed 1",
+      "0x84253FF4/0x842AC55A (0x4444978 callers): patches installed (status=7), no events",
+      "0x84040C30 menu_on setter: patch installed (status=1), no events",
+      "0x840F0CB2/0x84171204 key-scan sender: modifying ks froze on half-press; permanently unsafe"
+    ],
+    "likely_location": "APU/rootfs/UI component or a mailbox/PA path outside the program code reachable by the 128 KB SD plugin",
+    "confidence": "high that the physical MENU does not use the tested program-level consumers; the exact APU/rootfs path is unproven"
+  },
+  "decision": {
+    "stop": "no more program-level MENU hook tests",
+    "safe_options": [
+      "A: A:\\G95CFG.TXT config-file look selection (no key hooks; proven site1/still apply)",
+      "B: new loader/APU-level hook for a true menu (larger project; may require flash/APU/rootfs; high risk)"
+    ],
+    "card_state": "no-op safe plugin 1e84ff29 (64 B) restored; stock behavior"
+  }
+}

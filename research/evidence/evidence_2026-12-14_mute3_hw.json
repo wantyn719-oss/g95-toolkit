@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-14",
+  "kind": "hardware_verified_pass",
+  "image_sha256": "2e2a6bf14c48d7da36f7cddd719b867459310f3ab3e61a447a997277a009b692",
+  "snapshot": "archive/snapshots/2026-12-14_2e2a6bf1_menu_lut_mute3",
+  "what_was_tested": "GX9 MUTEKEY=2 upstream selective key filter (0x04270C3E) + instant framebuffer redraw_now/erase_now + DCACHE_CLEAN + power-switch ([ks+0x30]) auto-close",
+  "operator_result": "100% matched all expectations: instant Up/Down with zero lag and no Wi-Fi popup, Right swallowed, 1st Left / AF-AE immediately closed and erased menu, power switch OFF cleanly shut down camera.",
+  "safety": {
+    "flash_touched": false,
+    "freeze": false
+  }
+}

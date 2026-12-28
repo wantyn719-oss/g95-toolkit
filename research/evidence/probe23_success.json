@@ -1,0 +1,22 @@
+{
+  "ts": "2026-12-07",
+  "probe": "probe23",
+  "stage": "35b-1h",
+  "purpose": "8 x 0x148 chunked reads copied into execution window 0x847D0000 (no jump)",
+  "image": "archive/probes/probe23/G95__V13.bin",
+  "image_sha256": "33249c5dc16444691ea3e820e88d8cadfb4e02f148e5eb2949c9589615631cf0",
+  "slots": {
+    "0x847C0110": "0x00000000 open rc",
+    "0x847C0114": "0x00000000 last read rc",
+    "0x847C0118": "0x00000148 last read count",
+    "0x847C0138": "0x00000000 parse rc",
+    "0x847C013C": "0x00000000 close rc",
+    "0x847C0158": "0x47393556 magic4 loop finished",
+    "0x847C015C": "0x847D0A40 final destination = 8*0x148"
+  },
+  "window": "0x847D0000..0x847D0A40 (file offset 0x950000, program image tail)",
+  "verification": "USB readback of 0xA40 bytes == local archive/probes/probe15/G95__V13.bin[:0xA40], sha256 17aa47ace3fd7fa2",
+  "verdict": "PASS",
+  "camera_state": "boots normally, flash unchanged",
+  "next": "real loader: read A:G95LDR.BIN, copy, cache flush, blx plugin, return"
+}

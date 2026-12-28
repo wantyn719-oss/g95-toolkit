@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "kind": "incident_card_error_runtime_slot_write",
+  "symptom": {
+    "test": "24-in-1 flags5 runtime-relative 5-slot build 5ae3ad47",
+    "observed": "all photos still B&W; on the third photo the camera reported the card was unusable",
+    "card_on_pc": "F:/ readable, exFAT, Get-Volume HealthStatus=Healthy; all test photos present",
+    "camera": "flash untouched; battery pull is the recovery; camera can boot normally",
+    "log": "MLK1 evt=2 index=3 cur=0x847D36C8 reload=3 section=0x073FAEBC"
+  },
+  "root_cause": {
+    "summary": "The 5-slot base was assumed to be active_section + 0xC28. The active section pointer is dynamic (0x073F4B98 in one run, 0x073FAEBC in another), and the +0xC28 area is not a proven stable LUT-slot array. Writing 5 x 2916 bytes there from the site1 stub can hit unrelated camera/FS buffers.",
+    "evidence": [
+      "The MLK1 log shows the event/index/reload state advancing, but the image stays on the first look.",
+      "The active section address changed between runs, so a fixed offset from it is not a safe invariant.",
+      "The camera reported a card error only after the 5-slot writes; the PC still sees the card as healthy."
+    ],
+    "why_not_caught": "The simulator used a synthetic ACTIVE section and did not model the camera's dynamic buffer allocation or FS buffers; it cannot prove that section+0xC28 is the LUT array."
+  },
+  "fix": {
+    "card_replacement": "archive/experiments/lut_selector/G95LDR.BIN SHA 7df4e71a… (hardware-proven active-section-only selector) written over the dangerous plugin; G95LUT.BIN preserved.",
+    "rule": "Do not write large fixed-offset blocks derived from a dynamic LUT-section pointer. Stop hardware tests for the 5-slot path until the allocation and the still-JPEG path are statically proven.",
+    "card_state": "PC reports exFAT Healthy; if the camera still rejects it after a battery pull, reformat the card (test photos are backed up) and rebuild the safe card."
+  },
+  "backup": "archive/analysis_tmp/card_backup_2026-12-10_2234/ (P1104278..4282, MLK1 log, dangerous plugin)",
+  "next": "Static analysis only: trace the dynamic image/LUT buffer allocation, 0x41DC4C0/0x41DC594 and the JPEG/still path; no more fixed-offset runtime writes or blind camera tests."
+}

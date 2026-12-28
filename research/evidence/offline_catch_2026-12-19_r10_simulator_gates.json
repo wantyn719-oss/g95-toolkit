@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-19",
+  "kind": "offline_catches_r10_simulator_gates",
+  "summary": "Five defects in the r10 work were caught by the offline gates before anything reached the SD card or the camera. None of these builds was written to a card. Recorded because each one would have been a visible failure (one of them a freeze) on the camera.",
+  "hardware_touched": false,
+  "card_touched": false,
+  "final_plugin": {
+    "path": "archive/snapshots/2026-12-19_5f4644c5_nova_v10_0_r10/G95LDR.BIN",
+    "sha256": "5f4644c55051c626af3b88ffa45015d3fc6f4ad90aba102ed57e3a903f81ee7d",
+    "font_sha256": "e5e3b9ac635058d000e330058ba57f1c4d8e1f070ec37d1f165a97e73b7016f5"
+  },
+  "catches": [
+    {
+      "id": 1,
+      "title": "Hand-typed font file magic had the wrong byte order",
+      "bad_build_sha256": "35d2cebfb308b43255e736de3f023bb61f3a366e338f4a0da5d1a835a851f7b4",
+      "symptom_offline": "verify Gate 2 'font not loaded'; g95_off_stack_strength_regress2 r10 'installer installed key hook: False'; diagnostic record reason 3 (header invalid)",
+      "would_have_been_on_camera": "plugin never installs (stock camera, menu does not appear); A:\\G95FONT.LOG reason 3",
+      "root_cause": "FONT_MAGIC = 0x46393547 for 'G95F'; a u32 load of the file's first four bytes 47 39 35 46 gives 0x46353947. Same class as the 2026-12-10 'DRH:' log label incident.",
+      "evidence": "Unicorn trace 0x847d5f70 ldr r0=0x46353947 ; cmp with r1=0x46393547 ; bne fr_e_hdr",
+      "fix": "FONT_MAGIC / FONT_TAG_MAGIC / FONT_LOG_MAGIC are derived with int.from_bytes(b'...', 'little').",
+      "regression": "verify Gate 2 (font bytes equal the file payload, tag written), Gate 2b matrix, regress2 installer-installed assertion",
+      "prevention": "new g95-tools/g95_tag_lint.py: every `NAME = 0xXXXXXXXX # 'TAG4'` in the build chain must be a real byte order of its tag, file-facing tags must be little-endian; wired into preflight as g95_tag_lint_build_chain"
+    },
+    {
+      "id": 2,
+      "title": "Verify script: the fail-closed matrix never ran the installer",
+      "symptom_offline": "KeyError 'A:\\G95FONT.LOG' in Gate 2b case 1",
+      "would_have_been_on_camera": "nothing by itself - but the gate could never have passed, i.e. the fail-closed behaviour was unproven",
+      "root_cause": "fresh() built the simulator and returned; run_fn(u2, INST_VA) was missing, so stock() passed trivially",
+      "fix": "fresh() runs the real installer and returns the parse count taken before the run",
+      "regression": "Gate 2b now proves 'nothing installed' on a run that really happened (13 cases)",
+      "prevention": "every fail-closed assertion is paired with a positive observation of the same run (diagnostic record present / sync counter / parse count)"
+    },
+    {
+      "id": 3,
+      "title": "Verify script: screenshot byte-compare polluted by test order",
+      "symptom_offline": "Gate 8b 'pixel change vs locked r9: wysiwyg_v100_exp_mec.png' - 1004 pixels, bottom-right '自动保存中'",
+      "root_cause": "the new bug3 gate ran in the shared simulator and bumped the auto-save generation; later renders showed the pending-save indicator",
+      "fix": "Gate 6c2b runs on its own simulator",
+      "regression": "Gate 8b: 11 PNGs byte-identical to the locked r9 renders",
+      "prevention": "a gate that mutates shared state runs on its own simulator; WYSIWYG renders compared with the locked previous version"
+    },
+    {
+      "id": 4,
+      "title": "Hook teardown placed on the shared epilogue: the success path would have uninstalled everything",
+      "bad_build_sha256": "8b7f1d88fef46aadc8231af08b76fbbd7b3d09d28790a61b5b8aee05bacf8a95",
+      "symptom_offline": "verify Gate 2 crashed (UC_ERR_INSN_INVALID) on the very first installer run",
+      "would_have_been_on_camera": "after a normal install all 7 hooks restored to stock (plugin silently inactive)",
+      "root_cause": "'st_font_fail:' was the label in front of the common `add sp; pop` return, so the normal path fell through into the new teardown call",
+      "fix": "teardown is its own tail after the success epilogue",
+      "regression": "Gate 2 (7 hooks installed after cold and warm runs), Gate 2b case 13 (armed hooks taken down only on failure; success path re-arms and syncs exactly once)",
+      "prevention": "preflight r10_unhook_entry_in_binary decodes the 7 (site, stock word) pairs, 7 stores and the single indirect call from the final .BIN"
+    },
+    {
+      "id": 5,
+      "title": "Two register-indirect calls to even addresses (ARM state switch on Thumb code)",
+      "bad_build_sha256": "8b7f1d88fef46aadc8231af08b76fbbd7b3d09d28790a61b5b8aee05bacf8a95 (blx r0) and 3e3fe859e8f996cc366d565eb48cb8f8be35214b24b420398ea542b580159451 (blx r12)",
+      "symptom_offline": "Unicorn 'Invalid instruction'",
+      "would_have_been_on_camera": "the core executes Thumb bytes as ARM instructions = freeze on the first Playback press (same class as incident_2026-12-16_v83_playback_reboot)",
+      "root_cause": "blx r0 with r0 = FONT_UNHOOK_VA (even) and blx r12 with r12 = SYNC_VA (even); blx to an even address switches to ARM state",
+      "fix": "FONT_UNHOOK_VA | 1 and SYNC_VA | 1",
+      "regression": "Gate 2b case 13 (sync helper hit exactly once, teardown returns cleanly)",
+      "prevention": "preflight blx_register_targets_are_thumb: all 36 register-indirect calls in every code block decoded from the final .BIN; an even target is only accepted when the bytes there really are ARM code (firmware cache flushes, the plugin's ARM helper); blx_rule_negative_control proves the rule flags the teardown entry itself"
+    }
+  ],
+  "related_incidents": [
+    "research/evidence/incident_2026-12-10_log_label_drh.json",
+    "research/evidence/incident_2026-12-16_v83_playback_reboot.json"
+  ]
+}

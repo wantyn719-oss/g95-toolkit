@@ -1,0 +1,113 @@
+{
+  "ts": "2026-12-08",
+  "session": "offline-analysis + probe31 ready",
+  "camera": {
+    "model": "DC-G95 (MC381)",
+    "state": "service mode, USB connected (04da:2370), control 0x80208000 = 0x2BFE",
+    "firmware": "unsiged loader_v2 base flashed (official program + hook/bridge/payload); policy bits volatile, 0 after reboot",
+    "hook": {
+      "addr": "0x83F79060",
+      "bytes": "46f0cedf"
+    },
+    "last_known_guard_0x847C0E00": "0x00000D60 (was 0x600D0000 right after base flash; re-check next session)",
+    "health": "boots, keys, shoots; official rescue MC381.upd untouched"
+  },
+  "product": {
+    "installer": "g95-installer/dist/G95Installer.exe (single-file, 33MB, no Python; SHA f44a874c...)",
+    "base_image_sha256": "3dc7adccfb33014ad8ba5575e271afff2d78f7af4c86595b585a6cec5a9c28d9",
+    "plugin_sha256": "a56850e2f4b2c4010a4069f41882ed077c92f41489baf434808fe3e79c7ae67c",
+    "official_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c",
+    "loader_flow": "key hook -> bridge -> read A:\\G95LDR.BIN via low buffer 0x0639A140 -> 0x847D0000 -> cache flush 0x43C285E -> blx entry"
+  },
+  "findings": {
+    "ram_layout": {
+      "program": "0x83E80000 (0x970000)",
+      "postboot1": "0x847F0000 (0x440000), VA 0x047F0000, 1:1, 21082/21082 pointers inside",
+      "postboot2": "0x84C30000 (0x740000), VA 0x04C30000, 1:1, 39834/44229 pointers inside",
+      "postboot3": "0x85370000 (0x20000) EMPTY placeholder",
+      "postboot4": "0x85390000 (0x20000) EMPTY placeholder",
+      "postboot5": "0x853B0000 (0x1C0000)"
+    },
+    "postboot2_symbols": {
+      "signature_strings": 139,
+      "StcCodecControllerEncMov::open": "0x04E96B38",
+      "StcCodecControllerEncMov::start": "0x04E96C20",
+      "StcCodecControllerEncMov::inputStream": "0x04E96DEC",
+      "StcCodecEncMovMultiOutputController::open": "0x04EDA114",
+      "StcCodecEncMovMultiOutputController::fileCut": "0x04ED940C",
+      "StcApiSequencer::doWriteRec": "0x04DB5ED0",
+      "StcApiSequencer::changeVideoSamplingFrameRate": "0x04DB5AA8",
+      "video_mode_table": "0x04F96E90, 56 x 20B {rate,width,height,mode,flag}; accessor 0x04D2ABCC",
+      "no_EncStl": true
+    },
+    "psm_settings": {
+      "binary": "archive/experiments/rootfs2_extract/psm (ELF32 ARM, 409220 B)",
+      "descriptor_table": "0x54C00, 220 entries x 12B {name,values,count}, 160 valid names",
+      "videoquality_values": 77,
+      "videoquality_in_menu_xml": 16,
+      "videoformat_values": [
+        "avchd",
+        "mp4",
+        "mov",
+        "mp4_lpcm",
+        "mp4_4k",
+        "mp4_24p",
+        "mp4ed",
+        "mp4hevc"
+      ],
+      "set_value_encoding": "reverse4(block) XOR keyE=2C 78 32 90 -> uppercase hex; decrypt reverse + keyD=90 32 78 2C (round-trip verified)",
+      "event_packet": "0x3E0 B = 0x1E8 header + 0x1E8 payload + tail; payload +0x1F8=type_id, +0x1FC=value_id, +0x230 inline string",
+      "socket": "/tmp/unix_sockstream_ptpip",
+      "cgi_rejects_videoquality": true
+    },
+    "still_pipeline": {
+      "verdict": "hardware Venus JPEG encoder; no software RGB/YUV->JPEG in active ARM components; no LUT insertion point",
+      "evidence": [
+        "program only filename/Exif wrapper",
+        "postboot2 has EncMov/DecStl but no EncStl",
+        "no canonical JPEG quantization table in any component",
+        "focus_selec is FAT12 demo image with stale GX8-era firmware remnants"
+      ]
+    },
+    "fs": {
+      "read": "parse 0x437F534 -> open-read 0x42E8268 -> getsize 0x42E93F2 -> read 0x42E8490 -> close 0x42E839E; buffer must be < 0x10000000",
+      "write": "fs_write 0x42E8552; create r3=1 [sp]=0 -> 0xA406 no handle; existing file r3=1 [sp]=1 expected to retry 0x802 (probe31 pending)"
+    }
+  },
+  "artifacts": [
+    "research/map/postboot2-map.md",
+    "research/map/psm-cgi-settings.md",
+    "research/map/still-jpeg-pipeline.md",
+    "research/map/rootfs-patch-feasibility.md",
+    "archive/experiments/rootfs_patch/MC381_allmenu.hidden-modes.xml (208024 B, XML OK, 21 videoquality/3 videoformat items)",
+    "g95-tools/g95_probe31_build.py",
+    "archive/probes/probe31/G95__V13.bin (SHA 1e4d91b5fef112e6...)",
+    "g95-tools/g95_probe31_check.py",
+    "g95-tools/g95_ram_payload.py"
+  ],
+  "pending": {
+    "probe31": {
+      "payload_sha16": "bdf81e3d4d316263",
+      "steps": [
+        "unplug USB (do not power off)",
+        "press shutter once",
+        "plug USB back",
+        "run g95_probe31_check.py"
+      ],
+      "success_criteria": [
+        "open rc=0",
+        "write rc=0",
+        "bytes written=32",
+        "readback = G95WRITE0123456789ABCDEFGHIJKLMN"
+      ]
+    },
+    "decision": "invest in squashfs writer + rootfs flash experiment for hidden MOV 4K / C4K modes (official package rollback available)"
+  },
+  "safety": [
+    "never MC381e.upd (permanent eep_adj erase)",
+    "no power loss during flashing",
+    "FS reads/writes in key thread must not block; battery pull 5-10s recovers RAM experiments",
+    "any real flash needs explicit user authorization",
+    "0x40000000 must not be touched"
+  ]
+}

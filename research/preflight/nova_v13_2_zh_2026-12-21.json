@@ -1,0 +1,60 @@
+{
+  "version": "NOVA v13.2-zh",
+  "date": "2026-12-21",
+  "sha256": "8926788dbec31a65218bb5581fb3a83338536caeb8da4f160d38801b85d11075",
+  "font_sha256": "69a2719abefdb908aa9dc589e71fd2afe410a14e34a2054c1b032ade1d40a046",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": "self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 1 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": "crc=0bd5566a"
+    },
+    {
+      "name": "font_v2_parity_v131",
+      "pass": true,
+      "detail": "sha=69a2719abefd..."
+    },
+    {
+      "name": "gyro_buf_guards",
+      "pass": true,
+      "detail": "lo=256 B, hi=2048 B, clr=83456"
+    },
+    {
+      "name": "gyro_bss_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "widths_legacy_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": "free=24144 B"
+    },
+    {
+      "name": "gyro_path_nul",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

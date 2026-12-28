@@ -1,0 +1,541 @@
+{
+  "source": "https://github.com/YahiaAngelo/Film-Luts",
+  "license": "MIT",
+  "pack": "C:\\g95\\g95-wizard\\assets\\G95LUTS_FILMLUTS.BIN",
+  "items": [
+    {
+      "slot": 0,
+      "name": "Kodak 2383",
+      "flags": 7,
+      "file": "print_kodak_2383_constlclip.cube",
+      "source_sha256": "eb2a39fa175ae428d75acbc8d67fd57b04592b77c8a1a825a8852aff139bfa84",
+      "title": "kodak_2383_constlclip",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 1,
+      "name": "Kodak 2393",
+      "flags": 7,
+      "file": "print_kodak_2393_constlclip.cube",
+      "source_sha256": "42e5648167469500ccbc8360318122a2fcfe3528db9ed481b07682cd5f9f78b6",
+      "title": "kodak_2393_constlclip",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 2,
+      "name": "Fuji 3510",
+      "flags": 7,
+      "file": "print_fuji_3510_constlclip.cube",
+      "source_sha256": "404fef88284f6778fa6995717956e51d1992285f4db9d45af4d8beea34454fe6",
+      "title": "fuji_3510_constlclip",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 3,
+      "name": "Fuji 3513",
+      "flags": 7,
+      "file": "print_fuji_3513_constlclip.cube",
+      "source_sha256": "d04c6be4ac8ba8bd1bfaf0b0ed8970605dcd2f402721e8e355543fe4fd476782",
+      "title": "fuji_3513_constlclip",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 4,
+      "name": "Portra 160",
+      "flags": 7,
+      "file": "negative_new_kodak_portra_160.cube",
+      "source_sha256": "dc7a832737c22ca0a2056cc244047e0e08872fa4143bd9c4bb0f60fc89748120",
+      "title": "kodak_portra_160",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 5,
+      "name": "Portra 400",
+      "flags": 7,
+      "file": "negative_new_kodak_portra_400.cube",
+      "source_sha256": "d370833399f38de59f42386757b18832c68d10a8877c89ad7428e3791ad266d3",
+      "title": "kodak_portra_400",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 6,
+      "name": "Portra 800",
+      "flags": 7,
+      "file": "negative_new_kodak_portra_800.cube",
+      "source_sha256": "12372330c6dcf1f43475c700515be7817bbc89c7e5a5aa26ff8e8065e19e96aa",
+      "title": "kodak_portra_800",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 7,
+      "name": "Ektar 100",
+      "flags": 7,
+      "file": "negative_color_kodak_ektar_100.cube",
+      "source_sha256": "f6022dcb20c06a73ca303fe35444038edb77fa45fa5a591728fdaa05fecf06d8",
+      "title": "kodak_ektar_100",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 8,
+      "name": "Elite Color 200",
+      "flags": 7,
+      "file": "negative_color_kodak_elite_color_200.cube",
+      "source_sha256": "33a16e98a25e3daa754ac74154278fc85ee324c9b3a81a2940e818e89f67525d",
+      "title": "kodak_elite_color_200",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 9,
+      "name": "Agfa Vista 200",
+      "flags": 7,
+      "file": "negative_color_agfa_vista_200.cube",
+      "source_sha256": "b65848b3e217bbb57ca998f0460fe0d6c631228872ad49574d85e07ffeb3548e",
+      "title": "agfa_vista_200",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 10,
+      "name": "Agfa Ultra 100",
+      "flags": 7,
+      "file": "negative_color_agfa_ultra_color_100.cube",
+      "source_sha256": "5c15b98ef31e836ce371a7725f1740ba7ecbe1e8aef6aaba89024b1d3b00e17b",
+      "title": "agfa_ultra_color_100",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 11,
+      "name": "Lomo Redscale",
+      "flags": 7,
+      "file": "negative_color_lomography_redscale_100.cube",
+      "source_sha256": "7d5709ce04bc32e9321da0f35b65183f3b333a1eca9aecb91b92141a227eb5b3",
+      "title": "lomography_redscale_100",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 12,
+      "name": "Kodachrome 25",
+      "flags": 7,
+      "file": "colorslide_kodak_kodachrome_25.cube",
+      "source_sha256": "70a9f8106de3a5e87fb2b5e478d708407429d064945b769be8913a814653523e",
+      "title": "kodak_kodachrome_25",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 13,
+      "name": "Kodachrome 64",
+      "flags": 7,
+      "file": "colorslide_kodak_kodachrome_64.cube",
+      "source_sha256": "6fce987295dac264a689a8ef1b1b3a407f26ffcb3f6d81a356ebc5d9c565d0b4",
+      "title": "kodak_kodachrome_64",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 14,
+      "name": "Kodachrome 200",
+      "flags": 7,
+      "file": "colorslide_kodak_kodachrome_200.cube",
+      "source_sha256": "0026d0685796cf2f5cef438633e109f2895abed96a33e614575528f540dbf0cd",
+      "title": "kodak_kodachrome_200",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 15,
+      "name": "Ektachrome 100VS",
+      "flags": 7,
+      "file": "colorslide_kodak_ektachrome_100_vs.cube",
+      "source_sha256": "785d2afdc6e1d8afcaa490fae156d11990c876b01fea2f38e00ed85b48beefca",
+      "title": "kodak_ektachrome_100_vs",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 16,
+      "name": "Elite Chrome 200",
+      "flags": 7,
+      "file": "colorslide_kodak_elite_chrome_200.cube",
+      "source_sha256": "39fe17e32312d91569f1a3f21916ecdf015da3630af06b3e763a95d96bc4ca7b",
+      "title": "kodak_elite_chrome_200",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 17,
+      "name": "Agfa Precisa 100",
+      "flags": 7,
+      "file": "colorslide_agfa_precisa_100.cube",
+      "source_sha256": "712dd96ca82535164751ee432548ea4f619218d3025ffcbd2411eb1fbd10c2bb",
+      "title": "agfa_precisa_100",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 18,
+      "name": "Polaroid 669",
+      "flags": 7,
+      "file": "colorslide_polaroid_669.cube",
+      "source_sha256": "fa880680cf2af2f92b6469c01396d3422e2ecc37c6357031d7f7f591d29cfade",
+      "title": "polaroid_669",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 19,
+      "name": "Polaroid 690",
+      "flags": 7,
+      "file": "colorslide_polaroid_690.cube",
+      "source_sha256": "6d4db4889b34590c4e87ee54eed8ec34b8736450242d34b9d996bce2e2ea474c",
+      "title": "polaroid_690",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 20,
+      "name": "Ilford HP5 400",
+      "flags": 5,
+      "file": "bw_ilford_hp_5_plus_400.cube",
+      "source_sha256": "f56969284f1259d57c6ec05d0203a49c449eae494ed54b5983a59af9a0979d0c",
+      "title": "ilford_hp_5_plus_400",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 21,
+      "name": "Ilford Delta 3200",
+      "flags": 5,
+      "file": "bw_ilford_delta_3200.cube",
+      "source_sha256": "2a3083b0d474ef113cbb664250ad51fef09345da4c974f8587afe70560641c1b",
+      "title": "ilford_delta_3200",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 22,
+      "name": "Kodak Tri-X 400",
+      "flags": 5,
+      "file": "bw_kodak_tri-x_400.cube",
+      "source_sha256": "6687e133fac57f248c13c800e5a8df63f00caad84a16035dc9b064c2e485f034",
+      "title": "kodak_tri-x_400",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    },
+    {
+      "slot": 23,
+      "name": "Kodak T-Max 100",
+      "flags": 5,
+      "file": "bw_kodak_t-max_100.cube",
+      "source_sha256": "f1a5366f5f48d33669f5e71fcd85a4ca364925df6e092051481421940435c08c",
+      "title": "kodak_t-max_100",
+      "domain": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "cube_points": 13,
+      "logical_bytes": 2187
+    }
+  ],
+  "output": {
+    "path": "C:\\g95\\g95-wizard\\assets\\G95LUTS_FILMLUTS.BIN",
+    "size": 73314,
+    "crc32": "4cc97094",
+    "sha256": "2a559b03612c9a2d4feafba157e0d72b795ce26665a5694f1b8a8abdfb2cfdc4"
+  }
+}

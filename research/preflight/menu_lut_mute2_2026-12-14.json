@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:\\g95\\archive/experiments/menu_lut_mute2\\G95LDR.BIN",
+  "sha256": "8d7e3d537ac275d858ddf3118631b1fa9a3a1518c1a792ee778aa31c589d5867",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "mute2_unique_caller",
+      "pass": true,
+      "detail": [
+        "0x4270c3e"
+      ]
+    },
+    {
+      "name": "mute2_site_orig_word",
+      "pass": true,
+      "detail": "0xf851f7ff"
+    },
+    {
+      "name": "mute2_raw_literal",
+      "pass": true,
+      "detail": "0x62582f4"
+    },
+    {
+      "name": "mute2_ks_add54",
+      "pass": true,
+      "detail": "0x54f101"
+    },
+    {
+      "name": "mute2_callee_prologue",
+      "pass": true,
+      "detail": "0x5ff0e92d"
+    },
+    {
+      "name": "mute2_compare_bl",
+      "pass": true,
+      "detail": "0xff06f7fe"
+    },
+    {
+      "name": "mute2_publisher_bl",
+      "pass": true,
+      "detail": "0xfee2f7fe"
+    },
+    {
+      "name": "mute2_mask_nav_only",
+      "pass": true,
+      "detail": "0xf"
+    },
+    {
+      "name": "funnel_orig_word",
+      "pass": true,
+      "detail": "0x3a14b570"
+    },
+    {
+      "name": "eglWaitClient_export_table",
+      "pass": true,
+      "detail": "0x8490f872"
+    },
+    {
+      "name": "lut_live_orig_word",
+      "pass": true,
+      "detail": "0xfb37f7ff"
+    },
+    {
+      "name": "lut_still_orig_word",
+      "pass": true,
+      "detail": "0xb8ebf7ff"
+    },
+    {
+      "name": "lut_sig_commit_word",
+      "pass": true,
+      "detail": "0x41f0e92d"
+    },
+    {
+      "name": "plugin_within_window",
+      "pass": true,
+      "detail": {
+        "load": "0x847d0000",
+        "size": 87752,
+        "end": "0x847e56c8",
+        "limit": "0x847F0000"
+      }
+    }
+  ]
+}

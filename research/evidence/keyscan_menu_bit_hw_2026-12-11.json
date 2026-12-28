@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-11",
+  "kind": "hardware_read_only_key_state_delta",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/keyscan_probe2/G95LDR.BIN",
+    "sha256": "81aec7d66c35c3b1b064bf5b99297d0cbb358f6e40df900c4087e7759d3ed1ae",
+    "purpose": "normal-mode key-scan call-site hook 0x83F78EF6; compare the full 0x54B key state new vs previous after the first non-zero scan"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once; wait 3 s; MENU once; wait 1 s; half-press; Playback once; power off",
+    "why_wait": "the first non-zero scan after the Playback load is the Playback release; waiting 3 s lets it settle so the first change is MENU"
+  },
+  "log": {
+    "path": "A:\\G95ACT.BIN",
+    "size": 144,
+    "sha256": "1860ed13a5c39c4958145dffd8f503f2f3260d425e4a380309e78cd62b166b12",
+    "magic": "KSN3",
+    "scans": 628,
+    "captured": 1,
+    "records": [
+      {"id": "0x300", "new": "0x00000010"},
+      {"id": "0x320", "prev": "0x00000000"},
+      {"id": "0x301", "new": "0x00000010"},
+      {"id": "0x321", "prev": "0x00000000"}
+    ]
+  },
+  "finding": {
+    "menu_bit": "0x10 (bit 4) in key-state word 0 (0x06258348+0x00) and word 1 (0x06258348+0x04)",
+    "other_words": "unchanged",
+    "interpretation": "the physical MENU key sets 0x10 in the first two key-state words; no other state word changes for this press",
+    "significance": "this is the reliable MENU trigger for an independent menu. The normal-mode key-scan hook calls the original scan first and then observes the state, matching NOVA's key_tramp pattern. The broadcast ICIALLUIS/BPIALLIS helper is effective."
+  },
+  "next": [
+    "intercept MENU: clear 0x10 in ks[0]/ks[1] so the stock menu does not open",
+    "toggle LUT ON/OFF on the MENU edge as the first control-layer proof",
+    "then add an OSD look list and use the rear-dial deltas (ks+0x26/+0x2a, to be verified) for selection"
+  ],
+  "safety": {
+    "flash_touched": false,
+    "program_hooks": "RAM only; battery pull restores stock"
+  }
+}

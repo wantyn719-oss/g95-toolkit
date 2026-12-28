@@ -1,0 +1,300 @@
+{
+  "official_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c",
+  "baseline": {
+    "checked": 37,
+    "all_ok": true,
+    "details": [
+      {
+        "name": "loader1",
+        "size": 4096,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "loader2",
+        "size": 32768,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "loader3",
+        "size": 40960,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "program",
+        "size": 9895936,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "postboot1",
+        "size": 4456448,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "postboot2",
+        "size": 7602176,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "postboot3",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "postboot4",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "postboot5",
+        "size": 1835008,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "dram_sleep",
+        "size": 6144,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_ow_a",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_ow_b",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_adj",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_fix",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_act_a",
+        "size": 2048,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_act_b",
+        "size": 2048,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "history",
+        "size": 262144,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "music",
+        "size": 3538944,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "osdover",
+        "size": 9306112,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "osddata",
+        "size": 9699328,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "fileinfo",
+        "size": 917504,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "ninsho_db",
+        "size": 655360,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "koutei_kao",
+        "size": 114688,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "avchd_info",
+        "size": 16384,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_net_a",
+        "size": 131072,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "eep_net_b",
+        "size": 131072,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "wifi_info",
+        "size": 131072,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "nfc_info",
+        "size": 131072,
+        "source": "clear",
+        "encrypted": false,
+        "sha_ok": true
+      },
+      {
+        "name": "zboot",
+        "size": 2048,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "dtb",
+        "size": 4096,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "zimage",
+        "size": 2621440,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "rootfs1",
+        "size": 4194304,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "rootfs2",
+        "size": 12582912,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "apu_boot",
+        "size": 262144,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "apu_inst",
+        "size": 11264,
+        "source": "live decode",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "usbcharge",
+        "size": 131072,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      },
+      {
+        "name": "focus_selec",
+        "size": 33554432,
+        "source": "decoded/ file",
+        "encrypted": true,
+        "sha_ok": true
+      }
+    ]
+  },
+  "zero_change_roundtrip": true,
+  "mode": "build",
+  "diff": {
+    "same_length": true,
+    "byte_diffs": 0,
+    "ranges": [],
+    "ranges_total": 0
+  },
+  "changes": [
+    {
+      "region": "program ciphertext",
+      "offset": "0x14200",
+      "bytes": 9895936
+    },
+    {
+      "region": "program directory SHA-256",
+      "offset": "0x41c",
+      "bytes": 32
+    },
+    {
+      "region": "outer CRC32",
+      "offset": "0x40",
+      "bytes": 4,
+      "value": "0x190b0372"
+    }
+  ],
+  "guard": {
+    "non_program_byte_diffs": 0,
+    "masked_regions": 3,
+    "checked_bytes": 103067136
+  },
+  "signed": false
+}

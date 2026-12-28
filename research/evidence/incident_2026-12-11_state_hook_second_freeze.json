@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_state_hook_second_freeze",
+  "plugin": {
+    "path": "archive/experiments/ui_action_probe/G95LDR.BIN",
+    "bad_sha256": "2d0d940cb72f8901123bab390a314f566fd97586cf1571e10e5bb0439b2756ce",
+    "fixed_path": "archive/experiments/ui_action_probe2/G95LDR.BIN",
+    "fixed_sha256": "0570db4b2241fe06196ed73520d12637e5dc3f4feebb7a33fc7aad276a80eec6"
+  },
+  "symptom": {
+    "test": "battery pull, boot, Playback load, half-press shutter",
+    "observed": "half-press still froze after the stale LUT/UI hooks were restored and the ring was moved to 0x847D3000",
+    "recovery": "battery pull 5-10 s; program hooks are RAM, flash not written"
+  },
+  "root_cause": {
+    "primary": "The two physical-state hooks (0x840F0CB2 / 0x840F1204) run in the key-scan path and, before calling the original, copy 0x54 bytes and write the ring. NOVA's key-scan hook does the opposite: call the original scan first, then only push a tiny event to a queue consumed by a separate task. Doing a 0x54-byte copy plus ring work in the key-scan context (likely a small stack and a timing-sensitive state machine) is unsafe.",
+    "secondary": "A plugin swap without a battery pull leaves the old guard at 0x600D0001 and the old hooks in program RAM. The loader then skips loading the new plugin, so the new installer (and its hook restoration) never runs. This can make a fixed plugin appear to fail identically.",
+    "evidence": [
+      "Playback does not call the live LUT hook; half-press starts live view and the key scan, matching the first state hook.",
+      "The 24-in-1 shared stub is at 0x847D0600 and the still stub at 0x847D0700; the 0x700-byte probe image overwrites 0x600.",
+      "NOVA key hook: original scan first, then key_after(ks) hides the MENU bit/pushes an event; menu work is in a 24 KiB-stack task, not in the key scan."
+    ],
+    "confidence": "high for the state-hook design being unsafe; the exact fault (stack vs reentrancy vs context) is not observable without the crashed camera"
+  },
+  "fix": {
+    "build_change": [
+      "remove both physical-state hooks; no 0x54-byte copy in any hot path",
+      "event-only hook at 0x842DAF82: call the original dispatcher first, then log (event_id, arg)",
+      "16-event ring at 0x847D3000; installer always writes a 144-byte A:\\G95ACT.BIN, so a zero-count file proves the plugin installed",
+      "installer still restores the 24-in-1 live/still/UI hooks and replaces prior probe event-hook words"
+    ],
+    "regression": [
+      "stub sim: the stock dispatcher must see an empty ring (count=0) when it runs; the log is appended afterwards",
+      "ring full/magic mismatch: no append, original still called",
+      "loader sim: zero-count marker on first load, event 0x44 logged, second load flushes 144 bytes",
+      "audit: original-first BL position, ring page 0x847D3000, stale hook restore words"
+    ],
+    "verification": "g95_addr PASS; build SHA 0570db4b...; static audit PASS; stub sim PASS; full-chain sim PASS"
+  },
+  "prevention": [
+    "Do not do multi-byte copies, FS, UI or large ring writes in a key-scan hook; follow NOVA's original-first minimal hook.",
+    "Any plugin swap must either pull the battery or verify the loader guard is 0; otherwise the new installer may never run.",
+    "Every diagnostic build must write a load marker, so 'plugin did not install' is distinguishable from 'plugin installed and crashed'.",
+    "Keep the physical-state path out of probes until a safe task/queue mechanism exists."
+  ]
+}

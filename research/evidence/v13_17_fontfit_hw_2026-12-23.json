@@ -1,0 +1,81 @@
+{
+  "id": "v13_17_fontfit_hw_2026-12-23",
+  "date": "2026-12-23",
+  "camera": "Panasonic DC-G95 (MC381), official V1.2 + SD loader base",
+  "flash_base": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+  "flash_written": false,
+  "plugin": {
+    "version": "NOVA v13.17-zh full-descender font",
+    "G95LDR.BIN": {
+      "sha256": "22d0f073f7a3d2521f7e0357d99656028708daafb6fd472fff47a02886118eb3",
+      "bytes": 131024
+    },
+    "G95FONT.BIN": {
+      "sha256": "53d6ffe37747fcfe7faffc6976ff490526c3bbaab5271ba277a713b3b192ba41",
+      "bytes": 46580,
+      "note": "re-rasterized g/p/q/y at full 19 rows; j 25->24 rows; 320/846 glyphs"
+    }
+  },
+  "card_data": {
+    "G95LUTS.BIN": {
+      "sha256": "10b1ad1b0939035573b12b4759bb8c40c5ff4a13fe8002fc22500f3db3c50a10",
+      "bytes": 78258,
+      "payload_crc32": "4ad0c819",
+      "note": "slot 19 name = Agfa Vista 200"
+    },
+    "G95NAMES.BIN": {
+      "sha256": "b14993847b5b81db39429d05dfb55191da47845db8b13e613cc282a1f8512091",
+      "bytes": 3472,
+      "note": "G95N v2, 24 names + 24x3 lines; slot 19 = Agfa Vista 200"
+    }
+  },
+  "card_write": {
+    "card": "F:/",
+    "time": "2026-12-23 21:40:43",
+    "method": "g95-tools/g95_card_watch_write_v1317fontfit.py -> g95_sdcard.py write --keep --confirm",
+    "readback_verified": true,
+    "record": "research/evidence/card_write_2026-12-23_fontfit.json",
+    "log": "research/evidence/v13_17_card_write_2026-12-23.log",
+    "log_sha256": "b0f719ddf16b72de8479d815f513cf5578dbb2e3ffa1583b75ad798c9a89e8dc"
+  },
+  "user_uat": {
+    "method": "user inserted card, cold boot (battery pulled), opened playback menu",
+    "confirmed": true,
+    "quote": "没问题了。",
+    "observed_by_user": [
+      "lowercase g no longer clipped at the bottom",
+      "q/p/y/j descenders complete",
+      "default slot shows Agfa Vista 200 (normal case)"
+    ],
+    "artifacts": "none (oral confirmation only; no screenshot/photo/log captured)"
+  },
+  "offline_evidence": {
+    "preflight": "archive/snapshots/2026-12-23_53d6ffe3_nova_v13_17_fontfit/reports/preflight.json",
+    "verifier": "archive/snapshots/2026-12-23_53d6ffe3_nova_v13_17_fontfit/reports/verify.txt",
+    "wysiwyg_agfa": "archive/snapshots/2026-12-23_53d6ffe3_nova_v13_17_fontfit/wysiwyg/page6_desc_g.png",
+    "wysiwyg_qpyj": "archive/snapshots/2026-12-23_53d6ffe3_nova_v13_17_fontfit/wysiwyg/page6_fontfit.png"
+  },
+  "backup": "firmware/dumps/card_backups/card_backup_2026-12-23_v1317_fontfit/",
+  "snapshots": [
+    "archive/snapshots/2026-12-23_53d6ffe3_nova_v13_17_fontfit/",
+    "archive/snapshots/2026-12-23_52e534f7_g95_wizard_fontfit/"
+  ],
+  "rollback": {
+    "v13.15_pagefix": {
+      "G95LDR.BIN": "001217f0...",
+      "G95FONT.BIN": "bc783781...",
+      "backup": "firmware/dumps/card_backups/card_backup_2026-12-23_v1315_pagefix/"
+    },
+    "v13.11_zh": {
+      "G95LDR.BIN": "2a465e059785f6ae2ba416bb34bfe87f538f18b225cc779be982d447244cab02",
+      "G95FONT.BIN": "7f706a1be4931d4fe0f59e0551dd3d06e012f98fdf9fa1e7f8c49c543eab74fe",
+      "backup": "firmware/dumps/card_backups/card_backup_2026-12-23/"
+    }
+  },
+  "limitations": [
+    "User UAT is oral only; no photo/log was captured.",
+    "Desktop tool full workflow (change LUT -> rename -> write card -> camera check) has not been end-to-end hardware-tested yet.",
+    "Plugin-embedded fallback descriptions (no G95NAMES.BIN) remain the old 9 style templates; the sidecar is authoritative."
+  ],
+  "status": "PASS (user-confirmed)"
+}

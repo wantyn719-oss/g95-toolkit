@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_read_only_key_state_delta",
+  "camera": "Panasonic DC-G95, shooting mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/keyscan_probe5/G95LDR.BIN",
+    "sha256": "7f88ccf8e12b9cc094ad711725f346109f9ce4f9412e87d1e15fd6b945fe71de",
+    "purpose": "KSN5 last-change probe; records the last key-state change before the Playback reload, so the half-press used to return to shooting is overwritten by the tested key",
+    "audit": "g95-tools/g95_keyscan_probe5_audit.py -> KEY-SCAN PROBE v5 (KSN5) STATIC AUDIT PASS",
+    "sim": "g95-tools/g95_keyscan_probe5_sim.py -> KSN5 LAST-CHANGE STUB SIM PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once (load); half-press shutter to return to shooting; wait 1 s; Delete/trash once; wait 1 s; Playback once (flush); power off; card to PC",
+    "operator": "user",
+    "observation": "pressing Delete in shooting mode opened the Photo Style / color-tone selection interface (Std / V-Log L screen)"
+  },
+  "log": {
+    "path": "A:\\G95ACT.BIN",
+    "size": 144,
+    "sha256": "8be118215073c4752645a042f1fa863279755ee4a493c20d43a48d328f4a7e51",
+    "magic": "KSN5",
+    "scans": 5083,
+    "captured": 1,
+    "slots": [
+      {"id": "0x30C", "new": "0x44802024"},
+      {"id": "0x32C", "prev": "0x44802027"},
+      {"id": "0x303", "new": "0x00000020"},
+      {"id": "0x323", "prev": "0x00000000"},
+      {"id": "0x304", "new": "0x00000000"},
+      {"id": "0x324", "prev": "0x00001000"},
+      {"id": "0x307", "new": "0x00001000"},
+      {"id": "0x327", "prev": "0x00000000"}
+    ]
+  },
+  "finding": {
+    "delete_key_bit": "word 3 = 0x20 (candidate key bit)",
+    "ui_state": "word 4 clears 0x1000, word 7 sets 0x1000, word 12 pointer changes 0x44802027 -> 0x44802024",
+    "interpretation": "Delete in shooting mode is NOT side-effect-free: it opens the Photo Style / color-tone interface, which changes UI state and menu pointers.",
+    "decision": "reject Delete/trash as the menu trigger"
+  },
+  "next": [
+    "Playback is the remaining physical key that changes mode but not shooting settings; test long-hold/double-press as the menu gesture",
+    "native menu: continue offline analysis of rootfs2 /usr/pvc/bin/psm (reads MC381_allmenu.xml, PsmCmd_Setsetting)"
+  ],
+  "safety": {
+    "flash_touched": false,
+    "program_hooks": "RAM only; battery pull restores stock",
+    "ks_writes": "none; KSN5 is read-only"
+  }
+}

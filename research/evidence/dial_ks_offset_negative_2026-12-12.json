@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-12",
+  "kind": "static_negative_rear_dial_at_ks_0x26",
+  "question": "Is the rear-dial state visible at ks+0x26/+0x2A in playback, as assumed from NOVA?",
+  "method": {
+    "image": "firmware/decoded/03_program.bin",
+    "base": "0x04000000",
+    "tool": "capstone, ARM/Thumb, function-boundary disassembly",
+    "ranges": [
+      "0x04270C02..0x04270CC0 (normal key scan)",
+      "0x04270F34..0x04270F66 (function containing the suspected strh)",
+      "0x04270F68..0x04270FA4 (following functions)"
+    ]
+  },
+  "disassembly": {
+    "key_scan_entry": "0x04270C02 push.w {r3,r4,r5,r6,r7,r8,sb,lr}",
+    "key_scan_state_copy": [
+      "0x04270C2A movs r2,#0x54",
+      "0x04270C2E add.w r0,r1,#0x54",
+      "0x04270CD0 movs r2,#0x54"
+    ],
+    "key_scan_end": "0x04270CBC pop.w {r3,r4,r5,r6,r7,r8,sb,pc}",
+    "suspected_function": [
+      "0x04270F34 push {r3,r4,r5,r6,r7,lr}",
+      "0x04270F3A ldr r5,[r1]        ; saved CPSR argument",
+      "0x04270F52 ldrex r0,[r4]",
+      "0x04270F5A strex r2,r0,[r4]",
+      "0x04270F62 msr cpsr_c,r5      ; restore CPSR",
+      "0x04270F66 pop {r3,r4,r5,r6,r7,pc}"
+    ],
+    "misaligned_decode": {
+      "address": "0x04270FCC",
+      "apparent_instruction": "strh r0,[r5,#0x26]",
+      "reality": "bytes 0x04270FA6..0x04270FCF are a literal pool after 0x04270FA4 pop {r4,pc}; capstone decoded data as instructions"
+    }
+  },
+  "conclusion": {
+    "ks_offset_0x26_is_dial": false,
+    "reason": "The key scan copies a 0x54-byte state block, but the bytes at 0x04270FCC are data in a different function's literal pool, not a dial write. Hardware also showed dial_pos=dial_neg=0 at ks+0x26/+0x2A while the stock playback changed photos.",
+    "dial_path": "not in the normal key-scan snapshot; handled by another program/GUI/APU path (unresolved)"
+  },
+  "decision": {
+    "drop": "rear-dial selection at ks+0x26/+0x2A",
+    "replacement": "AF/AE press cycles the menu selection 0..2; Playback exit closes the menu",
+    "plugin": "archive/experiments/menu_playback/G95LDR.BIN",
+    "sha256": "b748ec5b66c4cbc36f0fb05e632407274c6ed91c03f078dd8bc1b7393b1a968d",
+    "audit": "g95-tools/g95_menu_playback_audit.py PASS",
+    "sim": "g95-tools/g95_menu_playback_sim.py PASS",
+    "lint": "g95-tools/g95_addr_lint.py PASS"
+  },
+  "safety": {
+    "hardware_touched": false,
+    "flash_touched": false,
+    "ks_writes": "none"
+  }
+}

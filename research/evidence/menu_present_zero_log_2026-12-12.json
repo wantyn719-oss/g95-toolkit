@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_present_wrapper_not_called_in_live_view",
+  "plugin": {
+    "path": "archive/experiments/menu_present/G95LDR.BIN",
+    "sha256": "357544e5e4a7c422121527f9b5a78fcddc8c5c648761d26e759e43aca9f8d3ea",
+    "hook": "B.W at present wrapper 0x848F1AD0 -> trampoline 0x847D0500; tick at 0x847D0540",
+    "audit": "g95-tools/g95_menu_present_audit.py -> MENU PRESENT (B4a') STATIC AUDIT PASS",
+    "sim": "g95-tools/g95_menu_present_sim.py -> MENU PRESENT (B4a') TICK SIM PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once (load); half-press to live view; wait 1 s; hold Playback ~1 s; dial 2+2; hold Playback ~1 s; Playback flush; power off; card to PC",
+    "observation": "no visible menu (expected for this state-only build); no freeze"
+  },
+  "log": {
+    "path": "A:\\G95MENU.BIN",
+    "size": 128,
+    "sha256": "bd4e487015ba5f7882a041edc5c332d893136f97c28aff9f8772e34fb52cd489",
+    "fields": {
+      "key_site_word": "0x43F8E92D (present site original)",
+      "install_status": 1,
+      "stub_hits": 0,
+      "frames": 0,
+      "seen_magic": 0
+    }
+  },
+  "finding": {
+    "hook_installed": true,
+    "tick_never_ran": true,
+    "evidence": "install_status=1 and hits/frames=0; the installer patched 0x848F1AD0 with the B.W, but the site was never called during live view or playback",
+    "conclusion": "0x848F1AD0 is a UI-present wrapper, not the live-view frame source; it must not be used as a frame/time base",
+    "proven_periodic_path": "the live LUT hook 0x8405C506 (BL to 0x841DBB78) runs on live-view frames and is hardware-proven; it is a candidate frame clock",
+    "playback_caveat": "the live hook stops when the camera enters playback; closing/navigating in playback needs a key-event path"
+  },
+  "next": {
+    "option_A": "live hook 0x8405C506 frame clock for open/hold in live view + key-event close in playback",
+    "option_B": "event-driven double-press Playback: no timer; first press enters playback, second press opens the menu, third closes; stock action is a mode switch only",
+    "recommendation": "test the key scan's visibility of Playback presses in playback first (read-only KSN5), then choose A or B",
+    "display_doc": "research/map/g95-display-hook-static.md updated with this negative"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "ks_writes": "none"
+  }
+}

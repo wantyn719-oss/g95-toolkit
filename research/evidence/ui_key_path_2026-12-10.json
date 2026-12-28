@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-10",
+  "kind": "offline_static_re",
+  "components": [
+    "firmware/decoded/05_postboot1.bin",
+    "firmware/decoded/03_program.bin"
+  ],
+  "ui_loop": {
+    "entry": "0x047F0025",
+    "getter": "0x041F3850",
+    "getter_args": "r0=0x79 (UI event queue id); r1=&event_pointer; returns event count",
+    "event_struct": "0x14 bytes; type at +8; +0xC payload pointer",
+    "copy": "0x47F003C blx 0x41A91F4 (memcpy 0x14 bytes to stack)",
+    "hook": "0x047F0034 (original bytes 05 99 14 22); return address 0x047F0038"
+  },
+  "event_types": {
+    "range": "0x6D101..0x6D108",
+    "literals": "0x6D106 at 0x047F00D8; 0xFFF92EFF (= -0x6D101) at 0x047F00DC",
+    "dispatcher": "0x047F9C5C",
+    "tbb_table": "0x047F9C6A, bytes 04 07 0A 13 13 0D 10 00",
+    "handlers": {
+      "0x6D101": "0x48032A0",
+      "0x6D102": "0x4803B68",
+      "0x6D103": "0x48033DC",
+      "0x6D104": "no-op (bx lr)",
+      "0x6D105": "no-op (bx lr)",
+      "0x6D106": "0x480396A",
+      "0x6D107": "0x4803B5E",
+      "0x6D108": "table entry 0 / no valid handler"
+    }
+  },
+  "correction": "0x6D106/0x6D107 are not proven Playback key events. They are a special-cased pair; handler 0x480396A loops over 4 records of 140 bytes and looks like image/display parameter update, not a key callback. The first Playback trigger is confounded by card mount/UI loop start. No key-to-event mapping is confirmed.",
+  "not_copied": [
+    "no GX80 key scan address",
+    "no physical key mapping",
+    "no 0x6D106 trigger assumed"
+  ],
+  "next": [
+    "diagnostic log: key press -> event type (one hardware run, no flash) or find key scan/type table statically"
+  ],
+  "key_scan_trace": {
+    "strings": [
+      "postboot1 0x0F9178/0x1757C4/0x17B87C: RIGHT/LEFT/UP/DOWN KEY PRESSED, KEY RELEASED, SET KEY PRESSED!",
+      "37_focus_selec.bin 0x154B900: RIGHT KEY PRESSED / KEY RELEASED (debug strings in a separate 32 MB component)"
+    ],
+    "pointer_scan": "No direct 4-byte pointers to 0x0496xxxx/0x8496xxxx or 0x154B900 + candidate bases (0x02/03/04/05/06/07/08/09/0A/14) in postboot1, program or focus_selec.",
+    "conclusion": "The KEY strings are debug/resource text, not a directly resolvable key-scan table. The normal-mode key scan module is still unlocated.",
+    "next": [
+      "determine focus_selec load base/resource table or extract the PSM/XML button-action table",
+      "do not use the 0x6D10x parameter hook or these debug strings as a key mapping"
+    ],
+    "rootfs1_menu_xml": {
+      "extracted": "archive/analysis_tmp/MC381_allmenu.xml",
+      "size": 206925,
+      "sha256": "33583d2a4455ccad4c3513b413edd33f167e9104cbbffe4051799ad53643b5e7",
+      "tool": "g95-tools/g95_rootfs1_extract.py + lzo1x_py.py",
+      "check": "no <button>, <key>, key=\" or assign; no KEY_PLAY/KEY_Q_MENU/KEY_WB; only menu items and func_type handlers",
+      "conclusion": "The menu XML is a menu tree, not a physical key map. Key scan is not in rootfs1/PSM XML."
+    },
+    "postboot1_keyname_ptr_table": {
+      "table": "0x04BCB940 (postboot1) -> program key-name strings",
+      "entries": 50,
+      "first_23_resolved": [
+        "KEY_SHUTTER_FULL",
+        "KEY_SHUTTER_FULL",
+        "KEY_CREATIVE_CONTROL",
+        "KEY_FILM",
+        "CAPTURE_SCREEN",
+        "KEY_KURU_PON",
+        "DRIVE_DIAL_4K_PHOTO",
+        "KEY_STROBO_POP_UP",
+        "COLOR_BAR",
+        "GRIP_JOYSTICK_CENTER",
+        "GRIP_JOYSTICK_CENTER",
+        "FRONT_FN_LEVER",
+        "KEY_OIS",
+        "DRIVE_DIAL_POST_FOCUS",
+        "NOTIFY_OVERHEAT",
+        "KEY_RESET",
+        "RING_DIAL_LEFT",
+        "GRIP_FRONT_DIAL_LEFT",
+        "GRIP_JOYSTICK_RIGHT",
+        "GRIP_REAR_DIAL_RIGHT",
+        "FUNCTION_LEVER_RIGHT",
+        "KEY_Q_MENU",
+        "PICTURE_QUALITY"
+      ],
+      "later_entries": "point into float/parameter tables; not key strings",
+      "direct_xrefs": "none found for 0x04BCB940 in postboot1/program/other components",
+      "conclusion": "Likely a button/action assignment table, not a key-scan code map. KEY_PLAY is not in the first 23 (fixed button, not assignable); do not use its index 107 as a scan code."
+    },
+    "negative_summary_2026_12_10": {
+      "excluded": [
+        "0x6D10x UI loop (4x140B style records, not keys)",
+        "postboot1/focus_selec KEY debug strings (no direct code refs)",
+        "rootfs1 MC381_allmenu.xml / PSM XML (no button/key/assign/KEY_PLAY)",
+        "postboot1 0x04BCB940 key-name pointer table (button assignment/action list, later entries float data)"
+      ],
+      "remaining_candidates": [
+        "program input/key module with a fixed key-code enum",
+        "37_focus_selec.bin load base/resource table",
+        "sub-MCU / I2C key protocol"
+      ],
+      "blocker": "No service manual and no hardware read of the key queue (user chose no test on 2026-12-10)."
+    },
+    "key_name_table": {
+      "base": "0x048F60E8",
+      "count": 113,
+      "end": "0x048F671E (then float table)",
+      "KEY_PLAY_index": 107,
+      "note": "The 50-entry postboot1 table at 0x04BCB940 points into this table; its first 23 entries are a subset of assignable action names. The index is a name-table index, not a proven scan code."
+    },
+    "service_manual_search_2026_12_10": {
+      "query": "Panasonic DC-G95/G90 service manual key scan / button matrix / sub-MCU",
+      "found": [
+        "Zeus Manuals: Panasonic DSC1905010CE, G90/G91/G95, 2019, 62 pages + parts list + schematics, USD 9.99 (paid)",
+        "ManualsLib: owner's manual only (345 pages, no service/key scan)",
+        "Elektrotanya: no result"
+      ],
+      "free_pdf": "not found",
+      "purchased": false,
+      "conclusion": "Only a paid service manual with block diagram/wiring/schematic/PCB layout was found; no free key scan or sub-MCU protocol documentation."
+    },
+    "task_descriptor_probe_2026_12_10": {
+      "ui_task": "0x047F0025 entry, 0x06C25FF0 stack_top (confirmed)",
+      "nearby_entries": [
+        "0x03FAC2B5",
+        "0x03F7AF4F",
+        "0x0421528F",
+        "0x042152C5",
+        "0x042266E5",
+        "0x04226707",
+        "0x03F6E191",
+        "0x03F6E305"
+      ],
+      "result": "Except for the UI task, the nearby entries are outside the program range or disassemble to FP/image code (vmov/vcvt/vmla) / data; not a key-scan task table."
+    },
+    "static_report": "research/map/g95-key-scan-static.md",
+    "focus_selec_image": {
+      "file": "firmware/decoded/37_focus_selec.bin",
+      "format": "MBR + FAT12 disk image (partition at 0x6600, FAT12 boot sector at 0x6636, LBA 0x33, type 0x01)",
+      "contents": "DCIM/MISC/PRIVATE, P1000001.MP4 21,527,446 B, AVCHD structure",
+      "conclusion": "This is a mock SD-card/test-media image, not firmware. The KEY debug strings at 0x154B900 are inside FAT/video data, not code. Excluded from key-scan candidates."
+    }
+  }
+}

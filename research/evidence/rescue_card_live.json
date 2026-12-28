@@ -1,0 +1,51 @@
+{
+  "card": "F:/",
+  "entries": [
+    "MC381.upd",
+    "System Volume Information"
+  ],
+  "checks": [
+    {
+      "name": "exactly one MC381.upd",
+      "ok": true,
+      "found": [
+        "MC381.upd"
+      ]
+    },
+    {
+      "name": "no *e.upd (never erase eep_adj)",
+      "ok": true,
+      "found": []
+    },
+    {
+      "name": "no competing .upd/.bin in root",
+      "ok": true,
+      "found": []
+    },
+    {
+      "name": "byte-identical to official signed V1.2",
+      "ok": true,
+      "official_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c",
+      "card_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c"
+    },
+    {
+      "name": "UPD magic + model MC381",
+      "ok": true,
+      "model": "MC381"
+    },
+    {
+      "name": "outer CRC32 valid",
+      "ok": true,
+      "crc32": "0x190b0372"
+    },
+    {
+      "name": "original ECDSA signature intact",
+      "ok": true
+    },
+    {
+      "name": "8.3 filename compliant",
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

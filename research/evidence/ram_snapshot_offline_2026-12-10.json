@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "kind": "offline_build_diagnostic",
+  "purpose": "fallback read-only RAM snapshot if the UI event log does not identify keys",
+  "plugin": {
+    "file": "archive/experiments/ram_snapshot/G95LDR.BIN",
+    "size": 1536,
+    "sha256": "5a26c928e7e664ea61a2e7348cb5fff11cd17c2639b2828ea8b177144a6290f3",
+    "header": "G95P v1, header 0x20, entry 0x20, load 0x847D0000, api 1, flags 1"
+  },
+  "hook": {
+    "va": "0x847F0034",
+    "original_word": "0x22149905",
+    "new_bl": "d0f764ff",
+    "trampoline": "0x847C0F00",
+    "press_type": "0x6D106",
+    "release_type": "0x6D107",
+    "note": "press/release are candidates, not proven Playback; rebuild with G95_SNAP_PRESS/RELEASE after the event log."
+  },
+  "regions": [
+    [0x04970000, 0x00100000],
+    [0x05E00000, 0x00400000],
+    [0x06C00000, 0x00030000]
+  ],
+  "paths": ["A:\\G95RAM0.BIN", "A:\\G95RAM1.BIN", "A:\\G95RAM2.BIN", "A:\\G95RAM3.BIN"],
+  "file_format": "0x00 'G95R'; 0x04 seq; 0x08 count=3; 0x0C header=0x40; 3 x {addr,size}; data at 0x40",
+  "tests": {
+    "static_audit": "PASS (G95P/CRC, 7 external BLs, trampoline trigger/guard, paths/regions)",
+    "unicorn_sim": "PASS (G95RAM0 header/data, release->press req/guard, G95RAM1, disarmed press, hook idempotent)",
+    "ram_diff_tool": "PASS (synthetic snapshot; changed ranges printed)"
+  },
+  "hardware_status": "NOT RUN. The card currently holds the UI event probe 56c6c995; use this snapshot plugin only if the event log is insufficient.",
+  "next": [
+    "run the event probe (normal boot, Playback, key sequence, normal power-off)",
+    "parse A:\\G95EVT.BIN; if it does not identify keys, swap to this snapshot plugin",
+    "after snapshots, run g95_ram_diff.py between consecutive files"
+  ]
+}

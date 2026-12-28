@@ -1,0 +1,35 @@
+{
+  "ts": "2026-12-10",
+  "event": "8-site image-path probe loaded and executed on the 1.0 base",
+  "camera": "base 08f5dc3c (body 0x0100 / shell 0x0130), flash installed; RAM loader patched to the proven 68eb2f0a order + FS wait",
+  "plugin": {
+    "path": "archive/experiments/site_probe/G95LDR.BIN",
+    "sha256": "32a61bb4e54fa399dcac85b7771131f0e82ec0ac9727a402d70bf4bde86aed16",
+    "audit": "PASS"
+  },
+  "evidence": {
+    "magic_0x847C0D80": "SITE",
+    "guard_0x847C0E00": "0x600D0001",
+    "counters": {
+      "site0_0x4227B2E_bank_copy": 0,
+      "site1_0x41DC506_lut_commit": 3904,
+      "site2_0x4233374_config_bank_getter": 3901,
+      "site3_0x4227BBE_job_bank_getter": 0,
+      "site4_0x42286F8_config_bank_getter": 1,
+      "site5_0x41F2B20_5bank_descriptor": 5,
+      "site6_0x433A2A4_custom_lut_descriptor": 0,
+      "site7_0x4227B38_job_submit": 0
+    }
+  },
+  "interpretation": "live view / JPEG path runs the LUT commit (site1) and the config bank getter (site2) heavily. The bank-copy site0 used by the old LUT plugin v2 is never hit, so v2 could not have any effect. The LUT plugin must hook site1 0x41DC506 (runtime 0x8405C506).",
+  "loader_finding": {
+    "current_flash_payload": "08f5dc3c checks A: handle 0x05EC78C4 before the UI init; on a slow-mount card it returns before the FS is mounted, and the hook is one-shot per UI loop entry",
+    "working_order": "the proven 68eb2f0a bridge tail-calls a payload that calls the UI callee 0x41F3850 first, then checks the FS; the postboot1 loop at 0x047F0030 re-invokes it every UI iteration, so it loads after the card mounts",
+    "ram_test": "old bridge/payload from the archived 68eb2f0a image + a 3 s FS-handle wait loop; after a photo and a few UI events the probe loaded and the guard became 0x600D0001"
+  },
+  "next": [
+    "restore the hardware-proven 68eb2f0a base as the durable flash base (old UI-first loader order)",
+    "test the LUT plugin v3 which hooks site1 0x41DC506 (runtime 0x8405C506)",
+    "then build a corrected NOVA-style base with the FS-order fix if desired"
+  ]
+}

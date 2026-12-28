@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-13",
+  "kind": "hardware_result_menu_text_lut",
+  "plugin": {
+    "path": "archive/experiments/menu_text_lut/G95LDR.BIN",
+    "sha256": "92e8ad7a17dc455b16b07c93340c69f8c05a09e94f4c3fa815d9c985da15d4fb",
+    "size": 87752,
+    "snapshot": "archive/snapshots/2026-12-13_92e8ad7a_menu_text_lut/",
+    "verified": true
+  },
+  "log": {
+    "path": "A:/G95MENU.BIN",
+    "size": 136,
+    "sha256": "ed4493d63d56179128e3c71983a69c82e5a30e714bea1b5c5cec534ea385181e",
+    "archived": "firmware/dumps/hwlogs/G95MENU_2026-12-13_test7_card_92e8ad7a.bin",
+    "fields": {
+      "open": 2, "close": 2, "sel": 2, "draws": 7,
+      "scans": 4908, "hits": 4908,
+      "lut_site_word": "0xf3fbf374 (bl 0x847D0D00)",
+      "still_site_word": "0xb1cff374 (b.w 0x847D0D40)",
+      "funnel_site_word": "0xb90ef6f2 (b.w 0x847D0640)",
+      "key_site_word": "0xdae3f057 (bl 0x847D04C0)",
+      "stocked": 3, "serial": 5, "lookflags": 5,
+      "lastptr": "0x847E4B64 (Acros table)",
+      "egl_wait": "0x8490F872"
+    }
+  },
+  "test": {
+    "sequence": "battery pull 10s; boot; Playback (load); AF/AE (open); select VELVIA 50 -> Playback close -> photo; Playback; AF/AE select ACROS -> Playback -> photo; Playback; AF/AE select LUT OFF -> Playback -> photo; power off",
+    "scene": "same scene for all three; downsampled luma correlation 0.980-0.999",
+    "user_confirmed_mapping": "357=VELVIA 50, 358=ACROS 100, 359=LUT OFF"
+  },
+  "photos": {
+    "P1104357_velvia": {"meanRGB": [28.5, 17.2, 13.2], "colorfulness": 33.31, "luma": 0.0758, "R_over_G": 1.655, "R_over_B": 2.164, "gray_pixels_pct": 28.4},
+    "P1104358_acros": {"meanRGB": [27.4, 27.7, 27.2], "colorfulness": 1.19, "luma": 0.1084, "R_over_G": 0.990, "R_over_B": 1.008, "gray_pixels_pct": 98.9},
+    "P1104359_off": {"meanRGB": [37.1, 24.6, 16.1], "colorfulness": 37.35, "luma": 0.1046, "R_over_G": 1.508, "R_over_B": 2.304, "gray_pixels_pct": 11.4}
+  },
+  "findings": {
+    "lut_applies_to_saved_jpeg": "PASS: Velvia vs OFF differ in luma (0.0758 vs 0.1046) and colourfulness (33.31 vs 37.35)",
+    "look_switch_changes_jpeg": "PASS: all three photos differ; signature serial advanced to 5, so the stills unit re-uploaded each look",
+    "lut_off_restores_stock": "PASS: OFF returns to the brighter, more saturated stock rendering",
+    "acros_flags5_still_correct": "PASS: 98.9% of pixels have R≈G≈B; flags=5 remains correct after the signature fix (no need for 7)",
+    "still_hook_is_b_w": "PASS: site word 0xb1cff374 decodes to b.w 0x847D0D40, not BL",
+    "menu_draws": "S_DRAWS=7"
+  },
+  "corrections": [
+    "An earlier note in this session claimed flags=5 might need to become 7 after the signature fix; the hardware result shows flags=5 is still correct.",
+    "An earlier per-pixel saturation metric gave a misleading comparison; colourfulness + luma is the reliable metric for this scene."
+  ],
+  "conclusion": "PASS: three-row text menu + LUT apply (live and still) + LUT OFF restore, verified on hardware with a fixed-scene A/B/C.",
+  "not_yet": [
+    "menu navigation is still AF/AE cycling, not d-pad/SET",
+    "only 3 rows; 24 looks and paging not implemented",
+    "Strength, WB shift, grain, persistence not implemented",
+    "live-view pixels were not photographed; the JPEG is the evidence"
+  ]
+}

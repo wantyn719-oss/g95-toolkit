@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-20",
+  "version": "NOVA v12.0-zh",
+  "plugin_sha256": "95d0a2ababc27e7f577692322710425057f8b8c04740ec07b1f0e24039e694d7",
+  "font_sha256": "6f85bbcd98885f8f2b6326acf649496d99fa6493203c79f4d7b103fde887e5e5",
+  "severity": "recoverable_soft_reboot_and_ux_bug",
+  "recovery": "Automatic 1s camera watchdog reboot back to stock live view; zero damage",
+  "findings": [
+    {
+      "id": "V120-BUG1",
+      "symptom": "Toggling '原厂菜单解锁' ON caused immediate mechanical click + 1s black screen + watchdog reboot back to stock live view (long-press MENU no longer opens NOVA).",
+      "root_cause": "vid_apply_v120 Stage 9 loops (nat_we, nat_w0, nat_r0, nat_re) stored the loop counter in caller-saved r3 across `blx r6` (DCACHE_CLEAN at 0x8434AF3C). Real ARM DCACHE_CLEAN clobbers r3 (0x044CAF44 mrs r3, apsr; 0x044CAF58 ands r3, r0, #0x7000000), turning the loop into an out-of-bounds pointer dereference -> ARM Data Abort.",
+      "why_unicorn_missed": "VER110.make_sim stubbed DCACHE_CLEAN as bare `bx lr` (0xE12FFF1E) without poisoning AAPCS caller-saved registers r0-r3, r12.",
+      "reproduced_offline": "Verified in Unicorn: adding r0-r3/r12 poison on DCACHE_CLEAN immediately reproduces UcError UC_ERR_WRITE_UNMAPPED.",
+      "fix_in_v121": "Push/pop r8 in vid_apply_v121, move all 4 Stage-9 loop counters to callee-saved r8, and permanently add AAPCS r0-r3/r12 poison to DCACHE_CLEAN / DCACHE_CLEAN_INV / HELPER_VA in Unicorn verification."
+    },
+    {
+      "id": "V120-BUG2",
+      "symptom": "Control wheel / dial did not move NOVA menu and leaked through to old Panasonic menu and ISO.",
+      "root_cause": "In 03_program.bin 0x0426FB94 (called from 0x0426FEEE for dial #0 [r5+0x2C]), G95 maps the rear control wheel / main dial to Bank-0 bits 26/27 (0x04000000 CW / 0x08000000 CCW) inside KEY_STATE+0x00..0x0C, NOT Bank-1 (KEY_STATE+0x10). v12.0 only polled Bank-1 0x55/0xAA and MUTE_MASK=0x45F did not include 0x0C000000.",
+      "fix_in_v121": "Extend MUTE_MASK to 0x0C00045F (clears 0x0C000000 in all 4 Bank-0 words) and poll BOTH Bank-0 (0x04000000/0x08000000) AND Bank-1 (0x55/0xAA) in key_stub_v121 io_run."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_sender_hook_halfpress_freeze",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "bad_sha256": "1938c2d8eb4ad1fb2c3250ebe8b96c68eada076fffe1b95c312cb876cd52854d",
+    "safe_action": "remove the card / boot with no G95LDR.BIN; flash untouched"
+  },
+  "symptom": {
+    "test": "battery pull, boot, Playback load, Playback showed a previous colour photo, half-press shutter",
+    "observed": "half-press froze the camera",
+    "recovery": "battery pull 5-10 s; program hooks are RAM only"
+  },
+  "root_cause": {
+    "summary": "The sender stub hooked 0x840F0CB2/0x84171204, the state-sender call sites inside the key scan, to clear MENU=0x10 and advance ML_CUR before 0x0426FA7A sends the event. Half-press also runs this sender path. Even the minimal two-word read/modify/write plus a BL to the original sender is unsafe in this context: it perturbs the key-scan state machine/stack and froze the camera.",
+    "why_the_minimal_version_was_expected_to_be_safe": "The earlier freeze at these sites used a 0x54 B copy + ring, so the heavy work was blamed. This run shows the site itself is unsafe, not just the copy.",
+    "additional_hazard": "0x10 may not be unique to MENU; a half-press or another state change can set the same bit, so clearing it in the key-scan state can corrupt a critical physical-input flag.",
+    "confidence": "high for 'do not modify ks at the sender sites'; the exact fault (stack/critical section/bit overlap) is not observable without the crashed camera"
+  },
+  "fix": {
+    "action": [
+      "remove the sender hooks immediately; do not patch 0x840F0CB2/0x84171204",
+      "revert the card to a no-op plugin or boot with no card",
+      "keep only the key-scan call-site hook 0x83F78EF6 as a read-only detector (call original first, no ks writes)"
+    ],
+    "regression": [
+      "no build may hook the sender sites or write ks[0]/ks[1] in the key-scan context",
+      "half-press must be part of the first test after any key path change",
+      "a no-op plugin must boot and half-press safely before any control-layer feature"
+    ],
+    "verification": "pending safe rebuild + half-press test"
+  },
+  "prevention": [
+    "Treat the key scan and its sender as read-only; never modify ks in that context.",
+    "On G95 the key event is sent inside 0x04270C02; suppressing the stock menu must happen at the UI consumer, not inside the key scan.",
+    "Use a no-op/safe card first after every freeze; do not reinsert the failing plugin."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "kind": "incident",
+  "image_sha256": "43a7ef68547b9c82720224532277041c9891a279b77529394fff67e2848b7d4a",
+  "image": "archive/snapshots/2026-12-14_43a7ef68_menu_text_lut_dpad/G95LDR.BIN",
+  "test_sequence": "battery pull 10 s; boot; Playback; AF/AE; Down/Up/Left; random Up/Down/MENU",
+  "symptom": [
+    "Up and Down did move the menu highlight (navigation itself works).",
+    "Pressing Left popped the stock 'send image via Wi-Fi?' prompt and our menu disappeared.",
+    "The first Down after opening was smooth; Up stalled for several seconds.",
+    "After switching to VELVIA 50, further Up/Down changes were slow; after randomly pressing Up/Down/MENU it became smooth again.",
+    "The user also noted there is no live view while in playback (expected; the menu is a settings surface)."
+  ],
+  "evidence": {
+    "key_bits_map": "research/map/g95-key-bits.md section 'direction keys / SET (2026-12-12)': in playback the d-pad reaches the stock playback UI (an earlier run saw the Wi-Fi upload prompt), so the menu must consume those keys at the UI/event layer",
+    "consumer": "link 0x042D114E prologue 0x41F0E92D copies 0x54 B of key state, packs r1 = word1 | (word0 << 16) at 0x042D11B0..0x042D11C4, r0 = 0x100",
+    "site": "link 0x042D11C8 word 0xFACBF061 = bl 0x04332762 (shared-event ring writer), continuation 0x042D11CC",
+    "writer": "link 0x04332762 prologue 0x4C61B5F0 (push {r4,r5,r6,r7,lr})",
+    "why_lag": "the stock UI also acts on the same direction keys (soft-button ring / image redraw), so our drawing on the frozen surface waits for the camera to finish; MENU reset the stock UI state, which is why it became smooth again"
+  },
+  "root_cause": "The plugin only reads ks. The stock playback UI receives the same key events through the shared-event ring (0x100 published from 0x042D114E), so Left/Up/Down trigger stock actions (Wi-Fi prompt, redraw) while our menu acts on them too.",
+  "fix": "New build 2f093629: hook 0x841511C8 (BL to the ring writer) and clear word0/1 bits 0x2F (left/right/up/down/SET) from r1 while the menu is open, plus a one-shot latch for the closing press. ks is never written. Sync covers the patched page. Left can then be used as back/close.",
+  "regression": [
+    "g95-tools/g95_menu_text_lut_drop_audit.py: only installer/sync/stub/trampoline/header CRC may differ from the hardware-run 43a7ef68; trampoline has exactly one external call (the writer) and no ks literal",
+    "g95-tools/g95_menu_text_lut_drop_sim.py: drop only when menu open or latch; AF/AE/DISP/MENU pass; latch set on close and cleared on release; ks untouched",
+    "g95-tools/g95_menu_text_lut_drop_preflight.py: site word 0xFACBF061, BL target 0x04332762, continuation, packing code and writer prologue re-read from the real firmware"
+  ],
+  "prevention": "Before any menu/d-pad hardware step, check whether the stock UI consumes the same keys in that mode. If it does, the new keys must be consumed at the UI/event layer (never by writing ks) and the preflight must name the consumption site and mask.",
+  "safety": {
+    "flash_touched": false,
+    "freeze": false,
+    "ks_writes": "none",
+    "recovery": "power cycle only"
+  }
+}

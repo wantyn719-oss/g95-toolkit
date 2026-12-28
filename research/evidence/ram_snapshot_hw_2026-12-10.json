@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "kind": "hardware_read_only_diagnostic",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/ram_snapshot/G95LDR.BIN",
+    "sha256": "ed9900b6ddb9d6d18f112c43d400f9467faec27556447c5231a6a4fd414d319a",
+    "mode": "simple trigger on 0x6D101; 3 regions; 4 files"
+  },
+  "files": {
+    "G95RAM0.BIN": 5439552,
+    "G95RAM1.BIN": 5439552,
+    "G95RAM2.BIN": 5439552,
+    "G95RAM3.BIN": 5439552
+  },
+  "regions": [
+    ["0x04970000", "0x00100000"],
+    ["0x05E00000", "0x00400000"],
+    ["0x06C00000", "0x00030000"]
+  ],
+  "diffs": {
+    "0_vs_1": {"changed_bytes": 3551, "ranges": 1403},
+    "1_vs_2_DISP": {"changed_bytes": 2778, "ranges": 971},
+    "2_vs_3_AF_AE_LOCK": {"changed_bytes": 251183, "ranges": 50991},
+    "ui_region_0x05E00000_0x05F00000": {
+      "1_vs_2": {"changed_bytes": 564, "ranges": 288},
+      "2_vs_3": {"changed_bytes": 3470, "ranges": 1014}
+    }
+  },
+  "candidate_state_addresses": [
+    "0x05EBB9B6 (01->04 then 04->01)",
+    "0x05EBB9BE",
+    "0x05EBB9E6",
+    "0x05EBF9EC (01->00 then 00->01)",
+    "0x05EBFA90/94",
+    "0x05EC3918 (00->02 on DISP; UI/display state struct, not key scan)"
+  ],
+  "event_correlation": {
+    "0x6D101": "appears on Playback presses, not on DISP or AF/AE LOCK",
+    "use": "selected as the Playback toggle trigger for g95_lut_toggle"
+  },
+  "conclusion": {
+    "key_scan_found": false,
+    "key_presses_change_ram": true,
+    "raw_key_code_cell": false,
+    "note": "DISP changed ~2.8 KB, AF/AE LOCK ~251 KB; no single obvious key-code word. The event log was the usable signal."
+  },
+  "next": "Playback toggle plugin (cda6dfca) built and hardware-confirmed A/B/C."
+}

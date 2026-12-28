@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-28",
+  "type": "hardware_user_report",
+  "what": "G95 插件加载状态下拍照并实时/自动传送到手机（与 qfpr/gx9-nova 的 Wi-Fi/蓝牙共存保护相关的只读实测）",
+  "source": "用户口头反馈（2026-12-28 会话）；无日志、无照片文件、无哈希",
+  "user_feedback": "我试了一下我们的相机。现在在开启我们插件的情况下，我拍了一张黑白照片，也实时传送到手机上面了；手机上面也是黑白的。那应该是不需要这个蓝牙功能吧？",
+  "setup": {
+    "camera": "Panasonic DC-G95 (MC381) 官方 V1.2 + 底座 68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+    "card_plugin": "NOVA v13.17（按 STATUS/记忆：LDR 22d0f073… + FONT 53d6ffe3… + LUTS 10b1ad1b… + NAMES b1499384…；本次未读卡复核）",
+    "look": "黑白（胶片模拟/LUT 槽，具体槽位未记录）",
+    "wireless": "相机 → 手机实时传送（用户描述“实时传送到手机”）。按松下设计：蓝牙保持连接、Wi-Fi 传文件",
+    "related": "research/map/prior-art-gx9.md §13（qfpr/gx9-nova 的 Wi-Fi/蓝牙共存保护）"
+  },
+  "hardware_results": {
+    "capture_with_plugin_and_wireless_active": "PASS（插件开着、无线连着，拍了一张黑白照片）",
+    "transfer_to_phone": "PASS（照片到达手机）",
+    "look_baked_into_transferred_jpeg": "PASS（手机上也是黑白 → 效果在拍照时写进 JPEG，说明无线活动时拍照 LUT 钩子正常）",
+    "freeze_or_error": "未报告"
+  },
+  "not_covered": [
+    "传送结束后插件菜单与后续拍摄效果是否仍正常（用户未说明）",
+    "蓝牙常开 + 相机休眠后用手机远程唤醒",
+    "插件菜单打开时与手机 App 同时操作；长时间或反复会话",
+    "遥控录像"
+  ],
+  "followup_same_day": {
+    "user_feedback": "我现在尝试用手机软件通过WiFi连接相机，直接拍照后可以发送。……比如说我随便调个什么色彩，调成黑白的，我的JPG格式照片也是黑白的，RAW格式照片也是黑白的，这个是正常的吗？",
+    "hardware_results": {
+      "phone_app_wifi_remote_shoot": "PASS（手机 App 经 Wi-Fi 连相机，直接拍照后可发送）",
+      "plugin_look_applied_while_app_connected": "PASS（调成黑白后 JPG 是黑白）",
+      "raw_appears_bw_too": "用户观察；当时判断为 RW2 内嵌预览图按拍摄时效果生成（与原厂单色风格行为一致）。同日稍后已用用户实拍的 RW2 实测：内嵌预览带效果、感光原始数据仍是完整彩色 —— 见 research/evidence/raw_look_verification_2026-12-28.json"
+    },
+    "rw2_structure_reference": "archive/analysis_tmp/twentyfour_2026-12-11/P1104310.RW2（彩色样本）：23,910,912 B；内嵌 JPEG 两段（缩略图 off 0x1200 34,428 B；预览 off 0xDA00 360,236 B）；原始数据自 416,256 B 起"
+  },
+  "conclusion": "最常用场景（拍照 + 自动传手机）与插件无冲突，不需要为 G95 开发 gx9-nova 式的 Wi-Fi/蓝牙共存保护。其余场景未测，实际用到且出现异常时再查。",
+  "caveat": "单次口头测试，无日志；只能排除“一开无线就撞”的确定性冲突，不能排除间歇性问题。"
+}

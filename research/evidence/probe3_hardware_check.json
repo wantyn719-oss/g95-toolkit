@@ -1,0 +1,22 @@
+{
+  "ts": "2026-12-05 23:27:22",
+  "reads": {
+    "stub_window_first16": "2d e9 0f 40 05 48 06 49 08 60 bd e8 0f 40 df f8",
+    "stub_literal_jump": "0x42a780f",
+    "stub_literal_magic": "0x47393550",
+    "magic_write_target": "0xffff5a95",
+    "hook_bytes": "97 f2 6e f6",
+    "checks": {
+      "stub_loaded_in_ram": true,
+      "stub_ran (magic written)": false,
+      "hook_bl_installed": true,
+      "hook_not_stock": true
+    }
+  },
+  "checks": {
+    "stub_loaded_in_ram": true,
+    "stub_ran (magic written)": false,
+    "hook_bl_installed": true,
+    "hook_not_stock": true
+  }
+}

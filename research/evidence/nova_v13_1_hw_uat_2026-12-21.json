@@ -1,0 +1,20 @@
+{
+  "version": "NOVA v13.1-zh",
+  "date": "2026-12-21",
+  "verdict": "PASS",
+  "plugin_sha256": "482445da96e927270a5367a8d086b0f17889d56193741e365303a92e86854215",
+  "font_sha256": "69a2719abefdb908aa9dc589e71fd2afe410a14e34a2054c1b032ade1d40a046",
+  "font_format": "G95F v2 (variable-length 1B/2B encoding, external widths[], dynamic top-aligned pad slot, NVF2 tail tag)",
+  "state_magic": "N13F",
+  "base_flash_sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+  "snapshot": "archive/snapshots/2026-12-21_482445da_nova_v13_1_zh/",
+  "hardware_results": {
+    "font_v2_load_and_verify": "PASS (no new G95FONT.LOG error; clean load via 0x148 B LOWBUF bounce chunks)",
+    "varlen_1b_2b_zh_rendering": "PASS (254 glyphs: 127 1-byte + 127 2-byte IDs rendered cleanly in Chinese menu)",
+    "about_version": "PASS (NOVA V13.1)",
+    "v13_0_2_regression_spot_check": "PASS (Live ND, 4K 1.12X, DISP LUT preview)",
+    "zero_freeze_or_glitches": "PASS"
+  },
+  "user_feedback": "没有问题，能2个同时推进吗？似乎不会影响",
+  "notes": "Permanent Font v2 architecture baseline on Panasonic DC-G95 (MC381): supports up to 846 unique glyphs inside verified 120 KiB lower pad [0x847A2000, 0x847C0000) and up to 16,511 encodable glyph IDs without embedded NUL. Leaves 85,760 B (~591 new glyphs) free in pad and 25,896 B free in plugin reserve. DATA_OFF has 288 B free (relocate into RESERVE before adding large new string tables)."
+}

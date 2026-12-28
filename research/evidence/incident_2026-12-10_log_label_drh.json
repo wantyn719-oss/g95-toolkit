@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "scope": "offline (full-chain loader + selector simulator)",
+  "symptom": "A:\\G95LOG.TXT started with 'G95SEL1' but the second line was 'DRH:<64 hex>' instead of the documented 'HDR:<64 hex>'.",
+  "evidence": [
+    "full-chain log: G95SEL1 | DRH:4C555430... | ST:A5 | S:007A | RD:0B84",
+    "builder wrote movw r0,#0x5244; movt r0,#0x3A48; str r0,[r4] -> little-endian bytes 44 52 48 3A = 'DRH:'",
+    "g95_lut_selector_sim.py only did lines[1][4:], so it skipped the label and never validated it"
+  ],
+  "root_cause": "The four-byte header label was encoded with the wrong halfword order: the intended 'HDR:' is 48 44 52 3A (word 0x3A524448), i.e. movw #0x4448 / movt #0x3A52. The builder used the 'DRH:' byte order.",
+  "fix": "g95_lut_selector_build.py: movw r0,#0x4448; movt r0,#0x3A52. g95_lut_selector_sim.py now asserts the HDR:/ST:/S:/RD: prefixes; the full-chain sim asserts the exact line.",
+  "regression": [
+    "python g95-tools/g95_lut_selector_sim.py -> LUT SELECTOR V1 SIM PASS",
+    "python g95-tools/g95_lut_selector_audit.py -> LUT SELECTOR STATIC AUDIT PASS",
+    "python g95-tools/g95_lut_selector_loader_sim.py -> FULL CHAIN SIM PASS, log contains HDR: + ST:A5 + S:007A + RD:0B84",
+    "new selector SHA-256 7df4e71a7f1a297e5451f1b5a435bbe738237d7167292151dbcd5d088fdb2191, G95P CRC32 0x931cfac1"
+  ],
+  "prevention": "Any log format used as evidence must be parsed with explicit label assertions, and at least one test must consume the log exactly as the operator/docs will (the plugin-level sim alone was too permissive)."
+}

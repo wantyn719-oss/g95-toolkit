@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:\\g95\\artifacts/plugins/nova_v2\\G95LDR.BIN",
+  "sha256": "2e2b350765a1659c4406f6591d86fecd4f185e0f819a7d3ae0b4a5a5fc0f261c",
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "name": "key_site_orig",
+      "pass": true,
+      "detail": "0x840f0c3e"
+    },
+    {
+      "name": "funnel_orig",
+      "pass": true,
+      "detail": "0x848de420"
+    },
+    {
+      "name": "eglWaitClient_export",
+      "pass": true,
+      "detail": "0x8490f872"
+    },
+    {
+      "name": "lut_live_orig",
+      "pass": true,
+      "detail": "0x8405c506"
+    },
+    {
+      "name": "lut_still_orig",
+      "pass": true,
+      "detail": "0x8405c99e"
+    },
+    {
+      "name": "enc_4k_0",
+      "pass": true,
+      "detail": "0x4503218"
+    },
+    {
+      "name": "enc_4k_1",
+      "pass": true,
+      "detail": "0x450328c"
+    },
+    {
+      "name": "enc_4k_2",
+      "pass": true,
+      "detail": "0x45036a0"
+    },
+    {
+      "name": "enc_4k_3",
+      "pass": true,
+      "detail": "0x45038e4"
+    },
+    {
+      "name": "enc_4k_4",
+      "pass": true,
+      "detail": "0x4505000"
+    },
+    {
+      "name": "enc_4k_5",
+      "pass": true,
+      "detail": "0x4505074"
+    },
+    {
+      "name": "enc_4k_6",
+      "pass": true,
+      "detail": "0x4505488"
+    },
+    {
+      "name": "enc_4k_7",
+      "pass": true,
+      "detail": "0x45056cc"
+    },
+    {
+      "name": "rec_limit_2959_orig",
+      "pass": true,
+      "detail": "0x84c35a8c"
+    },
+    {
+      "name": "ram_within_window",
+      "pass": true,
+      "detail": "0x847e76f0"
+    },
+    {
+      "name": "state_below_guard",
+      "pass": true,
+      "detail": "0x847c0db0"
+    }
+  ]
+}

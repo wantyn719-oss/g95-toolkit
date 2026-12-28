@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-19",
+  "plugin": "C:\\g95\\artifacts/plugins/nova_v10_0_zh_r12\\G95LDR.BIN",
+  "sha256": "7b52a593a9631a589fb2b74822da92e0c7884145afab6ec693b1de7420a2629b",
+  "font": "C:\\g95\\artifacts/plugins/nova_v10_0_zh_r12\\G95FONT.BIN",
+  "font_sha256": "d8c0fe907b15f60c4d5196e3ce04eeaa1cc659ad2760b16f7f6d8f42268732fc",
+  "passed": 58,
+  "total": 58,
+  "hardware_test_status": "pending (offline gates + WYSIWYG only; not yet written to SD / not yet tested on camera)",
+  "checks": [
+    {
+      "name": "plugin_sha256",
+      "pass": true,
+      "detail": "7b52a593a9631a589fb2b74822da92e0c7884145afab6ec693b1de7420a2629b"
+    },
+    {
+      "name": "plugin_size_le_128k",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "g95p_header_crc32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "r12_font_file_sha256",
+      "pass": true,
+      "detail": "d8c0fe907b15f60c4d5196e3ce04eeaa1cc659ad2760b16f7f6d8f42268732fc"
+    },
+    {
+      "name": "r12_font_file_format",
+      "pass": true,
+      "detail": "36752 B, payload 36720 B, crc32 bc410458"
+    },
+    {
+      "name": "r12_font_slot_below_bridge",
+      "pass": true,
+      "detail": "slot 0x847b7000..0x847c0000, pad from 0x847a2000"
+    },
+    {
+      "name": "r12_pad_is_0xFF_in_image",
+      "pass": true,
+      "detail": "0x1e000 B"
+    },
+    {
+      "name": "r12_pad_is_0xFF_in_real_camera_ram_dump",
+      "pass": true,
+      "detail": "0x4e000 B from file 0x922000"
+    },
+    {
+      "name": "r12_font_read_call_order_in_binary",
+      "pass": true,
+      "detail": "0x841ff534 -> 0x84168268 -> 0x84168490 -> 0x84168490 -> 0x8416839e -> 0x8416839e -> 0x8416839e -> 0x847d0420"
+    },
+    {
+      "name": "r12_font_fsread_buffers_are_LOWBUF",
+      "pass": true,
+      "detail": "FS_READ r1 values: 0x639a140, 0x639a140"
+    },
+    {
+      "name": "r12_font_chunk_copy_loop_in_binary",
+      "pass": true,
+      "detail": "ldrb x2, strb x1"
+    },
+    {
+      "name": "r12_lut_read_relocated_in_binary",
+      "pass": true,
+      "detail": "bl -> 0x841ff534 0x84168268 0x84168490 0x84168490 0x8416839e 0x8416839e; r1 -> 0x639a140, 0x639a140"
+    },
+    {
+      "name": "r12_installer_calls_new_lut_read",
+      "pass": true,
+      "detail": "0x847d0020"
+    },
+    {
+      "name": "r12_unhook_entry_in_binary",
+      "pass": true,
+      "detail": "15 pairs, 7 stores, blx ['r12']"
+    },
+    {
+      "name": "blx_register_targets_are_thumb",
+      "pass": true,
+      "detail": "36 indirect calls checked, ARM targets 0x8434aee8,0x8434affc,0x847d0628"
+    },
+    {
+      "name": "blx_rule_negative_control",
+      "pass": true,
+      "detail": "unhook=Thumb, helper/dcache=ARM"
+    },
+    {
+      "name": "r12_pad_unreferenced_by_firmware",
+      "pass": true,
+      "detail": "  TOTAL {'movt': 0, 'sentinel': 0, 'pointer': 0, 'own': 5, 'pad_data': 0, 'noise': 121}"
+    },
+    {
+      "name": "r12_state_magic_bumped",
+      "pass": true,
+      "detail": "0x4e564137"
+    },
+    {
+      "name": "r12_font_not_in_image",
+      "pass": true,
+      "detail": "reserve 34848 B zero"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 4 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint_build_chain",
+      "pass": true,
+      "detail": "TAG LINT PASS (167 file(s), 0 finding(s))"
+    },
+    {
+      "name": "KEY_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xf851f7ff"
+    },
+    {
+      "name": "LIVE_HOOK orig (03_program)",
+      "pass": true,
+      "detail": "0xfb37f7ff"
+    },
+    {
+      "name": "STILL_HOOK orig (03_program)",
+      "pass": true,
+      "detail": "0xb8ebf7ff"
+    },
+    {
+      "name": "VIS_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xfea8f15a"
+    },
+    {
+      "name": "TOUCH_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xffadf2cb"
+    },
+    {
+      "name": "SSCAN_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xff89f7ff"
+    },
+    {
+      "name": "SSCAN_SITE BL->0x04216ECE",
+      "pass": true,
+      "detail": "0x4216ece"
+    },
+    {
+      "name": "FUNNEL_SITE orig (05_postboot1)",
+      "pass": true,
+      "detail": "0x3a14b570"
+    },
+    {
+      "name": "REC_LIMIT_SITE orig (06_postboot2)",
+      "pass": true,
+      "detail": "0xd301"
+    },
+    {
+      "name": "r9_KEY_MAILBOX_VA_constant",
+      "pass": true,
+      "detail": "mailbox=0x3ea9000 mirror=0x3ea9210"
+    },
+    {
+      "name": "r9_FCE4_literal_0x03EA9000",
+      "pass": true,
+      "detail": "0x3ea9000"
+    },
+    {
+      "name": "r9_FCE4_str_0x208",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "r9_FCE4_str_0x210",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "r9_FCE4_str_0x20c",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "M60 row tag/w1/stock",
+      "pass": true,
+      "detail": "w1=1 br=28000000 e0=0x44 e1=0x45"
+    },
+    {
+      "name": "native_row_50M",
+      "pass": true,
+      "detail": "tag=b'AA\\x00\\x00' br=50000000 w7=0 e0=0x40 e1=0x41"
+    },
+    {
+      "name": "native_row_100M",
+      "pass": true,
+      "detail": "tag=b'AG\\x00\\x00' br=100000000 w7=0 e0=0x3e e1=0x3f"
+    },
+    {
+      "name": "native_row_200M",
+      "pass": true,
+      "detail": "tag=b'AM\\x00\\x00' br=200000000 w7=1 e0=0x3c e1=0x3d"
+    },
+    {
+      "name": "M60_PROFILES_match_builder",
+      "pass": true,
+      "detail": "((28000000, 0, 68, 69), (50000000, 0, 64, 65), (100000000, 0, 62, 63), (200000000, 1, 60, 61))"
+    },
+    {
+      "name": "ACRE_TSK_prologue",
+      "pass": true,
+      "detail": "0xe92d"
+    },
+    {
+      "name": "DLY_TSK_prologue",
+      "pass": true,
+      "detail": "0xe92d"
+    },
+    {
+      "name": "state_bytes_unique",
+      "pass": true,
+      "detail": "{'S_FHD_MODE_B': 204, 'S_SSCAN_IDX_B': 205, 'S_PEEK_B': 206, 'S_LUT_TAB_B': 207, 'S_PK_ORIG_ON': 208, 'S_PK_ORIG_FILM': 212, 'S_PK_ORIG_STR': 216, 'S_PK_ORIG_L2': 220, 'S_PK_MB_SAVE': 224, 'S_OVL_REC_B': 235, 'S_VID_MODE_B': 236, 'S_NIGHT_LVL_B': 237, 'S_AE_MINSS_B': 238, 'S_AE_ISO_B': 239}"
+    },
+    {
+      "name": "state_bytes_in_range",
+      "pass": true,
+      "detail": "STATE_BYTES=256"
+    },
+    {
+      "name": "png_wysiwyg_v100_video_fhd.png",
+      "pass": true,
+      "detail": "16969"
+    },
+    {
+      "name": "png_wysiwyg_v100_video_sscan.png",
+      "pass": true,
+      "detail": "17564"
+    },
+    {
+      "name": "png_wysiwyg_v100_exp_mec.png",
+      "pass": true,
+      "detail": "17097"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_lut.png",
+      "pass": true,
+      "detail": "54128"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_page2row4.png",
+      "pass": true,
+      "detail": "54278"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_page5.png",
+      "pass": true,
+      "detail": "54085"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_page1.png",
+      "pass": true,
+      "detail": "54168"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_dual.png",
+      "pass": true,
+      "detail": "54920"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_dual_off.png",
+      "pass": true,
+      "detail": "54557"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_stock.png",
+      "pass": true,
+      "detail": "53363"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_page1_initial.png",
+      "pass": true,
+      "detail": "54168"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_home.png",
+      "pass": true,
+      "detail": "54389"
+    },
+    {
+      "name": "png_wysiwyg_v100_p1_row4_stack_off.png",
+      "pass": true,
+      "detail": "17625"
+    },
+    {
+      "name": "verify_r12_all_gates",
+      "pass": true,
+      "detail": "=== ALL SHIFT-LEFT GATES PASS FOR G95 NOVA v10.0 r12 ==="
+    }
+  ]
+}

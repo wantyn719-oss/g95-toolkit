@@ -1,0 +1,90 @@
+{
+  "version": "NOVA v13.4-zh",
+  "date": "2026-12-21",
+  "sha256": "73f09015f5858c606acb4a978de104170ac8f8e95638163bab26febb7947f3a2",
+  "font_sha256": "ebc3c6e6b6054c7f6a5ce5900c417ffd7a655a4c861fd3cf8352f50b465801d2",
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": "self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 1 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": "crc=05b2064e"
+    },
+    {
+      "name": "font_v2_hdr_crc32",
+      "pass": true,
+      "detail": "295/846 glyphs, crc=4b28348f"
+    },
+    {
+      "name": "ps_fam_rom_exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ps_desc_rom_exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ps_fam_edit_count_5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "film_tab_scaled_37",
+      "pass": true,
+      "detail": "max_sum_y=29568"
+    },
+    {
+      "name": "gyro_buf_guards",
+      "pass": true,
+      "detail": "lo=256 B, hi=3840 B, min_ticks=100"
+    },
+    {
+      "name": "gyro_bss_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dbg_bss_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ps_cbuf_zeroed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": "free=6456 B"
+    },
+    {
+      "name": "gyro_dbg_paths_nul",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "max_card_px",
+      "pass": true,
+      "detail": "219/240 (hv0_1='加FHD 24-60p AAC')"
+    }
+  ]
+}

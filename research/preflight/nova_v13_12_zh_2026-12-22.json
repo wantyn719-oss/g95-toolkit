@@ -1,0 +1,54 @@
+{
+  "version": "NOVA v13.12-zh",
+  "sha256": "a3b0e386aecf23b75c4f6d34192067152e3ab7c17c263f4bfa5c3d4965c2c531",
+  "font_sha256": "7f706a1be4931d4fe0f59e0551dd3d06e012f98fdf9fa1e7f8c49c543eab74fe",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "font_guard",
+      "pass": true,
+      "detail": "4032 B"
+    },
+    {
+      "name": "dirty_set_banned",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": "free=3936 B"
+    },
+    {
+      "name": "rec_no_overlap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ft_worst_px",
+      "pass": true,
+      "detail": "192/240 px"
+    }
+  ]
+}

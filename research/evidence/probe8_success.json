@@ -1,0 +1,39 @@
+{
+  "ts": "2026-12-06 23:45:33",
+  "title": "PROBE8 HARDWARE SUCCESS - hook site + runtime address model both confirmed",
+  "result": "SUCCESS",
+  "image": {
+    "path": "archive/probes/probe8/G95__V13.bin",
+    "bytes": 103067136,
+    "sha256": "167cc5373bc4404d8f58f1a29e6bb9085a4336f0e4f2c0c956f5cb63b3757bfd"
+  },
+  "live_readback_2026-12-06": {
+    "control_point": "0x2BFE (camera alive)",
+    "hook_site_0x83F79060": "46 f0 ce df  (probe8 bl 0x04940000, in place)",
+    "stub_first16_0x847C0000": "2d e9 0f 40 05 48 06 49 08 60 bd e8 0f 40 df f8",
+    "stub_tail_jump": "0x840F0C03  (runtime addr of 0x04270C02 | 1)",
+    "stub_magic_literal": "0x47393550",
+    "stub_dest_literal": "0x847C0100  (runtime addr)",
+    "MAGIC_SLOT_0x847C0100": "0x47393550  <== STUB EXECUTED"
+  },
+  "what_is_now_proven": [
+    "Hook site 0x040F9060 (RTOS message loop, message 0xE001 -> key scan 0x04270C02) FIRES on a real camera.",
+    "The address model is settled: runtime = linked + 0x7FE80000. Evidence: 1,144 runtime pointers inside the program image itself all follow it, and three service-window offsets matched the static program byte-for-byte.",
+    "A stub placed at program offset 0x940000 (= runtime 0x847C0000) is reached, executes, writes to a runtime address, and tail-jumps back to the original callee with r0-r3/LR/SP preserved.",
+    "The camera stays fully functional: boots normally, takes pictures, no black screen (probe7's failure was purely the wrong address space)."
+  ],
+  "why_probe7_failed": "probe7's stub jumped to the LINKED address 0x04940000, which at runtime is a data table (11 14 17 1a ...). The CPU executed garbage -> shutter black screen + failed capture. The magic slot stayed 0xFFFFFFFF because the stub never ran. Fixed in probe8 by using runtime addresses, exactly as the firmware's own pointers do.",
+  "side_note_battery_warning": "The user saw 'cannot use this battery' on all three packs. It predates our work (camera sat unused for months) and disappeared after swapping packs. NOT caused by probe8 - confirmed by the user, who recalled the same warning on stock firmware.",
+  "remaining_obstacle_for_a_real_loader": {
+    "problem": "A real loader must read a file from SD, copy it to RAM, flush caches, and jump. The G95 program image contains ZERO CP15 instructions and ZERO dsb/isb/dmb, so a stub running in program context cannot do cache maintenance itself.",
+    "nova_reference": "NOVA (GX80) uses DCCMVAU to PoU + ICIALLUIS/BPIALLIS broadcast to all 4 cores + dsb/isb, and notes the firmware's own icache flush only covers the calling core. Its loader is separately compiled ARM code with CP15 privilege.",
+    "options": [
+      "find a firmware-provided cache-flush function in the G95 image (GX80 has 0x43413C dcache_clean / 0x434250 icache_invalidate_all; G95 likely has equivalents)",
+      "use an svc syscall to ask the kernel to flush",
+      "avoid the problem: patch existing instructions instead of introducing new code"
+    ],
+    "next_step": "offline search for G95's cache-flush entry points (function pointer tables, ARM-mode helpers in postboot components)"
+  },
+  "rollback": "official firmware/official/MC381.upd + playback key (valid signature, no unlock injection needed) - hardware-proven today",
+  "camera_state": "probe8 flashed, boots normally, takes pictures. Fully reversible."
+}

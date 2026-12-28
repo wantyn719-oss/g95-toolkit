@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "kind": "hardware_evidence",
+  "image_sha256": "8d7e3d537ac275d858ddf3118631b1fa9a3a1518c1a792ee778aa31c589d5867",
+  "what_was_tested": "GX9 MUTEKEY=2 upstream selective key filter at 0x04270C3E (bl 0x0426FCE4)",
+  "operator_observations": [
+    "Right did nothing (did NOT switch photos -> upstream key muting WORKED!).",
+    "1st Left did nothing visually (did NOT switch photos -> upstream key muting WORKED!); 2nd Left made the menu disappear.",
+    "Up/Down still felt sluggish/laggy.",
+    "After menu disappeared, pressing Down popped up stock Wi-Fi (normal stock playback resume).",
+    "Turning power switch OFF while menu open left the menu stuck across power toggle until battery pull."
+  ],
+  "root_cause": {
+    "key_muting": "SUCCESS: upstream MUTEKEY=2 at 0x04270C3E cleanly hid all d-pad presses from stock playback UI.",
+    "lag_and_double_left": "Because playback UI no longer saw any d-pad keys, playback UI stopped calling swap (0x848DE420). Our old display code only drew inside swap, so Up/Down waited for an idle swap and 1st Left closed S_FLAGS without erasing the painted box from bufA/bufB.",
+    "power_off_stuck": "swap suppression stayed active across power-switch change because [ks+0x30] was not monitored."
+  },
+  "fix": "g95_menu_lut_mute3_build.py (sha256 2e2a6bf1...): call redraw_now() directly on Open/Up/Down and erase_now() (0x00000000 transparent) directly on Close (Left/AF-AE/MENU/Playback) + DCACHE_CLEAN; monitor [ks+0x30] hardware switch word to auto-close+erase on power switch OFF."
+}

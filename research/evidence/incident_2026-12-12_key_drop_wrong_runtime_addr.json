@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "kind": "incident_key_drop_wrong_runtime_address",
+  "plugin": {
+    "path": "archive/experiments/key_drop/G95LDR.BIN",
+    "bad_sha256": "55fbcc6501d633abb1712893d7b5b12be60e8fd6a67431ba42dcdb7526b8717a",
+    "fixed_sha256": "68a67a1c7eada391a9eacb4f2a92f10fd7762eff73011101d25786a9bbe2f1fe",
+    "purpose": "drop Playback at the UI key-event ring call site 0x042D11C8"
+  },
+  "symptom": {
+    "test": "battery pull 10 s; boot; Playback load; half-press to live view; press Playback once",
+    "observed": "the camera still entered playback; the drop had no effect",
+    "log": "A:\\G95DROP.BIN 128 B SHA 1da9e4adc2b030075b2665ebc969e71454980615d10e3c3ec027e8b215f164f5",
+    "log_fields": {
+      "site_word": "0xF8BDD127",
+      "expected_site_word": "0xFACBF061",
+      "install_status": 0
+    }
+  },
+  "root_cause": {
+    "summary": "The builder used 0x842D11C8 as the runtime of program link 0x042D11C8. The correct runtime is 0x841511C8 (link + 0x7FE80000). The installer read 0x842D11C8, found a different word 0xF8BDD127, and skipped the patch; the drop hook was never installed. The user's observation therefore did not test the ring-drop hypothesis.",
+    "address_model": "program link 0x04000000 + offset; runtime = link + 0x7FE80000 (0x83E80000 base). 0x042D11C8 -> 0x841511C8. The +0x80000000 rule applies to program common/BL targets, not program-internal addresses.",
+    "evidence": "g95_addr.program_link_to_runtime(0x042D11C8) == 0x841511C8; the drop log site word is not the original 0xFACBF061 and install_status is 0"
+  },
+  "fix": {
+    "build_change": "RING_SITE = A.program_link_to_runtime(0x042D11C8); RING_TARGET = A.program_link_to_runtime(0x04332762)",
+    "new_values": {
+      "ring_site": "0x841511C8",
+      "ring_target": "0x841B2762"
+    },
+    "verification": "g95-tools/g95_key_drop_audit.py PASS; g95-tools/g95_key_drop_sim.py PASS"
+  },
+  "regression": [
+    "every program-internal hook address must come from g95_addr.program_link_to_runtime",
+    "the audit must assert the runtime site value, not only the link-side file bytes",
+    "never hand-add 0x80000000 to a program-internal link address",
+    "no hardware test until the site word logged by the installer matches the expected original"
+  ],
+  "prevention": [
+    "re-read the address model before every new hook",
+    "the first hardware test after a hook change must log the site word/install status; an install_status=0 invalidates the test",
+    "do not ask the user to press keys until the static path, site word and sim all pass"
+  ],
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "card_restored_to": "no-op 1e84ff29"
+  }
+}

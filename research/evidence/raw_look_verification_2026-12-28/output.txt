@@ -1,0 +1,78 @@
+{
+  "rw2": {
+    "file": "P1104710.RW2",
+    "sha256": "d2cfd7b8168ea5e8dd1d8008b1971c3167541cf6b9a68dff36b905eafe6a81cb",
+    "size": 24019968,
+    "embedded_jpegs": [
+      {
+        "offset": "0xDA00",
+        "length": 469013,
+        "size": [
+          1920,
+          1440
+        ],
+        "mean_rgb": [
+          27.2,
+          102.7,
+          141.5
+        ]
+      }
+    ]
+  },
+  "jpg": {
+    "file": "P1104710.JPG",
+    "sha256": "3eefd1dedc94ad8b050dce86184f09a93e3a8db25895d079a426f0108125f9c5",
+    "size": [
+      5184,
+      3888
+    ],
+    "mean_rgb": [
+      27.0,
+      102.7,
+      141.2
+    ]
+  },
+  "raw": {
+    "raw_image": [
+      3904,
+      5264
+    ],
+    "cfa_pattern_rows": [
+      "BG",
+      "GR"
+    ],
+    "black_level": [
+      145.0,
+      145.0,
+      145.0,
+      145.0
+    ],
+    "cfa_means_dn_minus_black": {
+      "R": 132.3,
+      "G": 284.0,
+      "B": 127.7
+    },
+    "r_over_b": 1.036,
+    "block16_r_minus_b": {
+      "blocks": 79134,
+      "std_dn": 51.5,
+      "p05_dn": -41.4,
+      "p95_dn": 73.0,
+      "blocks_redder_than_+20dn": 20136,
+      "blocks_bluer_than_-20dn": 18127
+    }
+  },
+  "demosaic_daylight_wb": {
+    "size": [
+      5200,
+      3904
+    ],
+    "mean_rgb_16bit": [
+      14369,
+      13481,
+      9504
+    ],
+    "png": "C:\\Users\\<user>\\AppData\\Local\\Temp\\g95_raw_2026-12-28\\check_raw_daylight_wb.png",
+    "png_sha256": "a1be7c37a14945b0fa6639f9f63c21757241e49465c3d9a076bde842a3e41354"
+  }
+}

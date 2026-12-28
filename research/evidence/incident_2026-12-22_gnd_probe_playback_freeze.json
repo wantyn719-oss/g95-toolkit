@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-22",
+  "image_sha256": "caedf836f1e2e7e7d0957efa1b3d41ae4c0f2bd135a194617816544faafe3a94",
+  "plugin": "archive/experiments/gnd_probe/G95LDR.BIN (GND read-only probe, 1536 B)",
+  "symptom": "With the probe plugin on the card, pressing Playback froze the camera; user had to pull the battery and reboot.",
+  "evidence": [
+    "Loader header/CRC checks were verified offline against the loader payload source (magic/ver/hdrlen/size/entry/load/f2/CRC) - all pass, so the freeze is NOT a validation rejection.",
+    "The freeze happens after the loader jumps to the plugin entry, i.e. the installer started executing.",
+    "Installer steps: ring init -> read postboot2 VA 0x04E7B414 (expects 0xE5940068) -> patch -> hook program 0x842DAF82 -> dcache/icache flush -> immediate FS dump to A:\\GNDPROBE.BIN.",
+    "No GNDPROBE.BIN was produced in earlier runs (before the immediate-dump change), so the failure is likely before/at the first cross-component access or the FS dump."
+  ],
+  "root_cause": "Not yet proven offline. Primary suspects: (a) reading/writing postboot2 VA 0x04E7B414 from the loader/UI task faults in that context (different task/MMU view or non-readable mapping); (b) the immediate FS write inside the loader path blocks or faults. Both are cross-component/context assumptions that were never validated offline.",
+  "fix": "Stopped all postboot2 hardware probing. Restored NOVA v13.9 from firmware/dumps/card_backups/card_backup_2026-12-22 (G95LDR.BIN d10c8f2d..., G95FONT.BIN 3dc53104...) and verified read-back.",
+  "regression": "New rule: a plugin may only touch another component's RAM after an offline simulation proves the access is valid in the loader task context; no cross-component writes in the load path without that proof.",
+  "prevention": "Before any future hardware probe: (1) simulate the real loader payload end-to-end with fault-modelled memory (unmapped page raises, not silently returns 0); (2) never combine 'load-time patch' and 'load-time FS write' in one plugin; (3) flash stays untouched; recovery backup is mandatory (this incident had one)."
+}

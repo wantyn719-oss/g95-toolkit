@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_result_playback_menu_afae_cycling",
+  "plugin": {
+    "path": "archive/experiments/menu_playback/G95LDR.BIN",
+    "sha256": "b748ec5b66c4cbc36f0fb05e632407274c6ed91c03f078dd8bc1b7393b1a968d",
+    "size": 1920,
+    "audit": "g95-tools/g95_menu_playback_audit.py PASS",
+    "lint": "g95-tools/g95_addr_lint.py PASS",
+    "sim": "g95-tools/g95_menu_playback_sim.py PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once (load); AF/AE once (open); AF/AE twice (sel 1,2); Playback (exit/close); Playback again (reload, final log); power off; card to PC",
+    "duration": "one boot, playback only; no photo taken; no shooting setting changed"
+  },
+  "log": {
+    "path": "A:\\G95MENU.BIN",
+    "size": 128,
+    "sha256": "fc2bf72c5c420eb28e5afed0cb8b75bc9f5ff916030c746c5bb93db2097b7cbe",
+    "fields": {
+      "magic": "MENU",
+      "open_count": 1,
+      "close_count": 1,
+      "sel": 2,
+      "steps": 2,
+      "flags": 2,
+      "scans": 2548,
+      "hits": 2548,
+      "key_site_word": "0xDB03F057 (our BL; install_status=0)",
+      "prev_af": 0,
+      "prev_play": 0
+    }
+  },
+  "findings": {
+    "afae_open": "first AF/AE press in playback opened the menu exactly once (open=1)",
+    "afae_cycle": "two further AF/AE presses advanced the selection to 2 (steps=2), no duplicate edges",
+    "playback_close": "Playback exit closed the menu (close=1) and the menu-open bit is 0 in the final state",
+    "reload_preserved": "the reload wrote the final state to the log; flags bit1=2 (playback mode) and bit0=0 (menu closed)",
+    "key_scan_hook": "site word 0xDB03F057 is our BL; install=0 because the hook was already installed on reload",
+    "no_ks_writes": "the stub only reads ks; hardware stayed responsive"
+  },
+  "conclusion": {
+    "b4a_state_machine": "PASS on hardware",
+    "interaction": "Playback enters the menu environment; AF/AE opens and cycles the selection; Playback exit closes it",
+    "dial": "not used; static negative research/evidence/dial_ks_offset_negative_2026-12-12.json"
+  },
+  "next": {
+    "b4b": "draw a 3-line placeholder menu + selected item on the OSD/GFX plane; static model + sim before hardware",
+    "unchanged": "no flash write; no LUT hook in this plugin"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "shooting_settings_changed": false,
+    "ks_writes": "none"
+  }
+}

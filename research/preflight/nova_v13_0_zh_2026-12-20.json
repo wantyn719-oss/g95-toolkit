@@ -1,0 +1,148 @@
+{
+  "version": "NOVA v13.0-zh",
+  "date": "2026-12-20",
+  "plugin_sha256": "b5c242d58c282424f4646f646fc8b9aac4501385f96fdf8b984e3e232679ed32",
+  "font_sha256": "1458a71e718f458d7a094f9a59719b41024baeae95b38b7d6a34caaefb39c878",
+  "state_magic": "N130",
+  "mute_mask": "0x0c00045f",
+  "total_checks": 27,
+  "passed": 27,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "g95_addr_self_test",
+      "pass": true,
+      "detail": "g95_addr self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 2 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_crc32",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "font_crc32",
+      "pass": true,
+      "detail": "36752 B"
+    },
+    {
+      "name": "mute_mask_bank0",
+      "pass": true,
+      "detail": "0xc00045f"
+    },
+    {
+      "name": "anchor_KEY_ORIG",
+      "pass": true,
+      "detail": "0xf851f7ff"
+    },
+    {
+      "name": "anchor_FW4K_ORIG0",
+      "pass": true,
+      "detail": "0x0220f241"
+    },
+    {
+      "name": "anchor_FW4K_ORIG1",
+      "pass": true,
+      "detail": "0x1112f640"
+    },
+    {
+      "name": "anchor_NAT_VIS1",
+      "pass": true,
+      "detail": "0xfd9df01d"
+    },
+    {
+      "name": "anchor_NAT_VIS2",
+      "pass": true,
+      "detail": "0xf9d6f01d"
+    },
+    {
+      "name": "anchor_NAT_QV_CMP",
+      "pass": true,
+      "detail": "0xd0632802"
+    },
+    {
+      "name": "anchor_NAT_WL_NTSC",
+      "pass": true,
+      "detail": "0x045a3bd4"
+    },
+    {
+      "name": "anchor_NAT_WL_PAL",
+      "pass": true,
+      "detail": "0x045a3bfe"
+    },
+    {
+      "name": "anchor_TBL21_4K25",
+      "pass": true,
+      "detail": "0x00000024"
+    },
+    {
+      "name": "anchor_TBL1_4K25",
+      "pass": true,
+      "detail": "0x00000024"
+    },
+    {
+      "name": "anchor_TBL21_4K24",
+      "pass": true,
+      "detail": "0x00000025"
+    },
+    {
+      "name": "anchor_TBL1_4K24",
+      "pass": true,
+      "detail": "0x00000025"
+    },
+    {
+      "name": "postboot_lpcm_anchor",
+      "pass": true,
+      "detail": "0x0050004c,0x004d0043"
+    },
+    {
+      "name": "me_lit_st_s2",
+      "pass": true,
+      "detail": "0x06174bd0"
+    },
+    {
+      "name": "me_lit_prompt",
+      "pass": true,
+      "detail": "0x05ec835c"
+    },
+    {
+      "name": "me_lit_limit",
+      "pass": true,
+      "detail": "0x0617866f"
+    },
+    {
+      "name": "me_lit_sel",
+      "pass": true,
+      "detail": "0x0617824a"
+    },
+    {
+      "name": "me_hw_q10_udiv",
+      "pass": true,
+      "detail": "udiv_count=2 at 0x0438B568..0x0438B594"
+    },
+    {
+      "name": "glyph_card",
+      "pass": true,
+      "detail": "glyphs=254/254, max_card=219/240px"
+    },
+    {
+      "name": "livend_budget",
+      "pass": true,
+      "detail": "480/576 B"
+    },
+    {
+      "name": "state_tmr_aligned",
+      "pass": true,
+      "detail": "S_ND_TMR_H=0xae"
+    }
+  ]
+}

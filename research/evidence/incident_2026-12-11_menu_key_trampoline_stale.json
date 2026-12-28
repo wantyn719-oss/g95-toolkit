@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_menu_key_trampoline_stale",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "bad_sha256": "dee69b5bf532600377a052f8531efa81cc1ebd4c2e777dfc54e607243a3595ba",
+    "fixed_sha256": "ee3693208313f2643e091e7057a3a5c05c602111c935319ea2f2c2fd0d77b47a"
+  },
+  "symptom": {
+    "test": "battery pull, boot, Playback load, half-press live, MENU once/twice",
+    "observed": "live view stayed black & white (look 1) for every MENU press; the stock menu still opened",
+    "log": "A:\\G95LOG.TXT 52 B MLK1: evt_count=0xffffffff, index=1, cur=0x847D2000 (table0), reload=0; hook words site1=0xF4FBF364, key=0xD843F048, still=0xB2CFF364"
+  },
+  "root_cause": {
+    "summary": "The key site 0x83F78EF6 already contained the same BL target 0xD843F048 from the previous delta probe. The installer treated 'same BL word' as 'already installed' and skipped copying the new key trampoline. The old trampoline at 0x847C0F80 only logged to its ring; it did not clear the MENU bit or advance ML_INDEX/ML_CUR. Therefore the stock menu opened and the look stayed table0.",
+    "why_audit_missed_it": "The key-hook installer branch used beq ml_key_done for the same BL target. The site1/still installers already force-refresh on the same target after the 2026-12-10 stale-trampoline incident, but the new key block copied the weaker pattern.",
+    "confidence": "high; the log proves the key site was patched, ML index/cur never advanced, and the stock menu stayed active"
+  },
+  "fix": {
+    "build_change": "key site: original word OR the same key BL target both branch to ml_key_install, which force-copies the current key trampoline and rewrites the BL word",
+    "regression": [
+      "seed the key site with the same key BL target and a stale key trampoline; run the installer; assert the current key trampoline bytes are copied and the site word is the current key BL",
+      "same rule for every future hook: a matching BL word does not prove the trampoline code is current"
+    ],
+    "verification": "rebuild SHA ee369320...; static key trampoline sim (MENU 0x10 -> index 1->2, cur=table1, ks[0]/ks[1] bit cleared, held repeat no advance, release reset) PASS"
+  },
+  "prevention": [
+    "Every installer branch must force-copy the trampoline when the hook word is the original OR the same BL/branch target.",
+    "Do not infer trampoline freshness from a matching BL word; this is the second occurrence of the same class.",
+    "Battery pull between plugin swaps remains recommended, but the installer must be correct without it."
+  ]
+}

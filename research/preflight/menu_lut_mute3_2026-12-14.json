@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:\\g95\\archive/experiments/menu_lut_mute3\\G95LDR.BIN",
+  "sha256": "2e2a6bf14c48d7da36f7cddd719b867459310f3ab3e61a447a997277a009b692",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "mute2_site_orig",
+      "pass": true,
+      "detail": "0x840f0c3e"
+    },
+    {
+      "name": "mute2_callee_prologue",
+      "pass": true,
+      "detail": "0x840efce4"
+    },
+    {
+      "name": "mute2_raw_literal",
+      "pass": true,
+      "detail": "0x062582F4"
+    },
+    {
+      "name": "funnel_orig",
+      "pass": true,
+      "detail": "0x848de420"
+    },
+    {
+      "name": "eglWaitClient_export",
+      "pass": true,
+      "detail": "0x8490f872"
+    },
+    {
+      "name": "lut_live_orig",
+      "pass": true,
+      "detail": "0x8405c506"
+    },
+    {
+      "name": "lut_still_orig",
+      "pass": true,
+      "detail": "0x8405c99e"
+    },
+    {
+      "name": "dcache_clean_arm_entry",
+      "pass": true,
+      "detail": "0x044CAFFC"
+    },
+    {
+      "name": "plugin_window",
+      "pass": true,
+      "detail": {
+        "load": "0x847d0000",
+        "size": 87752,
+        "end": "0x847e56c8",
+        "limit": "0x847F0000"
+      }
+    }
+  ]
+}

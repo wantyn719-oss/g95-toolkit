@@ -1,0 +1,24 @@
+{
+  "ts": "2026-12-10",
+  "event": "RAM update-engine call from the key-scan message loop hung; battery pull recovered official V1.2",
+  "goal": "flash the offline base fa8ff878 (body 0x0100 / shell 0x0133) without the Playback prompt",
+  "steps": [
+    "arm2: policy 0x83F1801A=1, version gate 0x83F1801C=1 (verified)",
+    "RAM stub applied at 0x847C0000, hook 0x040F9060: 77f1cffd -> 46f0cedf",
+    "stub block: path A:/G95__V13.bin, mode 2, +0x10/+0x14=1, ctx NULL",
+    "unplug USB -> normal UI; half-press shutter"
+  ],
+  "symptom": "black screen, red lamp steady on, no button response for 4-5 minutes; battery pull 5-10 s; camera boots official V1.2 normally",
+  "evidence": {
+    "flash_written": false,
+    "camera_after": "official V1.2 boots",
+    "red_led": "engine turns it on at 0x0419AD04 (GPIO 0x42A5B30/0x42A5B4A) BEFORE the FS open, so red LED is not proof of flash writing",
+    "engine_second_arg": "r1=NULL is explicitly handled at 0x0419ADEC; not the hang cause",
+    "call_context": "hook 0x040F9060 is the RTOS message loop; engine runs synchronously inside it"
+  },
+  "root_cause_suspected": "synchronous FS/UI work inside the message-loop task deadlocks (FS completion needs the message loop to keep running). Slow SD I/O cannot be fully excluded until the official menu path is retried, but 4-5 min with zero progress and the engine stuck before any write matches the context deadlock.",
+  "fix": "do not call the engine from the key-scan/message-loop context; use the camera's own menu update path (Playback scanner -> 0x040ED622 wrapper -> engine 0x0419ACC6), which runs in the menu task with its progress callback",
+  "regression_check": "g95_update_engine_probe.py is marked experimental/unsafe for hardware until a non-message-loop context is proven; the official Playback/menu path is preferred",
+  "prevention": "when adding a new RAM hook, record the task context of the hook site and whether the callee blocks on FS/UI; one unproven context variable per test",
+  "next": "remove A:/G95LDR.BIN from the card (successful Playback updates had only G95__V13.bin), retry arm2 -> unplug -> Playback; if still no prompt, test a fresh SD card, then locate the scanner in postboot1/rootfs"
+}

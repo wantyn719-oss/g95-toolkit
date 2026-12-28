@@ -1,0 +1,91 @@
+{
+  "ts": "2026-12-07",
+  "stage": "pre-loader",
+  "items": [
+    {
+      "item": "probe10 镜像存在且 SHA 记录一致",
+      "status": "PASS",
+      "detail": "archive/probes/probe10/G95__V13.bin 103,067,136 B sha=d89c41caad9d28bc"
+    },
+    {
+      "item": "probe10_log.json 存在",
+      "status": "PASS",
+      "detail": "9 events"
+    },
+    {
+      "item": "日志计数=9",
+      "status": "PASS",
+      "detail": "count=9"
+    },
+    {
+      "item": "9/9 调用点命中我们 patch 的站点",
+      "status": "PASS",
+      "detail": "9/9"
+    },
+    {
+      "item": "drive_h 全部一致",
+      "status": "PASS",
+      "detail": "['0x18d7de70']"
+    },
+    {
+      "item": "sync 全 0 / mode_ptr 全 NULL",
+      "status": "PASS",
+      "detail": "sync=['0x0'] mode=['0x0']"
+    },
+    {
+      "item": "存在 0x20000 分块读序列",
+      "status": "PASS",
+      "detail": "lens=['0x1f8', '0x48', '0x200', '0x20000', '0x20000', '0x20000', '0x20000', '0x20000', '0x20000']"
+    },
+    {
+      "item": "LR1 + 0x180000 = 我们 patch 的站点",
+      "status": "PASS",
+      "detail": "0x4290108 in SITES=True"
+    },
+    {
+      "item": "LR2 + 0x180000 = 我们 patch 的站点",
+      "status": "PASS",
+      "detail": "0x43eb1b6 in SITES=True"
+    },
+    {
+      "item": "fs 入口原厂未被改",
+      "status": "PASS",
+      "detail": "2de9f04f"
+    },
+    {
+      "item": "17 个调用点全部指向记录器(静态)",
+      "status": "PASS",
+      "detail": "17/17"
+    },
+    {
+      "item": "记录器存在(静态)",
+      "status": "PASS",
+      "detail": "0fb50d48"
+    },
+    {
+      "item": "日志区在镜像里是清零的",
+      "status": "PASS",
+      "detail": "0000000000000000"
+    },
+    {
+      "item": "缓存刷新包装器 0x43C285E 存在",
+      "status": "PASS",
+      "detail": "bytes=38 b5 ef f3 00 80 00 f0 80 04 72 b6 69 46 11 20"
+    },
+    {
+      "item": "ARM 缓存函数区存在",
+      "status": "PASS",
+      "detail": "cp15 pattern at 0x4caf10"
+    },
+    {
+      "item": "program 尾部有空白区可放 loader+载荷",
+      "status": "PASS",
+      "detail": "runs=[('0x921eb7', '0x940000', '0x1e149'), ('0x940800', '0x970000', '0x2f800')] total=0x4d949"
+    },
+    {
+      "item": "官方救砖包完好",
+      "status": "PASS",
+      "detail": "b9a1511d72765dcd 103,067,136 B"
+    }
+  ]
+}

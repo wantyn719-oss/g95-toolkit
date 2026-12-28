@@ -1,0 +1,14 @@
+{
+  "ts": "2026-12-08",
+  "stage": "37e",
+  "probe": "probe30",
+  "hypothesis": "write existing file = open 0x42E8268 r3=1 with stack arg0=1 (0x402 fails 0xA406, auto-retry 0x802)",
+  "image": "archive/probes/probe30/G95__V13.bin",
+  "next": "one key-press trigger test",
+  "expected": {
+    "open_write": 0,
+    "write_rc": 0,
+    "write_count": 32,
+    "readback": "G95WRITE0123456789ABCDEFGHIJKLMN"
+  }
+}

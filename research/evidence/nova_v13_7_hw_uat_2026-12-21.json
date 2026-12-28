@@ -1,0 +1,50 @@
+{
+  "version": "NOVA v13.7-zh",
+  "date": "2026-12-21",
+  "verdict": "HW_PASS_HSL_CLEAN_AND_GYRO_3AXIS_PROVEN",
+  "plugin_sha256": "15b842774097ac0dbb36e9987a085fee75e4832fb569e32d55f62a926d31880f",
+  "font_sha256": "ebc3c6e6b6054c7f6a5ce5900c417ffd7a655a4c861fd3cf8352f50b465801d2",
+  "state_magic": "N13L",
+  "artifacts": {
+    "dbg_bin": "firmware/dumps/hwlogs/G95DBG_2026-12-21_v137_353e3a6c.BIN",
+    "gyro_bin": "firmware/dumps/hwlogs/G95GYRO_2026-12-21_v137_31675fd0.BIN",
+    "menu_bin": "firmware/dumps/hwlogs/G95MENU_2026-12-21_v137_d7fbf742.BIN",
+    "photos": [
+      "P1104638.JPG (stock)",
+      "P1104639.JPG (sunset / 浓暖日落)",
+      "P1104640.JPG (teal_orange / 复古青橙)"
+    ],
+    "videos": [
+      "P1104641.MP4 (390,616,843 B, 33.033 s, 20:32:07 - matched G95GYRO.BIN)",
+      "P1104642.MP4 (186,799,690 B, 15.515 s, 20:32:43 - NOT recorded due to one-shot GB_FLUSHED)"
+    ]
+  },
+  "photo_results": {
+    "green_cast": false,
+    "dark_live_view": false,
+    "dirty_now_hex": "0x10000 (set=0x0000, req=0x0001 — 0x0040 completely gone)",
+    "P1104638_stock": {"meanRGB": [84.99, 80.41, 76.96], "R_over_G": 1.057, "B_over_G": 0.957, "sat": 0.192, "luma": 81.39, "ps_0x89": 1},
+    "P1104639_sunset": {"meanRGB": [85.53, 80.27, 71.98], "R_over_G": 1.066, "B_over_G": 0.897, "sat": 0.253, "luma": 80.90, "ps_0x89": 1},
+    "P1104640_teal_orange": {"meanRGB": [84.35, 78.54, 75.94], "R_over_G": 1.074, "B_over_G": 0.967, "sat": 0.198, "luma": 79.98, "ps_0x89": 1},
+    "diff_stock_to_sunset_warm_px": [2.72, -1.24, -15.14],
+    "diff_sunset_to_teal_cool_px": [-10.93, -5.35, 11.21],
+    "conclusion": "G95 native 8-channel HSL engine (PS_FAM[0..4]) works cleanly and dramatically on real still JPGs without [0x06393CD0]|=0x40. Unblocks Scheme 1 (per-LUT recipes). Teal/orange preset is gentler than boosted sunset and should be boosted to match."
+  },
+  "gyro_results": {
+    "format": "GYP1 v3",
+    "file_bytes": 72976,
+    "matched_video": "P1104641.MP4 (33.033 s; first 18.755 s captured at 88.8 Hz avg, 11.27 ms/poll)",
+    "samples": "16 full + 1650 compact",
+    "rt434_vs_rt440_corr": {"axis0": -0.9926, "axis1": -0.9735},
+    "kinematics_regression_dp494_from_rt440": {
+      "dp494_0": {"beta_r440": [0.2790, 0.0002, 0.1282], "R2": 0.8941},
+      "dp494_1": {"beta_r440": [0.2774, -0.0006, -0.1436], "R2": 0.9135},
+      "dp494_2": {"beta_r440": [-0.0081, 0.2991, -0.2243], "R2": 0.8723}
+    },
+    "caveats": [
+      "137/1650 samples had |rt434[0]| >= 20,000 (peaks up to +-356,832) when p494 neared +-22,000 -> IBIS recentering/end-stop slew spike, not pure un-centered raw gyro.",
+      "One-shot GB_FLUSHED meant P1104642.MP4 (15.515 s, the shorter video user intended) was NOT captured.",
+      "0x04349698 literal pool confirmed d0=3300.0 (0x40a9c800) and 64.0 (0x40500000); BIS GYRO string lives in 05_postboot1.bin @ 0x36188c."
+    ]
+  }
+}

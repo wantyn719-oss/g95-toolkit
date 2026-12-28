@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_load_event_skips_look1",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "bad_sha256": "30013ad230249358bdf86c073043e75724368f9592a8cc91df5be5d7dd2c4e24",
+    "fixed_sha256": "048f523a8cf462ed9c70340126c4c3013da14925ed83acbd168772f5a94082d4"
+  },
+  "symptom": {
+    "test": "battery pull, boot, first Playback, half-press to live view",
+    "expected": "Acros 100 black & white",
+    "observed": "live view stayed colour; no B&W",
+    "card_log": "G95LOG.TXT = 28 bytes MLK1: evt=FFFFFFFF, index=1, cur=0x847D2000 (table0), reload=0, section=0",
+    "log_reading": "the plugin loaded and the installer ran; state at install was index=1/table0, so this was not a loader failure"
+  },
+  "root_cause": {
+    "summary": "The Playback event that triggers the loader also reaches the plugin's newly installed UI hook at 0x847F0034. The wrapper pre-set ML_INIT=1, so the first-trigger branch was skipped and the event advanced the index from 1 to 2 (Velvia 50, colour).",
+    "why_it_worked_before": "The old 24-in-1 wrapper left ML_INIT=0; its first-trigger branch set index=1, so the same load event re-affirmed Acros and masked the double-trigger.",
+    "why_audit_missed_it": "The audit and sim checked installation and then a separate first event. The sim asserted ML_INIT=1 and expected the first event to advance, which encoded the wrong event order. Address/CRC/table/memory checks were all correct; the missing check was event timing."
+  },
+  "fix": {
+    "build_change": "wrapper sets ML_INIT=0 while keeping index=1/table[0]; the first trigger re-affirms look 1, later triggers advance 2..24",
+    "new_sha256": "048f523a8cf462ed9c70340126c4c3013da14925ed83acbd168772f5a94082d4",
+    "regression": [
+      "plugin sim: after install, a trigger must leave index=1/cur=table0; the next trigger advances to look 2",
+      "loader sim: same load-event case, then look 2 on both live and still",
+      "audit unchanged PASS (hooks, b.w still hook, no 5-slot/stock)"
+    ]
+  },
+  "lesson": "A PASS that assumes an unverified event order is not a PASS. When a hook is installed during an event, the same event may reach it; the model must include that ordering."
+}

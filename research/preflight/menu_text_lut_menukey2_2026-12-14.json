@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:/g95\\archive/experiments/menu_text_lut_menukey2\\G95LDR.BIN",
+  "sha256": "2666b35e55bc195a950aa0362e0735fb4ee3f0e3396998a7ae019ca10e641fe8",
+  "size": 87752,
+  "checks": [
+    {
+      "name": "plugin_sha_matches_report",
+      "pass": true,
+      "detail": "2666b35e55bc195a950aa0362e0735fb4ee3f0e3396998a7ae019ca10e641fe8"
+    },
+    {
+      "name": "keyscan_orig",
+      "pass": true,
+      "detail": "0xfe84f177"
+    },
+    {
+      "name": "funnel_orig",
+      "pass": true,
+      "detail": "0x3a14b570"
+    },
+    {
+      "name": "live_orig",
+      "pass": true,
+      "detail": "0xfb37f7ff"
+    },
+    {
+      "name": "still_orig",
+      "pass": true,
+      "detail": "0xb8ebf7ff"
+    },
+    {
+      "name": "event_orig",
+      "pass": true,
+      "detail": "0xfc51f7ff"
+    },
+    {
+      "name": "drop_orig",
+      "pass": true,
+      "detail": "0xfacbf061"
+    },
+    {
+      "name": "egl_wait_by_name",
+      "pass": true,
+      "detail": "0x490f873"
+    },
+    {
+      "name": "frozen_sha",
+      "pass": true,
+      "detail": "43a7ef68547b9c82720224532277041c9891a279b77529394fff67e2848b7d4a"
+    },
+    {
+      "name": "only_registered_spans",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no_trampoline",
+      "pass": true,
+      "detail": "0xF00 zero"
+    },
+    {
+      "name": "sim_pass",
+      "pass": true,
+      "detail": "/ Up 2 (wrap), steps=4\nopen: Left/SET/AF-AE do nothing\nRight: closes, guard cleared\nreopen + Right: closes again\nMENU again: closes, guard cleared\nPlayback exit: closes an open menu\nPlayback re-entry: stays closed\nks: no writes outside the key words the test itself set\nMENU KEY RIGHT-CLOSE SIM PASS\n"
+    },
+    {
+      "name": "sim_menu_toggle",
+      "pass": true,
+      "detail": "closed: Up/Down do nothing\nMENU: opens our menu\nopen: Down 1,2,0 / Up 2 (wrap), steps=4\nopen: Left/SET/AF-AE do nothing\nRight: closes, guard cleared\nreopen + Right: closes again\nMENU again: closes, guard cleared\nPlayback exit: closes an open menu\nPlayback re-entry: stays closed\nks: no writes outside the key words the test itself set\nMENU KEY RIGHT-CLOSE SIM PASS\n"
+    },
+    {
+      "name": "sim_dead_keys",
+      "pass": true,
+      "detail": "closed: Up/Down do nothing\nMENU: opens our menu\nopen: Down 1,2,0 / Up 2 (wrap), steps=4\nopen: Left/SET/AF-AE do nothing\nRight: closes, guard cleared\nreopen + Right: closes again\nMENU again: closes, guard cleared\nPlayback exit: closes an open menu\nPlayback re-entry: stays closed\nks: no writes outside the key words the test itself set\nMENU KEY RIGHT-CLOSE SIM PASS\n"
+    },
+    {
+      "name": "sim_close",
+      "pass": true,
+      "detail": "closed: Up/Down do nothing\nMENU: opens our menu\nopen: Down 1,2,0 / Up 2 (wrap), steps=4\nopen: Left/SET/AF-AE do nothing\nRight: closes, guard cleared\nreopen + Right: closes again\nMENU again: closes, guard cleared\nPlayback exit: closes an open menu\nPlayback re-entry: stays closed\nks: no writes outside the key words the test itself set\nMENU KEY RIGHT-CLOSE SIM PASS\n"
+    },
+    {
+      "name": "sim_right",
+      "pass": true,
+      "detail": "closed: Up/Down do nothing\nMENU: opens our menu\nopen: Down 1,2,0 / Up 2 (wrap), steps=4\nopen: Left/SET/AF-AE do nothing\nRight: closes, guard cleared\nreopen + Right: closes again\nMENU again: closes, guard cleared\nPlayback exit: closes an open menu\nPlayback re-entry: stays closed\nks: no writes outside the key words the test itself set\nMENU KEY RIGHT-CLOSE SIM PASS\n"
+    }
+  ],
+  "pass": true,
+  "design": "MENU toggles our menu; the stock menu captures the d-pad (user observation 2026-12-14); left/right/SET/AF-AE are inactive; leaving playback closes",
+  "restored": "dispatcher 0x842DAF82 and ring filter 0x841511C8 are back to their original words"
+}

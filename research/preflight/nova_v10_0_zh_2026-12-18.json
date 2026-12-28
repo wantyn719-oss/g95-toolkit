@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-18",
+  "plugin": "C:\\g95\\artifacts/plugins/nova_v10_0_zh_r4\\G95LDR.BIN",
+  "sha256": "004e7b280995f0d0ab3808abaa4fe2273d0db9a1dfaccb3cd5a8118f1e92db35",
+  "passed": 28,
+  "total": 28,
+  "hardware_test_status": "pending (offline gates + WYSIWYG only; not yet written to SD / not yet tested on camera)",
+  "checks": [
+    {
+      "name": "plugin_sha256",
+      "pass": true,
+      "detail": "004e7b280995f0d0ab3808abaa4fe2273d0db9a1dfaccb3cd5a8118f1e92db35"
+    },
+    {
+      "name": "plugin_size_le_128k",
+      "pass": true,
+      "detail": "130352 B"
+    },
+    {
+      "name": "g95p_header_crc32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 3 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "KEY_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xf851f7ff"
+    },
+    {
+      "name": "LIVE_HOOK orig (03_program)",
+      "pass": true,
+      "detail": "0xfb37f7ff"
+    },
+    {
+      "name": "STILL_HOOK orig (03_program)",
+      "pass": true,
+      "detail": "0xb8ebf7ff"
+    },
+    {
+      "name": "VIS_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xfea8f15a"
+    },
+    {
+      "name": "TOUCH_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xffadf2cb"
+    },
+    {
+      "name": "SSCAN_SITE orig (03_program)",
+      "pass": true,
+      "detail": "0xff89f7ff"
+    },
+    {
+      "name": "SSCAN_SITE BL->0x04216ECE",
+      "pass": true,
+      "detail": "0x4216ece"
+    },
+    {
+      "name": "FUNNEL_SITE orig (05_postboot1)",
+      "pass": true,
+      "detail": "0x3a14b570"
+    },
+    {
+      "name": "REC_LIMIT_SITE orig (06_postboot2)",
+      "pass": true,
+      "detail": "0xd301"
+    },
+    {
+      "name": "M60 row tag/w1/stock",
+      "pass": true,
+      "detail": "w1=1 br=28000000 e0=0x44 e1=0x45"
+    },
+    {
+      "name": "native_row_50M",
+      "pass": true,
+      "detail": "tag=b'AA\\x00\\x00' br=50000000 w7=0 e0=0x40 e1=0x41"
+    },
+    {
+      "name": "native_row_100M",
+      "pass": true,
+      "detail": "tag=b'AG\\x00\\x00' br=100000000 w7=0 e0=0x3e e1=0x3f"
+    },
+    {
+      "name": "native_row_200M",
+      "pass": true,
+      "detail": "tag=b'AM\\x00\\x00' br=200000000 w7=1 e0=0x3c e1=0x3d"
+    },
+    {
+      "name": "M60_PROFILES_match_builder",
+      "pass": true,
+      "detail": "((28000000, 0, 68, 69), (50000000, 0, 64, 65), (100000000, 0, 62, 63), (200000000, 1, 60, 61))"
+    },
+    {
+      "name": "ACRE_TSK_prologue",
+      "pass": true,
+      "detail": "0xe92d"
+    },
+    {
+      "name": "DLY_TSK_prologue",
+      "pass": true,
+      "detail": "0xe92d"
+    },
+    {
+      "name": "state_bytes_unique",
+      "pass": true,
+      "detail": "{'S_FHD_MODE_B': 204, 'S_SSCAN_IDX_B': 205, 'S_PEEK_B': 206, 'S_OVL_REC_B': 235, 'S_VID_MODE_B': 236, 'S_NIGHT_LVL_B': 237, 'S_AE_MINSS_B': 238, 'S_AE_ISO_B': 239}"
+    },
+    {
+      "name": "state_bytes_in_range",
+      "pass": true,
+      "detail": "STATE_BYTES=256"
+    },
+    {
+      "name": "png_wysiwyg_v100_video_fhd.png",
+      "pass": true,
+      "detail": "17365"
+    },
+    {
+      "name": "png_wysiwyg_v100_video_sscan.png",
+      "pass": true,
+      "detail": "17961"
+    },
+    {
+      "name": "png_wysiwyg_v100_exp_mec.png",
+      "pass": true,
+      "detail": "17496"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_lut.png",
+      "pass": true,
+      "detail": "52877"
+    },
+    {
+      "name": "png_wysiwyg_v100_peek_sscan.png",
+      "pass": true,
+      "detail": "52596"
+    },
+    {
+      "name": "verify_r4_all_gates",
+      "pass": true,
+      "detail": "=== ALL SHIFT-LEFT GATES PASS FOR G95 NOVA v10.0 ==="
+    }
+  ]
+}

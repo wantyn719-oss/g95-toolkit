@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11",
+  "kind": "hardware_read_only_key_state_delta",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/keyscan_probe2/G95LDR.BIN",
+    "sha256": "81aec7d66c35c3b1b064bf5b99297d0cbb358f6e40df900c4087e7759d3ed1ae",
+    "purpose": "KSN3 normal-mode key-scan call-site hook 0x83F78EF6; first non-zero state after the Playback release, all 21 key-state words new vs previous",
+    "audit": "g95-tools/g95_keyscan_probe4_audit.py -> KEY-SCAN PROBE v4 (KSN3) STATIC AUDIT PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once; wait 3 s; AF/AE LOCK once; wait 1 s; Playback once; power off; card to PC",
+    "operator": "user",
+    "note": "single AF/AE LOCK press; no MENU, no half-press, no other keys"
+  },
+  "log": {
+    "path": "A:\\G95ACT.BIN",
+    "size": 144,
+    "sha256": "630dcff0e25828cbcb90699e6b783a523f617e20eead1b06ac88f8c04bf4032f",
+    "magic": "KSN3",
+    "scans": 463,
+    "captured": 1,
+    "records": [
+      {"id": "0x300", "new": "0x00000400"},
+      {"id": "0x320", "prev": "0x00000000"},
+      {"id": "0x301", "new": "0x00000400"},
+      {"id": "0x321", "prev": "0x00000000"}
+    ]
+  },
+  "finding": {
+    "afae_bit": "0x400 (bit 10) in key-state word 0 (0x06258348+0x00) and word 1 (0x06258348+0x04)",
+    "other_words": "unchanged",
+    "interpretation": "a physical AF/AE LOCK press sets 0x400 in the first two key-state words; combined with MENU=0x10 and DISP.=0x40, the physical-key bitfield is words 0/1",
+    "trigger": "DISP.+AF/AE LOCK = word0/word1 mask 0x440; fallback DISP. alone = 0x40 (stock display cycle is non-blocking)"
+  },
+  "next": [
+    "P1.3-B3 complete: trigger selected = DISP.+AF/AE LOCK (0x440), fallback DISP. (0x40)",
+    "combo stock-side behavior (does anything blocking open?) will be observed in the first B5 menu test",
+    "P1.3-B4: minimal menu prototype; static/simulation first, no flash"
+  ],
+  "safety": {
+    "flash_touched": false,
+    "program_hooks": "RAM only; battery pull restores stock",
+    "ks_writes": "none; probe is read-only"
+  }
+}

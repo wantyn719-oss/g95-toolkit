@@ -1,0 +1,60 @@
+{
+ "incident_id": "2026-12-28_wizard_two_default_lut_lists",
+ "date": "2026-12-28",
+ "kind": "latent_defect_found_from_user_report",
+ "severity": "medium_user_confusion_no_camera_risk",
+ "title": "桌面软件里有两个“默认 24 槽”：首次安装写推荐 24，插件页两个按钮却写旧的 24 个富士内置表",
+ "symptom": [
+  "用户要求：默认版本必须是含 Kodak 2383、Agfa 的那一版，不含 Kodak 2393。",
+  "首次安装第 6 步和「LUT 管理 → 常见24个LUT懒人省心」用的是推荐 24（12 富士 + 12 Film-Luts，含 Kodak 2383、Agfa Ultra Color 100、Agfa Vista 200、Fuji 3513，不含 2393）。",
+  "「插件更新」页的两个入口却是另一份默认：写入通用版插件 + 当前 24 槽（卡上没有 pack 时）和「写插件 + 字体 + 默认 24 槽」，都退回 luts.default_pack() = assets/G95LUTS.BIN（24 个 NOVA 富士内置表，1d38b183…）。",
+  "结果是：同一个软件、同一个“默认”，从不同页面进会得到两份不同的 24 槽，用户以为默认固件版本不对。"
+ ],
+ "evidence": {
+  "card_read_only_2026-12-28_0345": {
+   "note": "只读读取 F: 卡（卡在电脑里），没有写入",
+   "G95LDR.BIN": "22d0f073…（v13.16/v13.17 共用）",
+   "G95FONT.BIN": "53d6ffe3…（v13.17 字库）",
+   "G95LUTS.BIN": "1e9aeaa7… 80,055 B",
+   "G95NAMES.BIN": "5a595c90…",
+   "slots": "推荐 24，唯独第 24 槽是 False colour（默认是 Agfa Vista 200）——01:50 从 LUT 管理写卡时换的",
+   "card_root": "G95__V13.bin 仍在卡根（00:19 由旧版软件写底座卡时留下，当时还没有自动清理）→ 相机按回放会先提示“是否更新固件”"
+  },
+  "code_before_fix": {
+   "app.py do_plugin_general": "slots = luts.read_pack(luts.default_pack())['slots']",
+   "app.py do_plugin_write(with_lut=True)": "core.write_plugin_card(... lut_pack=luts.default_pack(), names=None ...)",
+   "app.py do_install_plugin": "slots = luts.recommended_slots()  # 与上面两个不一致"
+  },
+  "pack_comparison": {
+   "method": "新默认包与卡上包逐槽比较（luts._pack_one 表字节 + flags）",
+   "result": "24 槽里 23 槽逐字节相同；只有第 24 槽不同（卡上 False colour / 默认 Agfa Vista 200）"
+  }
+ },
+ "root_cause": {
+  "files": ["g95-wizard/luts.py", "g95-wizard/app.py"],
+  "detail": "“默认 24 槽”有两个来源：luts.default_pack()（内置表库，24 个富士表）和 luts.recommended_slots()（推荐 24）。2026-12-27 把第 6 步改成推荐 24 时，只改了第 6 步，插件页两个入口没有跟着改，也没有测试覆盖这两个入口写的是哪份清单。"
+ },
+ "fix": [
+  "luts.default_pack() 的 docstring 写明它只是表库、不是软件默认；任何写“默认 24 槽”的入口必须用 recommended_slots()。",
+  "recommended_slots() 改为缓存包装 + _build_recommended_slots()（清单内容不变）。",
+  "do_plugin_write(with_lut=True)：用 recommended_slots() 现场生成 pack + 名字表（临时文件名 G95LUTS_DEFAULT.NEW.bin / G95NAMES_DEFAULT.NEW.bin），再写卡。",
+  "do_plugin_general：卡上有可读的 G95LUTS.BIN 就沿用卡上的 24 槽（不偷换用户自己的清单）；没有可用的才写推荐 24 槽。",
+  "插件页文案：高级选项说明改为“第一个按钮只写 G95LDR.BIN + G95FONT.BIN；第二个会额外写入推荐 24 槽（和首次安装同一份，会覆盖当前 24 槽）”；按钮改名为“写插件 + 字体 + 推荐 24 槽”；推荐卡说明写清 24 槽用卡上现有的、没有才用推荐 24。",
+  "发布目录手动拷贝包 SD_UPDATE_v13.17_fontfit/ 改为 v13.17 字库 + 推荐 24 槽（G95LUTS.BIN 8bf2726d… / G95NAMES.BIN c64144c7…），和软件写入的逐字节一致；旧的含 2393 包和 v13.16 旧包移到 release/G95Wizard_v2_singlecard/archive/。",
+  "“相机怎么用”“帮助 / 常见问题”“插件说明书”各加一条：菜单“关于”显示 V13.16 属正常（v13.17 只换字库，程序文件与 v13.16 相同）。"
+ ],
+ "regression_tests": [
+  "g95-wizard/test_offline.py::check_default_write_paths（静态）：do_install_plugin / do_plugin_general / do_plugin_write 的函数体都必须出现 recommended_slots()；do_plugin_write 不得再出现 core.asset(\"G95LUTS.BIN\")；do_plugin_general 不得出现 default_pack()；do_plugin_profile 仍用表库；推荐名单含 2383 和 Agfa、不含 2393；recommended_slots() 每次返回独立副本。",
+  "g95-wizard/reports/test_default24_paths.py（行为，真实 GUI 方法 + 模拟可移动卡）4 例 PASS：① 通用版在无 pack 的卡上 → 推荐 24 且底座固件被删；② 写插件 + 推荐 24 槽 → 推荐 24；③ 通用版在有自己的 24 槽的卡上 → 原样保留；④ 只写插件 + 字体 → LUT/名字表不动。",
+  "g95-wizard/reports/make_sd_pack_default24.py --check-only：发布目录手动包必须等于当前 recommended_slots() 的产物。",
+  "python test_offline.py PASS；python app.py --selftest PASS；reports/test_singlecard_rescue.py PASS；打包版自检（便携 + 安装包）PASS。",
+  "截图目检 1000×700：插件页（高级选项展开）、相机页 FAQ、帮助页 FAQ，文字完整不截断。"
+ ],
+ "camera_risk": "无。只改桌面软件写卡内容和文案；底座固件、插件程序（22d0f073…）、字库（53d6ffe3…）都没有改，没有刷机。",
+ "prevention": [
+  "规则：桌面软件里“默认 24 槽”只能有一个来源 = luts.recommended_slots()；新增任何写卡入口时必须走它，并在 check_default_write_paths 里登记。",
+  "改“默认”类行为时，全仓库搜索同一概念的所有入口（这次是 default_pack / recommended_slots / G95LUTS.BIN），不能只改用户碰到的那一个。",
+  "发布目录的手动拷贝包必须由脚本从同一来源生成并带 --check-only 校验，不再手工拼。"
+ ],
+ "status": "fixed_offline_verified；等待用户用新版软件确认（不需要刷机）"
+}

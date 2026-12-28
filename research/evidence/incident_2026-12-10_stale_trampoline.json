@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "kind": "incident_hardware_multilook_stale_trampoline",
+  "symptom": {
+    "test": "24-in-1 Fuji look plugin, one boot, Playback cycles looks",
+    "observed": "25 of 26 photos nearly identical; user reported the live view colour never changed",
+    "log": "G95LOG.TXT = G95MLT1 / ST:A5 / N:24, so the plugin loaded and the site1 hook word was present",
+    "photos": "F:/DCIM/110_PANA/P1104242..P1104267.JPG; only P1104266 differed"
+  },
+  "root_cause": {
+    "summary": "The previous plugin's trampolines were still at 0x847C0F00 / 0x847C0F80, and the new installer skipped refreshing them because the hook BL words were identical.",
+    "detail": [
+      "The flags=7 toggle and the 24-in-1 plugin both branch to the same addresses: site1 0x847C0F00, UI 0x847C0F80.",
+      "The old site1 trampoline pointed at the old toggle stub 0x847D0601. In the 24-in-1 layout 0x847D0600 is the entry wrapper, so the old trampoline called the wrapper instead of the lookup stub.",
+      "The old UI trampoline toggled the old single TG_FLAG, not the new ML_INDEX/ML_CUR state.",
+      "The installer treated 'hook word == my BL word' as already installed and skipped copying the new trampolines."
+    ],
+    "why_not_caught": "The plugin sim started from stock hook words; it had no scenario with an old trampoline and identical BL words."
+  },
+  "fix": {
+    "code": "g95-tools/g95_lut_multilook_build.py installer: if the hook word is the original OR the same BL target, always copy the current trampoline and rewrite the BL word. Unknown hook words are still left untouched.",
+    "rebuilt_sha256": "369f0f638a70f90f096aec809a1b0230f0160b89a3e26aa4bebfcb1c1d1db70a",
+    "regression": "g95_lut_multilook_sim.py now preloads an old trampoline + identical BL words and asserts both trampolines are refreshed before the normal 24-look cycle."
+  },
+  "verification": {
+    "static_audit": "PASS",
+    "plugin_sim": "PASS (cross-build swap + all 24 tables + stock + reload)",
+    "loader_sim": "PASS (78,176 B plugin, look 1/2 applied)",
+    "card_written": "G95LDR.BIN SHA 369f0f638a70f90f096aec809a1b0230f0160b89a3e26aa4bebfcb1c1d1db70a"
+  },
+  "regression_check": "Any plugin that reuses a hook BL target must force-refresh the trampoline or use a versioned trampoline address. The installer must not treat a matching BL word as proof that the current trampoline code is installed.",
+  "flash_touched": false
+}

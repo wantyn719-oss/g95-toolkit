@@ -1,0 +1,18 @@
+{
+  "version": "NOVA v13.0.2-zh",
+  "date": "2026-12-21",
+  "verdict": "PASS",
+  "plugin_sha256": "bf73622652961d95133e3178c58e127745d4af4f3880457a9ccb1958b4a9d6dc",
+  "font_sha256": "1458a71e718f458d7a094f9a59719b41024baeae95b38b7d6a34caaefb39c878",
+  "state_magic": "N132",
+  "base_flash_sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+  "snapshot": "archive/snapshots/2026-12-21_bf736226_nova_v13_0_2_zh/",
+  "hardware_results": {
+    "livend_limit_unlock": "PASS (verified up to maximum ND64 = 64 shots, breaking stock 4-shot ceiling)",
+    "livend_auto_shoot_2stage": "PASS (hands-free 64-shot automatic burst + auto-Next + auto-Exit & Save)",
+    "composite_save": "PASS (in-camera Q10 Auto Gain composite saved cleanly to SD card)",
+    "zero_freeze_or_glitches": "PASS"
+  },
+  "user_feedback": "测试了没问题，开了最大的64张连拍",
+  "notes": "First hardware-verified in-camera Live ND4-ND64 with hands-free 2-stage auto-shoot on Panasonic DC-G95 (MC381). Inherits 100% of locked v12.3-zh practical baseline."
+}

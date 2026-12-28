@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-10",
+  "kind": "hardware_test_in_camera_toggle",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/lut_toggle/G95LDR.BIN",
+    "sha256": "cda6dfcaa6f7ef72302bc8d1786a52291a787a7f0a669e52337846454d9da0b1",
+    "size": 4096,
+    "entry": "0x840",
+    "flags": 5,
+    "site1_hook": "0x8405c506 <- bl 0x847c0f00",
+    "ui_hook": "0x847f0034 <- bl 0x847c0f80",
+    "trigger": "0x6D101 (Playback parameter event)",
+    "logic": "first trigger after install forces LUT ON; later triggers flip FLAG; site1 stub writes the custom table when FLAG=1, restores the stock section when FLAG=0"
+  },
+  "lut": {
+    "path": "archive/experiments/lut_select/G95LUT.BIN",
+    "sha256": "6bee52f24e83462c6634ebef96d465ac567f30d549138fd25e2743c4bb2e3969",
+    "name": "Velvia 50",
+    "index": "0x007A"
+  },
+  "card": {
+    "root": "F:/",
+    "G95LDR.BIN_sha256": "cda6dfcaa6f7ef72302bc8d1786a52291a787a7f0a669e52337846454d9da0b1",
+    "G95LUT.BIN_sha256": "6bee52f24e83462c6634ebef96d465ac567f30d549138fd25e2743c4bb2e3969",
+    "G95LOG.TXT_sha256": "d9b2070cca63473e5fe6317b56461d34d7db40e33f12a5478d8a39dba964f6a6",
+    "G95LOG.TXT": "G95SEL1 / HDR:4C555430... / ST:A5 / S:007A / RD:0B84"
+  },
+  "procedure": [
+    "Battery pull 10 s, reinsert, normal boot",
+    "Playback once: loader loads plugin; LUT ON; the load 0x6D101 is consumed by INIT and forces ON",
+    "Half-press shutter to return to shooting, take photo A (P1104236.JPG)",
+    "Playback once: toggle OFF; half-press shutter, take photo B (P1104237.JPG)",
+    "Playback once: toggle ON; half-press shutter, take photo C (P1104238.JPG)",
+    "No power cycle between A/B/C; camera settings unchanged"
+  ],
+  "photos": {
+    "A": "F:/DCIM/110_PANA/P1104236.JPG",
+    "B": "F:/DCIM/110_PANA/P1104237.JPG",
+    "C": "F:/DCIM/110_PANA/P1104238.JPG",
+    "scene": "same colorful ornament, handheld, dark room",
+    "raw_also_written": true
+  },
+  "metrics": {
+    "A_on": {
+      "mean_saturation": 0.746918,
+      "colorfulness": 33.958,
+      "luma_mean": 26.059,
+      "mean_rgb": [33.656, 25.208, 10.51]
+    },
+    "B_off": {
+      "mean_saturation": 0.395088,
+      "colorfulness": 27.589,
+      "luma_mean": 25.758,
+      "mean_rgb": [31.633, 24.611, 16.248]
+    },
+    "C_on": {
+      "mean_saturation": 0.739086,
+      "colorfulness": 33.515,
+      "luma_mean": 25.568,
+      "mean_rgb": [33.097, 24.643, 10.585]
+    },
+    "A_vs_B": {
+      "delta_saturation": -0.35183,
+      "delta_colorfulness": -6.369,
+      "mean_abs_diff": 7.011,
+      "verdict": "MEASURABLE DIFFERENCE"
+    },
+    "B_vs_C": {
+      "delta_saturation": 0.343998,
+      "delta_colorfulness": 5.926,
+      "mean_abs_diff": 6.809,
+      "verdict": "MEASURABLE DIFFERENCE"
+    },
+    "A_vs_C": {
+      "delta_saturation": -0.007832,
+      "delta_colorfulness": -0.443,
+      "mean_abs_diff": 6.915,
+      "note": "global color metrics match; residual pixel diff is handheld framing"
+    }
+  },
+  "conclusion": {
+    "toggle_works": true,
+    "states": "A=ON, B=OFF/stock, C=ON",
+    "stock_restore_works": true,
+    "no_reboot_needed": true,
+    "no_flash_write": true,
+    "note": "This is the first in-camera objective A/B: the LUT-ON frames are clearly more saturated than the restored stock frame, and ON/OFF/ON is reproducible from one boot."
+  },
+  "next": "Single-variable variants can now use the same toggle: flags 7 vs 5, or Strength (e.g. Velvia 70), with one battery pull per plugin change."
+}

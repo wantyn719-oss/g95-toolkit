@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_result_display_probe",
+  "probe": {
+    "plugin": "archive/experiments/display_probe/G95LDR.BIN",
+    "sha256": "63f7cb7f6de868791837fb428adf4bf76b7bd2f2a1c471506f8b2732a72231e2",
+    "size": 896,
+    "installer": "read-only; no hooks; runs once on the first Playback"
+  },
+  "log": {
+    "path": "A:\\G95DSP.BIN",
+    "size": 576,
+    "sha256": "faef4c4ba9f4a32253bd6039469e8c08e95a46ee95576c90710694d168ed30e8"
+  },
+  "readback": {
+    "ui_state_0x07E67C84": {
+      "bytes": "30 B; all zero except +0x2C = 4",
+      "dmp_pointer_at_0x1C": 0,
+      "meaning": "the EGL/DMP UI surface is not the playback path; present wrapper is not called in playback (consistent with the earlier zero-hit result)"
+    },
+    "plane_table_0x07F9F920": {
+      "entry_0": {
+        "buf0": "0xD0030000",
+        "buf1": "0xD0000000",
+        "width": 512,
+        "height": 384,
+        "stride": 512,
+        "bytes_per_buffer": 196608,
+        "note": "8-bit-like 512x384 double buffer; likely the playback image plane, not the menu target"
+      },
+      "entry_1": {
+        "buf0": "0xD007F000",
+        "buf1": "0xD010F000",
+        "width": 0,
+        "height": 0,
+        "stride": 0
+      },
+      "entries_2_7": "zero"
+    },
+    "gfx_record_0x05F910C0": {
+      "out": 8,
+      "layer": 0,
+      "buffer_bus_addr": "0x80030000",
+      "width": 720,
+      "height": 240,
+      "bpp": 32,
+      "enabled": 1,
+      "stride_over_64": 45,
+      "stride": 2880,
+      "note": "720x240x4 = 0xA8C00 B; 0x80030000 is the cached high-VA alias of physical 0x00030000 (MMU map), so the CPU can draw it; stride 2880 = 720*4"
+    },
+    "shadow_0x05F91084": {
+      "head": "0xBFFFF9FF 0xFFFFFFFF 0x9FFFFFFF 0xFFFFFFFF ...",
+      "tail": "+0x30=1, +0x3C=8"
+    },
+    "records_0x05F910C0": {
+      "note": "record size is 0x44 (SetGfx copies 0x44 B); first record has the 720x240 GFX plane"
+    },
+    "vis_0x05EC52E4": {
+      "head": "0x99 1 1 1 0 1 0 0 ...",
+      "note": "output 0 has several overlay bits set; menu must not assume it owns the whole screen"
+    }
+  },
+  "conclusion": {
+    "menu_target": "GFX plane 0x80030000, 720x240, 32 bpp, stride 2880",
+    "why": "the SetGfx shadow record is coherent (addr/width/height/bpp/stride/64=45) and the CPU alias is mapped",
+    "risk": "writing the GFX plane replaces the stock OSD while the menu is open; a 64x64 white block is the minimal visibility/format test",
+    "not_used": "EGL/DMP surface (zero in playback); 512x384 playback image plane"
+  },
+  "next": {
+    "plugin": "archive/experiments/display_probe/G95LDR.BIN (updated)",
+    "sha256": "10ad13c79d44ed499bf9bf2fbcd3c549d648b4dbb690b99d824c41390ecfb240",
+    "test": "one Playback: write the dump (0x380 B) and a white 64x64 block at (328,88) in the GFX plane",
+    "gate": "audit + sim PASS; if the block is visible, the plane/format are confirmed"
+  },
+  "safety": {
+    "flash_touched": false,
+    "hooks": "none",
+    "camera_responsive": true,
+    "writes": "probe buffer + one 64x64 GFX test block"
+  }
+}

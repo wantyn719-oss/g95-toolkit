@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "plugin": "artifacts/plugins/nova_v7_0_zh/G95LDR.BIN",
+  "sha256": "c647ae49b17c6ff2321ee149d764faa2fb55cdc75c6656c90121fa4b3c3d7514",
+  "symptoms": [
+    "Bottom half of NOVA menu cut off by transparent Live View while open (media_1797344177201_a03f0b59.jpg)",
+    "Top bar and bottom row of NOVA menu lingered on Live View after closing menu (media_1797344184487_ccce5afb.jpg)",
+    "Top bar stayed amber '自动保存中' and E:\\G95CFG.BIN was not created by background task"
+  ],
+  "root_causes": [
+    "redraw_v70 copied buf_back -> buf_front while the camera's native GPU was still rendering transparent Live View into buf_back (swap_v60 only freezes buf_front), copying GPU-cleared transparent pixels onto the menu and contaminating the GPU's buffer on close.",
+    "bg_task_v70 called REDRAW_VA directly from a background thread (concurrent framebuffer race with key_stub_v70) and gated writes on unverified *(u8*)0x0614EDC4 == 2 instead of G95's verified hardware card-detect function 0x0426612C(0) == 1."
+  ],
+  "fix_version": "artifacts/plugins/nova_v7_1_zh/G95LDR.BIN",
+  "fixes": [
+    "Restore proven V42.build_redraw_v42() (no buf_back -> buf_front copy)",
+    "Single-threaded framebuffer ownership: bg_task_v71 sets S_FLAGS |= 0x80 after saving and key_stub_v71 executes REDRAW_VA(0) on the next scan",
+    "Replace 0x0614EDC4 == 2 gate with verified G95 hardware card-detect 0x0426612C(0) == 1 and record S_BG_TID/S_BG_TICKS/S_BG_SAVES in STATE_VA (0xF0..0xFB)"
+  ]
+}

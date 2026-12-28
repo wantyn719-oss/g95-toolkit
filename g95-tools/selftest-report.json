@@ -1,0 +1,136 @@
+{
+  "usb_enabled": false,
+  "allow_writes": false,
+  "aes_vectors": {
+    "vectors": [
+      {
+        "rounds": 10,
+        "ok": true,
+        "got": "00112233445566778899aabbccddeeff",
+        "expected": "00112233445566778899aabbccddeeff"
+      },
+      {
+        "rounds": 5,
+        "ok": true,
+        "got": "cd6a60a6c34c6893a76ad12db4d8bdf2",
+        "expected": "cd6a60a6c34c6893a76ad12db4d8bdf2"
+      }
+    ],
+    "all_ok": true
+  },
+  "g95": {
+    "model": "MC381",
+    "image_bytes": 103067136,
+    "image_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c",
+    "outer_crc32_ok": true,
+    "component_count": 38,
+    "encrypted_count": 29,
+    "oracle": "eep_act_a",
+    "clear_components_verified": 8,
+    "clear_all_ok": true
+  },
+  "g9": {
+    "model": "MC471",
+    "image_bytes": 81952256,
+    "image_sha256": "9316958735c19fa0a04415c75faf97edff9be042a42c115ac1622d6c6379e7c3",
+    "outer_crc32_ok": true,
+    "component_count": 49,
+    "encrypted_count": 45,
+    "oracle": "eep_act_a",
+    "clear_components_verified": 3,
+    "clear_all_ok": true
+  },
+  "g9_end_to_end": {
+    "key": "e30b70e1bdc61dacc7057545d85d0b1d",
+    "oracle": "eep_act_a",
+    "oracle_sha256_match": true,
+    "small_components_checked": 15,
+    "large_components_skipped": 30,
+    "all_checked_ok": true
+  },
+  "key_scanner": {
+    "synthetic_dump_bytes": 9245316,
+    "planted_at": "0x8d0284",
+    "found": true,
+    "recovered_key": "e30b70e1bdc61dacc7057545d85d0b1d",
+    "recovered_at": "0x8d0284",
+    "candidates_tested": 65,
+    "key_matches": true
+  },
+  "service_frame_layer": {
+    "checks": [
+      {
+        "check": "word request frame + fields",
+        "ok": true
+      },
+      {
+        "check": "block request frame + fields",
+        "ok": true
+      },
+      {
+        "check": "all single-bit corruptions rejected",
+        "ok": true
+      },
+      {
+        "check": "word + block reply parsing",
+        "ok": true
+      },
+      {
+        "check": "four-step maintenance sequence",
+        "ok": true
+      },
+      {
+        "check": "out-of-order transfer rejected",
+        "ok": true
+      },
+      {
+        "check": "write opcode rejected",
+        "ok": true
+      },
+      {
+        "check": "unknown model identity rejected",
+        "ok": true
+      },
+      {
+        "check": "unapproved address range rejected",
+        "ok": true
+      },
+      {
+        "check": "USB hard switch blocks connect()",
+        "ok": true
+      }
+    ],
+    "all_ok": true,
+    "usb_enabled": false,
+    "allow_writes": false
+  },
+  "codec_roundtrip": {
+    "checked": 4,
+    "all_ok": true,
+    "details": [
+      {
+        "name": "eep_act_a",
+        "plaintext_sha256_ok": true,
+        "reencrypt_identical": true
+      },
+      {
+        "name": "eep_act_b",
+        "plaintext_sha256_ok": true,
+        "reencrypt_identical": true
+      },
+      {
+        "name": "zboot",
+        "plaintext_sha256_ok": true,
+        "reencrypt_identical": true
+      },
+      {
+        "name": "loader1",
+        "plaintext_sha256_ok": true,
+        "reencrypt_identical": true
+      }
+    ]
+  },
+  "all_ok": true,
+  "checks_passed": 15,
+  "checks_total": 15
+}

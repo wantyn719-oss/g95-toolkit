@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "kind": "static_swap_funnel_port",
+  "finding": {
+    "g95_funnel_link": "0x048DE41E",
+    "g95_funnel_runtime": "0x848DE41E",
+    "patch_site": "0x848DE420",
+    "patch_original": "0x3A14B570",
+    "patch_bytes": "70 B5 14 3A",
+    "signature12": "40 4A 70 B5 14 3A 0C 46 05 46 01 46",
+    "unique_in_postboot1": true,
+    "gx9_equivalent": "gx9-nova-menu port/gx9/hookdraw: FUNNEL 0x0480A442, FUNNEL_ORIG 0xB5704A40, signature identical",
+    "meaning": "G95 playback swap funnel is the same EGL code as GX9; GX9's proven swap-inhibition + draw-into-scanout technique applies."
+  },
+  "surface_record": {
+    "screen_ctx": "0x07F9F810",
+    "ctx_source": "postboot1 0x0483647E literal 0x07F9F790 + 0x80",
+    "record_ptr": "S = [0x07F9F810 + 0x2C]",
+    "layout": {
+      "+0x04": "EGLSurface (funnel r0)",
+      "+0x08": "u16 width",
+      "+0x0A": "u16 height",
+      "+0x0C": "u16 stride",
+      "+0x0E": "u16 front index",
+      "+0x10": "u32 bufA",
+      "+0x14": "u32 bufB"
+    },
+    "caller": "0x0483787E: r0=[r4+0x2C]; r0=[r0+4]; bl 0x048DE41E; ... strh r0,[r1+0x0E]"
+  },
+  "probe": {
+    "plugin": "archive/experiments/swap_probe/G95LDR.BIN",
+    "sha256": "9eed92bf4246159ec78503ea1a6dd7f2fde5c844ff48e7ea760378743aad5088",
+    "size": 1536,
+    "behaviour": "patch funnel; on first swap read S and fields; clear loader guard; always run the original funnel; no freeze, no draw, no FS in the hook",
+    "log": "A:\\G95SWAP.BIN (0x80 B state image)",
+    "audit": "g95-tools/g95_swap_probe_audit.py PASS",
+    "sim": "g95-tools/g95_swap_probe_sim.py PASS",
+    "lint": "g95-tools/g95_addr_lint.py PASS"
+  },
+  "next": {
+    "step1": "read the real S record from the probe log (w/h/stride/bufA/bufB/idx)",
+    "step2": "freeze swap: *idxp = S->idx, eglWaitClient 0x84911102, return 1",
+    "step3": "draw menu into S->buf[idx], dcache clean, periodic repaint",
+    "gate": "no hardware test until the probe log confirms the record layout"
+  },
+  "safety": {
+    "flash_touched": false,
+    "hardware_touched": false,
+    "writes": "none (static only so far)"
+  }
+}

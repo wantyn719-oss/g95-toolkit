@@ -1,0 +1,263 @@
+{
+  "version": "NOVA v12.3-zh",
+  "date": "2026-12-20",
+  "plugin_sha256": "77863ae8f9275b24fdffb4b8c9f48f688e452f17ef3b07c08ce1482d71789370",
+  "font_sha256": "b287e58e5a2648d82742f0666e0b632b3ecd2d51dfabc3764ca7bbb35f88416a",
+  "state_magic": "N123",
+  "mute_mask": "0x0c00045f",
+  "total_checks": 50,
+  "passed": 50,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "g95_addr_self_test",
+      "pass": true,
+      "detail": "g95_addr self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 2 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_crc32",
+      "pass": true,
+      "detail": "131024 B"
+    },
+    {
+      "name": "font_crc32",
+      "pass": true,
+      "detail": "36752 B"
+    },
+    {
+      "name": "mute_mask_bank0",
+      "pass": true,
+      "detail": "0xc00045f"
+    },
+    {
+      "name": "anchor_KEY_ORIG",
+      "pass": true,
+      "detail": "0xf851f7ff"
+    },
+    {
+      "name": "anchor_FW4K_ORIG0",
+      "pass": true,
+      "detail": "0x0220f241"
+    },
+    {
+      "name": "anchor_FW4K_ORIG1",
+      "pass": true,
+      "detail": "0x1112f640"
+    },
+    {
+      "name": "anchor_NAT_VIS1",
+      "pass": true,
+      "detail": "0xfd9df01d"
+    },
+    {
+      "name": "anchor_NAT_VIS2",
+      "pass": true,
+      "detail": "0xf9d6f01d"
+    },
+    {
+      "name": "anchor_NAT_QV_CMP",
+      "pass": true,
+      "detail": "0xd0632802"
+    },
+    {
+      "name": "anchor_NAT_WL_NTSC",
+      "pass": true,
+      "detail": "0x045a3bd4"
+    },
+    {
+      "name": "anchor_NAT_WL_PAL",
+      "pass": true,
+      "detail": "0x045a3bfe"
+    },
+    {
+      "name": "anchor_FHD30B_TAG",
+      "pass": true,
+      "detail": "0x00444846"
+    },
+    {
+      "name": "anchor_TBL21_4K25",
+      "pass": true,
+      "detail": "0x00000024"
+    },
+    {
+      "name": "anchor_TBL1_4K25",
+      "pass": true,
+      "detail": "0x00000024"
+    },
+    {
+      "name": "anchor_TBL21_4K24",
+      "pass": true,
+      "detail": "0x00000025"
+    },
+    {
+      "name": "anchor_TBL1_4K24",
+      "pass": true,
+      "detail": "0x00000025"
+    },
+    {
+      "name": "nat_ref_0",
+      "pass": true,
+      "detail": "@0x841205ac"
+    },
+    {
+      "name": "nat_ref_1",
+      "pass": true,
+      "detail": "@0x841209c0"
+    },
+    {
+      "name": "nat_ref_2",
+      "pass": true,
+      "detail": "@0x84120e00"
+    },
+    {
+      "name": "nat_ref_3",
+      "pass": true,
+      "detail": "@0x84121208"
+    },
+    {
+      "name": "nat_ref_4",
+      "pass": true,
+      "detail": "@0x8425422c"
+    },
+    {
+      "name": "nat_ref_5",
+      "pass": true,
+      "detail": "@0x84289270"
+    },
+    {
+      "name": "nat_ref_6",
+      "pass": true,
+      "detail": "@0x842ace8c"
+    },
+    {
+      "name": "nat_ref_7",
+      "pass": true,
+      "detail": "@0x842b2e30"
+    },
+    {
+      "name": "nat_ref_8",
+      "pass": true,
+      "detail": "@0x5eb51f8"
+    },
+    {
+      "name": "nat_ref_9",
+      "pass": true,
+      "detail": "@0x5eb5310"
+    },
+    {
+      "name": "nat_ref_10",
+      "pass": true,
+      "detail": "@0x5eb5410"
+    },
+    {
+      "name": "nat_ref_11",
+      "pass": true,
+      "detail": "@0x5eb5490"
+    },
+    {
+      "name": "nat_ref_12",
+      "pass": true,
+      "detail": "@0x5ebc780"
+    },
+    {
+      "name": "nat_enc_0",
+      "pass": true,
+      "detail": "@0x8446ef2c"
+    },
+    {
+      "name": "nat_enc_1",
+      "pass": true,
+      "detail": "@0x8446ef68"
+    },
+    {
+      "name": "nat_enc_2",
+      "pass": true,
+      "detail": "@0x8446efa4"
+    },
+    {
+      "name": "nat_enc_3",
+      "pass": true,
+      "detail": "@0x8446efe0"
+    },
+    {
+      "name": "nat_enc_4",
+      "pass": true,
+      "detail": "@0x8446f058"
+    },
+    {
+      "name": "nat_enc_5",
+      "pass": true,
+      "detail": "@0x8446f094"
+    },
+    {
+      "name": "nat_enc_6",
+      "pass": true,
+      "detail": "@0x8446f274"
+    },
+    {
+      "name": "nat_w7_0",
+      "pass": true,
+      "detail": "@0x5ec9448"
+    },
+    {
+      "name": "nat_w7_1",
+      "pass": true,
+      "detail": "@0x5ec9178"
+    },
+    {
+      "name": "nat_w7_2",
+      "pass": true,
+      "detail": "@0x5ec9420"
+    },
+    {
+      "name": "nat_w7_3",
+      "pass": true,
+      "detail": "@0x5ec9498"
+    },
+    {
+      "name": "nat_w7_4",
+      "pass": true,
+      "detail": "@0x5ec91f0"
+    },
+    {
+      "name": "nat_w7_5",
+      "pass": true,
+      "detail": "@0x5ec9470"
+    },
+    {
+      "name": "nat_w7_6",
+      "pass": true,
+      "detail": "@0x5ec94e8"
+    },
+    {
+      "name": "postboot_lpcm_anchor",
+      "pass": true,
+      "detail": "0x0050004c,0x004d0043"
+    },
+    {
+      "name": "factory_lvm32_mode4",
+      "pass": true,
+      "detail": "LVM32.mode=4"
+    },
+    {
+      "name": "iconless_qids_dropped",
+      "pass": true,
+      "detail": "n_qids=8"
+    },
+    {
+      "name": "glyph_card",
+      "pass": true,
+      "detail": "glyphs=254/254, max_card=219/240px"
+    }
+  ]
+}

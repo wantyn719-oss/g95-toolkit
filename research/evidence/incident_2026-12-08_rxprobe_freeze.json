@@ -1,0 +1,59 @@
+{
+  "incident": "rxprobe base update -> camera would not power on",
+  "date": "2026-12-08",
+  "status": "RESOLVED via channel-4 blind flash (official MC381.upd)",
+  "what_was_flashed": {
+    "file": "archive/probes/rxprobe/G95__V13.bin",
+    "size": 103067136,
+    "sha256": "e63390b8632dbf728120975f0a1eecee54d9d1763495beae9e615c74cec243dc",
+    "signed": false,
+    "policy_injection": "arm2 succeeded before update (0x83F1801A=1, 0x83F1801C=1, control 0x2BFE)",
+    "contents": [
+      "loader v2 key hook/bridge/payload unchanged",
+      "message-receive BL at link 0x040F9018 patched to BL PA 0x847C0F00",
+      "32-byte stub at PA 0x847C0F00 writes magic 0x4C4F4732 to 0x847C0D94, then b.w 0x84373C1A"
+    ]
+  },
+  "symptom": "After the playback update the camera froze; it then would not power on at all (no normal boot, no playback response).",
+  "rescue": {
+    "attempted": [
+      "battery pull 5-10 s (did not restore boot)",
+      "official MC381.upd written to card root with SHA verification",
+      "channel-4 blind flash: drive dial self-timer + hold DISP+AF/AE LOCK at power-on"
+    ],
+    "result": "blind flash completed; camera recovered",
+    "official_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c"
+  },
+  "byte_exact_diff_vs_working_loader_v2": [
+    {
+      "file_offset": "0x0f9018",
+      "old": "7af2fffd",
+      "old_disasm": "bl 0x04373C1A (message receive)",
+      "new": "47f072df",
+      "new_disasm": "bl 0x04940F00 (stub)"
+    },
+    {
+      "file_offset": "0x940f00..0x940f20",
+      "old": "FF x32",
+      "new": "32-byte stub: push {r0-r3,lr}; sub sp,#4; magic 0x4C4F4732 -> 0x847C0D94; pop; b.w 0x84373C1A"
+    }
+  ],
+  "ruled_out": {
+    "stub_encoding": "capstone: b.w target 0x84373C1A; BL site decodes correctly in both link and PA space; Unicorn sim passed",
+    "magic_slot_corruption": "0x940D94 is 0xFF fill in the working image; not loader code/data",
+    "version_downgrade": "working loader_v2 and rxprobe both shell 0x0130 / body 0x0100",
+    "loader_v2_base_itself": "same base booted and ran before; only the 36 bytes above differ"
+  },
+  "most_likely_cause": "The message-receive call at 0x040F9018 runs very early in boot. The loader window at 0x847C0000+ is not ready yet at that moment (not mapped / not loaded / not writable), so the BL to 0x847C0F00 faults before any display init. The earlier key hook only fires after boot in service mode, when the window is ready.",
+  "alternative": "flash update incomplete (battery/other); cannot be confirmed now because the official package overwrote the image",
+  "lessons": [
+    "Never hook early-boot hot paths (message receive, scheduler, interrupts).",
+    "Only hook cold paths reached after boot completes (SD mount, UI ready, key scan).",
+    "Do not place new code in a high memory window until it is proven mapped/writable at the target time.",
+    "One variable per flash experiment; keep everything else byte-identical.",
+    "Before any flash: charged battery + official MC381.upd on the card + blind-flash steps ready.",
+    "Prefer RAM-only/service-mode verification over flashing whenever possible.",
+    "The loader window magic slot was harmless; the timing of the hook target was the problem."
+  ],
+  "state_after_rescue": "Camera is back on official V1.2; the loader_v2 base is no longer in flash. Any further work must start from a fresh, statically verified base design."
+}

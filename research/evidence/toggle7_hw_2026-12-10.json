@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-10",
+  "kind": "hardware_test_flags7_toggle",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/lut_toggle_flags7/G95LDR.BIN",
+    "sha256": "40cbe42f39c70a41bc92de360f56edb92f575c2122c8f63a761b80f96f7523be",
+    "flags": 7,
+    "mode": 7,
+    "lut": "Velvia 50, index 0x007A, SHA 6bee52f2…",
+    "note": "G85/NOVA actual setting: flags 7 = absolute output (colour + tone), vs flags 5 = chroma only"
+  },
+  "fixed_build": {
+    "path": "archive/experiments/lut_toggle_flags7/G95LDR.BIN",
+    "sha256": "845cbaf9fbb6b484579c8f83b923c05983a1c7847c62f4b122ebf73271c21388",
+    "state_magic": "TOG2 (0x32474F54)",
+    "status": "written to card; static audit + plugin sim + full-chain loader sim PASS; clean ON/OFF/ON not yet run"
+  },
+  "photos": {
+    "A": "F:/DCIM/110_PANA/P1104239.JPG",
+    "B": "F:/DCIM/110_PANA/P1104240.JPG",
+    "C": "F:/DCIM/110_PANA/P1104241.JPG",
+    "exif": "all 1/20 s, f/5.6, ISO 200, EV 0"
+  },
+  "observed_states": "A=OFF, B=ON, C=OFF (not the expected ON/OFF/ON)",
+  "why_order": "The flags-5 and flags-7 builds share the same TG_MAGIC state word. The plugin was swapped without a full RAM reset, so the wrapper kept the previous FLAG/INIT/SAVED and the old stock buffer; it did not reinitialise. The toggle itself still alternated correctly.",
+  "metrics": {
+    "A_off": {"mean_saturation": 0.505, "colorfulness": 29.6, "luma_mean": 21.1},
+    "B_on": {"mean_saturation": 0.739, "colorfulness": 35.8, "luma_mean": 27.9},
+    "C_off": {"mean_saturation": 0.503, "colorfulness": 29.6, "luma_mean": 21.1},
+    "A_vs_B": {"delta_saturation": 0.235, "delta_colorfulness": 6.2, "delta_luma": 6.7, "mean_abs_diff": 7.79},
+    "B_vs_C": {"delta_saturation": -0.236, "delta_colorfulness": -6.2, "delta_luma": -6.7, "mean_abs_diff": 8.70},
+    "A_vs_C": {"delta_saturation": -0.002, "delta_colorfulness": 0.0, "delta_luma": 0.0, "mean_abs_diff": 3.21}
+  },
+  "comparison_flags5_run": {
+    "note": "Earlier same-table flags=5 run (P1104236 ON / P1104237 OFF) changed saturation/color but luma only -0.3.",
+    "flags5_on_off_luma_delta": -0.301,
+    "flags7_on_off_luma_delta": 6.7
+  },
+  "conclusion": {
+    "flags7_applies_colour_and_tone": true,
+    "g85_absolute_mode_reproduced": true,
+    "off_restore_stable_within_run": true,
+    "off_is_true_fresh_stock": false,
+    "reason": "state/stock buffer inherited from the previous plugin build; a versioned state magic + fresh battery pull is needed for a clean ON/OFF/ON and a fresh stock capture",
+    "no_flash_write": true
+  },
+  "next": [
+    "Version the toggle state magic per build (TOG1 for flags5, TOG2 for flags7) so a plugin swap resets FLAG/INIT/SAVED and recaptures stock.",
+    "Repeat with a 10 s battery pull for a clean ON/OFF/ON.",
+    "Then build the 24 Fuji looks (catalog research/map/g95-fuji-look-catalog.md) and test Provia 100F / Classic Chrome / Classic Neg / Acros."
+  ]
+}

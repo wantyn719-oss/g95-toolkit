@@ -1,0 +1,44 @@
+{
+  "incident": "bug2 v13.12 message-payload filter had no effect on hardware",
+  "date": "2026-12-22",
+  "kind": "hardware_negative_result",
+  "camera": "Panasonic DC-G95, base flash 68eb2f0a… unchanged",
+  "plugin": {
+    "version": "v13.12-zh",
+    "sha256": "a3b0e386aecf23b75c4f6d34192067152e3ab7c17c263f4bfa5c3d4965c2c531",
+    "change": "hook 0x0426FA98 (0xEC001 sender) cleared Playback bit 0x20 in the message payload copy while S_FLAGS bit0 was set",
+    "offline": "g95_bug2_gate 12/12 + installer block sim 3/3 + full verify PASS"
+  },
+  "user_report": {
+    "verbatim": "还是闪了一下",
+    "interpretation": "with the NOVA menu open, pressing Playback still flashed the previous photo; no crash"
+  },
+  "analysis": {
+    "status": "message-payload path is not sufficient (or the hook did not install at runtime)",
+    "prior_evidence": [
+      "2026-12-19 r9: restoring shared mailbox 0x03EA9210 did not stop the flash",
+      "2026-12-12 key-drop: suppressing the ring write 0x042D11C8 did not stop playback",
+      "v13.12 clears the 0xEC001 payload word3 bit5 before the consumer, still flashes"
+    ],
+    "candidates": [
+      "the runtime word at 0x840EFA98 differs from 03_program.bin so the installer skipped the hook",
+      "the stock playback switch consumes the raw key state (ks 0x06258348) outside the 0xEC001 message copy"
+    ]
+  },
+  "next": {
+    "version": "v13.13-zh (sha f4212f9c…)",
+    "fix_attempt": "inside the already-shipped key_stub (same place that swallows MENU/DISP/AF-AE): when S_FLAGS bit0 is set, clear ks word3 bit5 (Playback/Delete) with IRQ off before the scan's sender copies the state",
+    "diagnostic": "installer records whether the v13.12 0xEC001 hook matched the runtime word: state[0xFD] = 1 installed / 0 skipped, state[0xFE] = observed low byte; dumped to A:\\G95MENU.BIN at install, read back from the card",
+    "offline": "g95_bug2_gate_v1313 9/9 PASS (Unicorn executes the real built swallow block: open→0x0, closed→0x20, no-bit→no-op); full v13.13 verify PASS"
+  },
+  "regression": {
+    "menu_navigation": "unchanged (Playback was never a NOVA menu control)",
+    "playback_closed_menu": "key_stub only swallows while S_FLAGS bit0=1; menu closed passes Playback normally",
+    "irq_pattern": "mirrors the shipped MENU/DISP/AF-AE swallow (mrs/cpsid i … msr cpsr_c)"
+  },
+  "safety": {
+    "flash_touched": false,
+    "ks_writes": "only inside the existing key_stub context, 1 word, IRQ-off, same pattern as the shipped trigger swallow",
+    "battery_pull": "recovers"
+  }
+}

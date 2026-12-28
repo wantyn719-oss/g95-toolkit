@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-14",
+  "plugin": "C:\\g95\\artifacts/plugins/nova_v1\\G95LDR.BIN",
+  "sha256": "d1f86c05d8c0dbb4fd459336eeccee140a35c43510db75ee486de75841c0f412",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "name": "key_site_orig",
+      "pass": true,
+      "detail": "0x840f0c3e"
+    },
+    {
+      "name": "key_callee_prologue",
+      "pass": true,
+      "detail": "0x840efce4"
+    },
+    {
+      "name": "funnel_orig",
+      "pass": true,
+      "detail": "0x848de420"
+    },
+    {
+      "name": "eglWaitClient_export",
+      "pass": true,
+      "detail": "0x8490f872"
+    },
+    {
+      "name": "lut_live_orig",
+      "pass": true,
+      "detail": "0x8405c506"
+    },
+    {
+      "name": "lut_still_orig",
+      "pass": true,
+      "detail": "0x8405c99e"
+    },
+    {
+      "name": "fs_open_exists",
+      "pass": true,
+      "detail": "0x84168268"
+    },
+    {
+      "name": "fs_read_exists",
+      "pass": true,
+      "detail": "0x84168490"
+    },
+    {
+      "name": "fs_write_exists",
+      "pass": true,
+      "detail": "0x84168552"
+    },
+    {
+      "name": "dcache_clean_exists",
+      "pass": true,
+      "detail": "0x8434affc"
+    },
+    {
+      "name": "ram_within_window",
+      "pass": true,
+      "detail": {
+        "load": "0x847d0000",
+        "file_end": "0x847e3cc4",
+        "work_lut": "0x847e4000",
+        "stock_buf": "0x847e5000",
+        "ram_end": "0x847e66f0",
+        "limit": "0x847f0000"
+      }
+    },
+    {
+      "name": "state_below_guard",
+      "pass": true,
+      "detail": "0x847c0d90"
+    }
+  ]
+}

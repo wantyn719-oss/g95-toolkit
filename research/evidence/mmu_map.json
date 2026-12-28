@@ -1,0 +1,61 @@
+{
+  "ts": "2026-12-06",
+  "title": "G95 MMU 页表与地址空间（从 02_loader3.bin 提取 + 实机核实）",
+  "page_table_base": "0x83E70000",
+  "section_size": "1 MiB",
+  "descriptor_format": "ARMv7 1MiB Section, low 2 bits = 0b10",
+  "regions": [
+    {
+      "va": "0x00000000..0x0FFFFFFF",
+      "attr": "0x15C06",
+      "bits": "SECTION C AP=7 TEX=5 nG",
+      "meaning": "Cached RWX, 1:1 (identity) mapping. program lives here at 0x04000000."
+    },
+    {
+      "va": "0x10000000..0x3FFFFFFF",
+      "attr": "0x11C02",
+      "bits": "SECTION AP=7 TEX=1 nG",
+      "meaning": "Uncached / Device. No C bit."
+    },
+    {
+      "va": "0x80000000..0x8FFFFFFF",
+      "attr": "0x15C06",
+      "bits": "SECTION C AP=7 TEX=5 nG",
+      "meaning": "Cached RWX high-VA ALIAS of Bank 0 (same physical RAM)."
+    },
+    {
+      "va": "0x90000000..0xBFFFFFFF",
+      "attr": "0x11C02",
+      "meaning": "Uncached alias."
+    },
+    {
+      "va": "0xC0000000..0xCFFFFFFF",
+      "attr": "0x15C06",
+      "meaning": "Cached RWX."
+    },
+    {
+      "va": "0xD0000000..0xEFFFFFFF",
+      "attr": "0x11C02",
+      "meaning": "Uncached."
+    }
+  ],
+  "hardware_verified_reads": {
+    "0x83E70000": "06 5c 01 00 06 5c 11 00 ... = the page table itself (descriptors 0x00015C06, 0x00115C06, ...)",
+    "0x83E80000": "74 f0 9f e5 = ldr pc,[pc,#0x74] = program offset 0 -> this window aliases program",
+    "0x84000000": "a0 42 f1 dc = program at another offset -> high-VA alias also sees program",
+    "0x04940000": "11 14 17 1a 1e 21 24 27 ... = a data table, NOT our stub (stub was written via the 0x83E8xxxx window)"
+  },
+  "key_conclusions": [
+    "G95 uses the SAME section attributes as Luminol's S5 (0x15C06 Cached / 0x11C02 Uncached) -> same-generation Venus Engine.",
+    "Virtual == physical in Bank 0 low VA (identity mapping). The 0x8xxxxxxx range is a CACHED ALIAS of the same RAM, not a separate space.",
+    "The service-mode USB window 0x83E80000+off reaches program offset `off`, so our RAM patches WERE landing on the executed image (proved by the calibration test: hooking 0x83F78910 broke service mode until the battery was pulled).",
+    "0x83E70000 is the page table base, and loader3 also uses 0x83E70000 + 16 KiB * core_id as per-core scratch (0x83E70000..0x83E80000).",
+    "ROOT CAUSE OF THE BLACK SCREENS: after writing new instructions we never did cache maintenance. Luminol's rule #8 requires DCCMVAC + DSB + ICIALLUIS (broadcast to all 4 cores) + ICIALLU + BPIALL + DSB + ISB. A CPU fetching stale/garbage I-cache contents after a RAM code patch is exactly the observed failure."
+  ],
+  "sources": [
+    "firmware/decoded/02_loader3.bin @ 0x514 (page-table build loop), 0x4F8 (TTBR0 = 0x83E70000)",
+    "Luminol docs/S5_HARDWARE_AND_FIRMWARE_ARCH.md:69-79 (identical 0x15C06 / 0x11C02)",
+    "Luminol docs/DEVKIT_ENGINEERING_GUIDE.md:74 (cache-sync rule)",
+    "live read-only service-mode reads on 2026-12-06"
+  ]
+}

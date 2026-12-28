@@ -1,0 +1,932 @@
+{
+  "meta": {
+    "model": "Panasonic LUMIX DC-G95 / G90 / G91 (MC381)",
+    "firmware": "official V1.2, 2020-07-21",
+    "image": "G95__V12.bin",
+    "image_sha256": "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c",
+    "image_bytes": 103067136,
+    "program_component": "03_program.bin",
+    "program_bytes": 9895936,
+    "link_base": "0x04000000",
+    "runtime_uncached_base": "0x83E80000",
+    "runtime_cached_base": "0x03E80000",
+    "file_offset_rule": "offset = link_VA - 0x04000000 = runtime_addr - 0x83E80000",
+    "arch": "ARM Cortex-A7 Thumb-2",
+    "compiled": "2026-12-05",
+    "note": "Addresses are LINK VAs unless prefixed 'runtime'. confidence: confirmed=disassembly/xref/hardware evidence; inferred=reasoned from structure; unverified=static cannot prove.",
+    "source_document": "G95-固件拓展项目-能力地图.md"
+  },
+  "categories": {
+    "upd_container": [
+      {
+        "addr": "0x000",
+        "name": "UPD magic",
+        "role": "bytes 'UPD\\0'",
+        "confidence": "confirmed",
+        "related": [
+          "0x00C",
+          "0x220"
+        ]
+      },
+      {
+        "addr": "0x00C",
+        "name": "model code",
+        "role": "'MC381' + NUL padding (16B field)",
+        "confidence": "confirmed",
+        "related": [
+          "0x041C02D4"
+        ]
+      },
+      {
+        "addr": "0x01C",
+        "name": "advertised shell version #1",
+        "role": "u16 LE BCD; stock 0x0122 (V1.2). Raise to 0x0130 so the update menu accepts the package",
+        "confidence": "confirmed",
+        "evidence": "Luminol build_s5_v29_safe_updater.mjs:954-957; verified on G95 test package",
+        "related": [
+          "0x01E",
+          "0x2BC",
+          "0x2BE"
+        ]
+      },
+      {
+        "addr": "0x01E",
+        "name": "advertised shell version #2",
+        "role": "u16 LE BCD, must equal 0x01C",
+        "confidence": "confirmed",
+        "related": [
+          "0x01C"
+        ]
+      },
+      {
+        "addr": "0x040",
+        "name": "outer CRC32",
+        "role": "CRC32 over file[0x200:]; must be recomputed after any body change",
+        "confidence": "confirmed",
+        "related": [
+          "0x2A0"
+        ]
+      },
+      {
+        "addr": "0x200",
+        "name": "inner marker",
+        "role": "'panasonic'",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x220",
+        "name": "ECDSA P-256 signature",
+        "role": "64B signature; covers repeated header + directory from 0x2A0",
+        "confidence": "confirmed",
+        "related": [
+          "0x2A0"
+        ]
+      },
+      {
+        "addr": "0x2A0",
+        "name": "repeated header",
+        "role": "64B copy of 0x000..0x03F; camera rejects if it diverges from outer",
+        "confidence": "confirmed",
+        "related": [
+          "0x2BC",
+          "0x2BE"
+        ]
+      },
+      {
+        "addr": "0x2BC",
+        "name": "advertised shell version #3",
+        "role": "u16 LE BCD mirror of 0x01C; INSIDE signature range",
+        "confidence": "confirmed",
+        "related": [
+          "0x01C"
+        ]
+      },
+      {
+        "addr": "0x2BE",
+        "name": "advertised shell version #4",
+        "role": "u16 LE BCD mirror of 0x01E; INSIDE signature range",
+        "confidence": "confirmed",
+        "related": [
+          "0x01E"
+        ]
+      },
+      {
+        "addr": "0x2E8",
+        "name": "component count",
+        "role": "u32 = 38",
+        "confidence": "confirmed",
+        "related": [
+          "0x2EC"
+        ]
+      },
+      {
+        "addr": "0x2EC",
+        "name": "component directory",
+        "role": "38 records x 0x5C bytes: name[12], rel_off, size, dest, flags, plaintext SHA-256, IV",
+        "confidence": "confirmed",
+        "related": [
+          "0x1200"
+        ]
+      },
+      {
+        "addr": "0x1200",
+        "name": "first component payload",
+        "role": "start of partition data (loader1)",
+        "confidence": "confirmed",
+        "related": [
+          "0x2EC"
+        ]
+      }
+    ],
+    "boot_chain": [
+      {
+        "addr": "0x040F8910",
+        "name": "boot entry / early init",
+        "role": "external boot/RTOS entry; first instruction is bl 0x040F8B3C. No in-image caller",
+        "confidence": "confirmed",
+        "evidence": "full-image BL scan",
+        "related": [
+          "0x040F8B3C"
+        ]
+      },
+      {
+        "addr": "0x040F8B3C",
+        "name": "boot mode dispatcher",
+        "role": "three gates decide channel-4 blind flash vs normal boot; also hosts service-mode / drive-dial key detectors",
+        "confidence": "confirmed",
+        "evidence": "only caller 0x040F8910; hooking its call site broke BOTH service mode and channel 4 (v1 probe, hardware-verified)",
+        "related": [
+          "0x040F8910",
+          "0x040FBC8C",
+          "0x04270DBE",
+          "0x04270E30"
+        ]
+      },
+      {
+        "addr": "0x040F8B52",
+        "name": "gate 1",
+        "role": "bmi; tests 0x7F094100 bit6",
+        "confidence": "confirmed",
+        "related": [
+          "0x040F8B8A"
+        ]
+      },
+      {
+        "addr": "0x040F8B5A",
+        "name": "gate 2",
+        "role": "bne after bl 0x04270DBE must return 1",
+        "confidence": "confirmed",
+        "related": [
+          "0x04270DBE"
+        ]
+      },
+      {
+        "addr": "0x040F8B66",
+        "name": "gate 3",
+        "role": "bne after bl 0x0435B530 must return 1",
+        "confidence": "confirmed",
+        "related": [
+          "0x0435B530"
+        ]
+      },
+      {
+        "addr": "0x040F8B7C",
+        "name": "channel-4 call",
+        "role": "bl 0x040FBC8C; only taken when all three gates pass",
+        "confidence": "confirmed",
+        "related": [
+          "0x040FBC8C"
+        ]
+      },
+      {
+        "addr": "0x040F8B9C",
+        "name": "detector #2 call",
+        "role": "bl 0x04270E30; unconditional on every boot (branch convergence point)",
+        "confidence": "confirmed",
+        "related": [
+          "0x04270E30"
+        ]
+      },
+      {
+        "addr": "0x040FBC8C",
+        "name": "channel-4 blind flash",
+        "role": "63-round LED slow blink, builds a:\\%s.upd / a:\\%se.upd, checks files, then bl 0x0419ACC6. r4=2 protects EEPROM, r4=3 (the *e.upd variant) SKIPS that protection and destroys eep_adj",
+        "confidence": "confirmed",
+        "evidence": "hardware: DISP+AF/AE LOCK with drive dial on self-timer triggers it; official MC381.upd blind-flash restored the camera twice",
+        "related": [
+          "0x040FBE08",
+          "0x040FBE14",
+          "0x0437F5B0",
+          "0x0419ACC6"
+        ]
+      },
+      {
+        "addr": "0x040FBE08",
+        "name": "path template 1",
+        "role": "'a:\\%s.upd' (ADR-referenced)",
+        "confidence": "confirmed",
+        "related": [
+          "0x040FBD1C"
+        ]
+      },
+      {
+        "addr": "0x040FBE14",
+        "name": "path template 2",
+        "role": "'a:\\%se.upd' - DANGEROUS variant, checked FIRST",
+        "confidence": "confirmed",
+        "related": [
+          "0x040FBD32"
+        ]
+      },
+      {
+        "addr": "0x040FBD6A",
+        "name": "update main call (blind)",
+        "role": "bl 0x0419ACC6",
+        "confidence": "confirmed",
+        "related": [
+          "0x0419ACC6"
+        ]
+      }
+    ],
+    "update_flow": [
+      {
+        "addr": "0x0419ACC6",
+        "name": "update main flow",
+        "role": "only 2 callers: 0x040ED672 (menu update) and 0x040FBD6A (blind flash). Parses header, SHA/hash, decrypts, writes partitions",
+        "confidence": "confirmed",
+        "evidence": "full-image BL scan; ECDSA verification happens INSIDE this engine, not at menu listing",
+        "related": [
+          "0x040ED672",
+          "0x040FBD6A",
+          "0x041AE514"
+        ]
+      },
+      {
+        "addr": "0x040ED622",
+        "name": "menu update entry",
+        "role": "function entered via callback/pointer (no direct BL caller); gate (flags & 0x6003) must be nonzero; passes a stack struct with +0x18 = ldrh 0x03F60012",
+        "confidence": "confirmed",
+        "related": [
+          "0x040ED672"
+        ]
+      },
+      {
+        "addr": "0x040ED672",
+        "name": "menu update call",
+        "role": "calls 0x0419ACC6; reads 0x05ECAFAC global state word",
+        "confidence": "confirmed",
+        "related": [
+          "0x0419ACC6"
+        ]
+      },
+      {
+        "addr": "0x041AE514",
+        "name": "parse/verify engine",
+        "role": "large function; contains the ONLY 0x03F1801A policy read; calls SHA-256 init/update/final region",
+        "confidence": "confirmed",
+        "related": [
+          "0x041AE75E",
+          "0x043EAD38"
+        ]
+      },
+      {
+        "addr": "0x041AE75E",
+        "name": "policy read",
+        "role": "ldrh r0,[r0,#0x1A] of eep_fix base; cmp #1 -> skip a chain of checks. This is the ECDSA bypass point",
+        "confidence": "confirmed",
+        "evidence": "G95 local disassembly; hardware-verified: policy=1 let a signature-invalid package flash completely",
+        "related": [
+          "0x83F1801A"
+        ]
+      },
+      {
+        "addr": "0x040ED0C2",
+        "name": "version-match check",
+        "role": "contains 0x03F1801C == 1 bypass",
+        "confidence": "confirmed",
+        "related": [
+          "0x83F1801C"
+        ]
+      },
+      {
+        "addr": "0x041AE132",
+        "name": "UPD header parse",
+        "role": "recognises UPD\\0 magic",
+        "confidence": "confirmed",
+        "related": [
+          "0x0419ACC6"
+        ]
+      },
+      {
+        "addr": "0x04328A18",
+        "name": "path sprintf",
+        "role": "r0=outbuf, r1=fmt(ADR), r2..=varargs -> r0=length. 89 callers. Uses LINK VAs, not 0x83Exxxxx",
+        "confidence": "confirmed",
+        "related": [
+          "0x040FBD1C"
+        ]
+      },
+      {
+        "addr": "0x0437F5B0",
+        "name": "file existence/validity check",
+        "role": "r0=path -> 1/0; internally 0x0437F534 -> 0x042E9238 -> 0x042E93B2; stack frame 0xB8",
+        "confidence": "confirmed",
+        "related": [
+          "0x0437F534",
+          "0x042E9238"
+        ]
+      },
+      {
+        "addr": "0x04367678",
+        "name": "model struct builder",
+        "role": "reads 0x03F60000/2/4/6/C, copies 'MC381' @0x043676BC",
+        "confidence": "confirmed",
+        "related": [
+          "0x03F60000"
+        ]
+      },
+      {
+        "addr": "0x041C02D4",
+        "name": "MC381 string",
+        "role": "model code used for a:\\%s.upd",
+        "confidence": "confirmed",
+        "related": [
+          "0x043676BC"
+        ]
+      },
+      {
+        "addr": "0x043676BC",
+        "name": "MC381 string (2nd)",
+        "role": "used by the blind-flash path builder",
+        "confidence": "confirmed",
+        "related": [
+          "0x041C02D4"
+        ]
+      }
+    ],
+    "eep_fix_policy": [
+      {
+        "addr": "runtime 0x83F1801A",
+        "name": "verification policy",
+        "role": "eep_fix + 0x1801A (sector 0xC0). 0=signed / 1=skip ECDSA. Volatile; power cycle resets to 0",
+        "confidence": "confirmed",
+        "evidence": "hardware: arm2 writes 1+1, read-back OK, disarm restores; signature-invalid package flashed successfully",
+        "related": [
+          "0x041AE75E",
+          "0x83F1801C"
+        ]
+      },
+      {
+        "addr": "runtime 0x83F1801C",
+        "name": "version-gate override",
+        "role": "eep_fix + 0x1801C. ==1 bypasses version-match check (Luminol writes the same offset on S5)",
+        "confidence": "confirmed",
+        "evidence": "G95 local disassembly 0x040ED0D0 / 0x040ED376; hardware arm2",
+        "related": [
+          "0x040ED0C2",
+          "0x83F1801A"
+        ]
+      },
+      {
+        "addr": "runtime 0x83F1801E",
+        "name": "mode byte selector",
+        "role": "==1 -> 0x05ECAFA4=0; ==2 -> =1",
+        "confidence": "confirmed",
+        "related": [
+          "0x040ED460"
+        ]
+      },
+      {
+        "addr": "runtime 0x83F18018",
+        "name": "factory/debug bitfield",
+        "role": "byte, bits 0..4 gate factory commands",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "runtime 0x83F18008",
+        "name": "mode halfword",
+        "role": "compared with 1/2 in 0x0419AC36",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "runtime 0x83F1800A",
+        "name": "command halfword",
+        "role": "compared in 0x0435EED8 / 0x0435F02A",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x040ED4D4",
+        "name": "literal 0x03F60012",
+        "role": "advertised version word passed to update main",
+        "confidence": "confirmed",
+        "related": [
+          "0x03F60012"
+        ]
+      },
+      {
+        "addr": "0x0442A64C",
+        "name": "literal 0x03F60000",
+        "role": "body version RAM base",
+        "confidence": "confirmed",
+        "related": [
+          "0x03F60000"
+        ]
+      }
+    ],
+    "version": [
+      {
+        "addr": "0x040E0000",
+        "name": "body version #1",
+        "role": "2x u16 LE BCD 0x0122 = Ver.1.2; program FILE OFFSET 0xE0000. Downgrade to 0x0100 so official V1.2 can be reflashed",
+        "confidence": "confirmed",
+        "evidence": "byte-identical in decoded program, RAM dump and 0x83F00000 EEPROM backup; hardware: flashed probe showed Ver.1.0",
+        "related": [
+          "0x03F60000",
+          "0x040E0012"
+        ]
+      },
+      {
+        "addr": "0x040E0002",
+        "name": "body version #2",
+        "role": "second u16 copy",
+        "confidence": "confirmed",
+        "related": [
+          "0x040E0000"
+        ]
+      },
+      {
+        "addr": "0x040E0012",
+        "name": "MIN_VER",
+        "role": "0x0000, read-only, DO NOT patch",
+        "confidence": "confirmed",
+        "related": [
+          "0x040ED340"
+        ]
+      },
+      {
+        "addr": "0x040E0014",
+        "name": "Thumb code start",
+        "role": "1f b5 (push...) - patching only the first 4 bytes of 0xE0000 does not touch code",
+        "confidence": "confirmed",
+        "related": [
+          "0x040E0000"
+        ]
+      },
+      {
+        "addr": "runtime 0x03F60000",
+        "name": "body version RAM block",
+        "role": "cached view of program+0xE0000; read by the version formatting function and model struct builder",
+        "confidence": "confirmed",
+        "related": [
+          "0x040E0000",
+          "0x0442A3D4"
+        ]
+      },
+      {
+        "addr": "0x0442A650",
+        "name": "'\\r\\nVersion : %x.%02x'",
+        "role": "version format string; only reference is adr r1,#0x1f0 at 0x0442A45E",
+        "confidence": "confirmed",
+        "related": [
+          "0x0442A3D4"
+        ]
+      },
+      {
+        "addr": "0x0442A3D4",
+        "name": "version string builder",
+        "role": "reads 0x03F60000 (byte + halfword, ubfx major), sprintf, then message dispatch r0=0xC7. Likely UART/debug log",
+        "confidence": "confirmed",
+        "related": [
+          "0x0442A650"
+        ]
+      },
+      {
+        "addr": "0x040ED340",
+        "name": "version gate",
+        "role": "compares advertised version with MIN_VER / body version",
+        "confidence": "confirmed",
+        "related": [
+          "0x040E0012"
+        ]
+      },
+      {
+        "addr": "0x040981E2",
+        "name": "embedded eep_fix version record",
+        "role": "program-internal copy of eep_fix+0x181E2, also 22 01 22 01. NO code xref; Luminol does not patch it. Do not modify",
+        "confidence": "confirmed",
+        "related": [
+          "14_eep_fix.bin:0x181E2"
+        ]
+      }
+    ],
+    "key_and_dial": [
+      {
+        "addr": "0x04270DBE",
+        "name": "combo detector #1",
+        "role": "channel-4 gate: drive-dial ADC <= 0x3A (likely DRIVE_DIAL_SELF), 2nd ADC == 0x800, GPIO bit1 low 10x, two internal flags",
+        "confidence": "confirmed",
+        "evidence": "hardware: self-timer dial + DISP+AF/AE LOCK produced black screen + red LED",
+        "related": [
+          "0x040F8B54"
+        ]
+      },
+      {
+        "addr": "0x04270E30",
+        "name": "combo detector #2",
+        "role": "unconditional on every boot (called at 0x040F8B9C)",
+        "confidence": "confirmed",
+        "related": [
+          "0x040F8B9C"
+        ]
+      },
+      {
+        "addr": "0x04270E60",
+        "name": "combo detector #3",
+        "role": "bitmask 0x1010, two ADC channels",
+        "confidence": "confirmed",
+        "related": [
+          "0x040F8BA4"
+        ]
+      },
+      {
+        "addr": "0x042705B8",
+        "name": "runtime key/dial GPIO poll",
+        "role": "periodic hardware status polling; writes state struct, notifies on change via 0x0435B4D0. NOT in the boot-mode decision chain",
+        "confidence": "confirmed",
+        "evidence": "v2 probe hooked its call site 0x04270C24: camera went black with repeating lens/motor noise -> this hook is UNSAFE",
+        "related": [
+          "0x04270C24"
+        ]
+      },
+      {
+        "addr": "0x04270C24",
+        "name": "periodic task (v2 hook site - FAILED)",
+        "role": "first instruction bl 0x042705B8; entered by external RTOS task (no in-image BL caller)",
+        "confidence": "confirmed",
+        "related": [
+          "0x042705B8"
+        ]
+      },
+      {
+        "addr": "0x0435B530",
+        "name": "debounced single-key read",
+        "role": "reads 0x7F095008 bit1 ten times; 4 boot-path callers",
+        "confidence": "confirmed",
+        "related": [
+          "0x040F8B60"
+        ]
+      },
+      {
+        "addr": "0x0435B4D0",
+        "name": "switch-change notifier",
+        "role": "sets event flag 0x400",
+        "confidence": "confirmed",
+        "related": [
+          "0x042705B8"
+        ]
+      },
+      {
+        "addr": "0x042A5B4A",
+        "name": "LED control",
+        "role": "r0=LED 0..3, r1=mode 0..5; 23 callers; used by the 63-round blink in 0x040FBC8C",
+        "confidence": "confirmed",
+        "related": [
+          "0x040FBC8C"
+        ]
+      },
+      {
+        "addr": "0x048F60E8",
+        "name": "key-name table",
+        "role": "110 NUL-terminated ASCII names, e.g. KEY_DISPLAY@0x048F66D0, KEY_PLAY@0x048F66DC, KEY_AF_AE_LOCK@0x048F6374, DRIVE_DIAL_SELF@0x048F6308, DRIVE_DIAL_SINGLE@0x048F6295, KEY_RIGHT@0x048F6688. NO KEY_AF_ON (G95 has no AF-ON button)",
+        "confidence": "confirmed",
+        "related": []
+      }
+    ],
+    "fs_api": [
+      {
+        "addr": "0x0437F534",
+        "name": "drive-letter resolver",
+        "role": "r0=path, r1/r2=out -> r0>=0; strchr(':') + tolower",
+        "confidence": "confirmed",
+        "related": [
+          "0x0437F5B0"
+        ]
+      },
+      {
+        "addr": "0x0437F642",
+        "name": "simple existence/attr check",
+        "role": "r0=path -> status; checks 0xA50B",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x042E9238",
+        "name": "file open",
+        "role": "push.w {r0-r3,r4-r12,lr} + sub sp,#0x44; params via r0-r3 and stack [sp,#0x44..0x7c]; returns 0 / 0xA401",
+        "confidence": "confirmed",
+        "related": [
+          "0x042901C8"
+        ]
+      },
+      {
+        "addr": "0x042E93B2",
+        "name": "file close",
+        "role": "r0=handle, r1=?; validates state <2; returns 0xA401 on error",
+        "confidence": "confirmed",
+        "related": [
+          "0x042901E0"
+        ]
+      },
+      {
+        "addr": "0x042E8C2A",
+        "name": "read/write candidate",
+        "role": "r0=dev, r1=?, r2, r3 + 2 stack args; r2|r3 and both stack args must be nonzero. Buffer+size shape, but read vs write UNRESOLVED",
+        "confidence": "inferred",
+        "related": [
+          "0x04290200"
+        ]
+      },
+      {
+        "addr": "0x042E8736",
+        "name": "opendir/findfirst candidate",
+        "role": "r0,r1,r2 (r1/r2 nonzero); locks 0x432905C then calls low-level 0x411FF38",
+        "confidence": "inferred",
+        "related": [
+          "0x0429022C"
+        ]
+      },
+      {
+        "addr": "0x042E944C",
+        "name": "stat candidate",
+        "role": "r5=out struct, zeroes 8B then fills 0x1C-byte structure",
+        "confidence": "inferred",
+        "related": [
+          "0x0429028A"
+        ]
+      },
+      {
+        "addr": "0x042E7A7C",
+        "name": "device/volume handle check",
+        "role": "common prefix of all 0x42E8xxxx/0x42E9xxxx FS functions",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x0437BB1C",
+        "name": "high-level card config reader",
+        "role": "worker for A:\\DCIM\\*.TXT style marker files; 11 callers",
+        "confidence": "inferred",
+        "related": [
+          "0x041D12B0"
+        ]
+      },
+      {
+        "addr": "0x042901C8",
+        "name": "File method table",
+        "role": "C++ thunks: 0x042901C8->open, 0x042901E0->close, 0x04290200->0x042E8C2A, 0x0429022C->0x042E8736, 0x0429028A->0x042E944C; tail-jump 0x04290806 for error conversion",
+        "confidence": "confirmed",
+        "related": [
+          "0x042E9238"
+        ]
+      },
+      {
+        "addr": "0x432905C",
+        "name": "FS lock",
+        "role": "mutex used by all FS wrappers",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x041D1320",
+        "name": "A:\\DCIM\\G_DW.TXT",
+        "role": "marker file template (plus HORI/G_UP/SEP_NG/SEP_OK)",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x042A7AFC",
+        "name": "A:\\%s",
+        "role": "generic SD path template (paired with SEPENV.DAT @0x042A7AF0)",
+        "confidence": "confirmed",
+        "related": []
+      }
+    ],
+    "injection_space": [
+      {
+        "addr": "file 0x921EB8..0x970000",
+        "name": "TAIL_FF window",
+        "role": "312 KiB of all 0xFF, static == RAM dump, zero references. Link VA 0x04921EB8..0x04970000",
+        "confidence": "confirmed",
+        "related": [
+          "0x940000"
+        ]
+      },
+      {
+        "addr": "file 0x940000..0x944000",
+        "name": "preferred 16 KiB stub window",
+        "role": "link VA 0x04940000, runtime uncached 0x847C0000, cached 0x047C0000. Only >=1 KiB clean zero-reference hole",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "file 0xA0000..0xD03FF",
+        "name": "EXCLUDED: runtime .data",
+        "role": "196,200 bytes differ from RAM dump; overwritten at boot",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "file 0x17C..0x20000",
+        "name": "EXCLUDED: overlay code",
+        "role": "51 literal-pool Thumb function pointers point into it",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "file 0xD0400..0xE0000",
+        "name": "EXCLUDED: function-pointer table",
+        "role": "0x040DEA3B..0x040DEAFB step 0x18 point into it",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "file 0x100..0x160",
+        "name": "boot scatter table",
+        "role": "6 groups of 4 u32; last group first word 0x047A1EB8 = cached VA of TAIL start. Whether TAIL is loaded into executable DRAM is UNRESOLVED statically",
+        "confidence": "confirmed",
+        "related": [
+          "0x921EB8"
+        ]
+      },
+      {
+        "addr": "runtime 0x847C0100",
+        "name": "probe magic scratch",
+        "role": "v1/v2 stubs wrote 0x47393550 here. Read back over service USB. After official reflash it reads 0xFFFFFFFF",
+        "confidence": "confirmed",
+        "related": [
+          "0x940000"
+        ]
+      }
+    ],
+    "osd_strings": [
+      {
+        "file": "19_osdover.bin",
+        "addr": "0x04EC0F6",
+        "name": "'Version Up'",
+        "role": "English OSD label",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "file": "19_osdover.bin",
+        "addr": "0x04EC134",
+        "name": "'Start version up ?'",
+        "role": "update confirmation shown after pressing PLAYBACK",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "file": "19_osdover.bin",
+        "addr": "0x04ECF30",
+        "name": "'Version Disp.'",
+        "role": "setup menu item; the 'Firmware Update' item is NOT in the setup menu on this model",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "file": "19_osdover.bin",
+        "addr": "0x04EE306",
+        "name": "'must be .bin file'",
+        "role": "extension hint AFTER a file is selected, not a discovery mechanism",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "file": "19_osdover.bin",
+        "addr": "0x77E66A",
+        "name": "'固件更新需要电池充满电量'",
+        "role": "battery-full precondition; hardware-observed",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "file": "19_osdover.bin",
+        "addr": "0x77E694",
+        "name": "'.BIN' (UTF-16LE)",
+        "role": "'.bin' in '固件更新必须用 .BIN 文件'",
+        "confidence": "confirmed",
+        "related": []
+      }
+    ],
+    "crypto": [
+      {
+        "addr": "0x046FD11C",
+        "name": "P-256 p",
+        "role": "ECDSA curve parameter (LE 32B)",
+        "confidence": "confirmed",
+        "related": [
+          "0x048F6706"
+        ]
+      },
+      {
+        "addr": "0x046FD17C",
+        "name": "P-256 Gx",
+        "role": "generator x",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x046FD19C",
+        "name": "P-256 Gy",
+        "role": "generator y",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x046FD1DC",
+        "name": "P-256 n",
+        "role": "curve order",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x048F6706",
+        "name": "'ecdsa-p256'",
+        "role": "setting name in the same name table as the key names",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x043EAFB0",
+        "name": "SHA-256 IV",
+        "role": "67e6096a..5be0cd19, referenced by 0x043EAD38..54",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x047EAC84",
+        "name": "SHA-256 K table",
+        "role": "round constants",
+        "confidence": "confirmed",
+        "related": []
+      },
+      {
+        "addr": "0x046FCDC4",
+        "name": "ECC routine",
+        "role": "push {r1,r4,r7,lr}; references the parameter area; direct BL caller NOT located (likely vtable/indirect)",
+        "confidence": "inferred",
+        "related": [
+          "0x046FD11C"
+        ]
+      }
+    ]
+  },
+  "verified_procedures": [
+    {
+      "name": "install unsigned package",
+      "steps": [
+        "service mode: dial SINGLE, hold DISP+AF/AE LOCK on power-on, USB->PC (04da:2370)",
+        "g95_policy_probe.py arm2 (writes 0x83F1801A=1 and 0x83F1801C=1, verified, LEFT SET)",
+        "UNPLUG USB without power-off",
+        "press PLAYBACK -> 'Start version up ?' -> YES",
+        "do not cut power / pull card / press keys until it finishes"
+      ]
+    },
+    {
+      "name": "return to stock",
+      "steps": [
+        "put official G95__V12.bin on card root (8.3 name)",
+        "normal power-on, NO USB, press PLAYBACK -> confirm (signature valid, 1.2 > downgraded body 1.0)",
+        "OR channel-4 blind flash: official MC381.upd on card root, dial SELF-TIMER, hold DISP+AF/AE LOCK on power-on -> black screen + red LED ~30s -> auto reflash"
+      ]
+    },
+    {
+      "name": "service-mode indicators",
+      "note": "USB device 04DA:2370 (vendor ff/a0/b0) AND several English engineering items at the bottom of the setup menu. 04DA:2372 = normal PC/Storage mode, NOT service mode."
+    }
+  ],
+  "failed_hooks_do_not_reuse": [
+    {
+      "hook": "0x040F8910 (boot dispatcher call site)",
+      "effect": "camera booted but service mode AND channel-4 blind flash both stopped working; recovered by reflashing official V1.2"
+    },
+    {
+      "hook": "0x04270C24 (runtime periodic task)",
+      "effect": "after progress bar: black screen, repeating lens/motor noise, repeatable after power cycle; recovered by channel-4 blind flash"
+    }
+  ],
+  "current_status": {
+    "camera": "healthy, pure stock V1.2, service mode available, no RAM residue",
+    "policy": "paused: no more modified-program images until a SAFE HOOK FUNCTION is identified (blob location is no longer the unknown)",
+    "emulator": "TWO independent engines, both ALL 3 CASES PASS: g95-tools/g95_mini_emu.py (capstone-based mini interpreter) and g95-tools/g95_emulator_check.py (Unicorn 2.1.4). Registers, stack balance, LR, tail-jump target and magic write all correct -> stub instruction logic is NOT the cause of the hardware failures.",
+    "leading_hypothesis": "RESOLVED: pubkey hunt is a DEAD END (abandoned). Entropy scan: 2574 high-entropy 64B windows in identical blocks -> entropy cannot tell a pubkey apart on G95. GX80 offset 0x65B800 is 0x13 padding with 0 refs on G95 (different layout). ECC verify fn 0x046FCDC4 has NO pubkey pointer (r4=2,r5=0 consts; adr->0x046FD1B8 is Gy param area; args come from the stack via indirect caller - offline cannot follow). NOVA's own blocks.key is read from real RAM, not derived offline.",
+    "nova_reference": "https://github.com/frxncyyy/nova - GX80/GX85/GX7MK2, same stack (04DA:2370, 0x9c halfword, 5-round AES, UPD dir, header bump, ECDSA P-256, policy probe). README/notes + loader_v6_final.json disassembled: blob is 288B (96B code) at 0x3F000; ONE BL hook at 0x1A7EE0 (0x1A7C00 is just the 1KiB hash-block base); loader has NO wait/poll/crash-loop - all in SD payload. Cannot flash to G95 directly (GX80-specific addresses/loader/SDK, loader sources unpublished), but the design principles transfer.",
+    "next": "await user consent to flash (hardware): MIN PROBE first at new hook 0x042A8320 - 96B stub writes magic 0x47393550 to 0x847C0100 and tail-jumps to 0x042A780F; then service mode read-back proves the hook. Then upgrade stub to the real loader (reads GX80LDR.BIN). Risks: power loss mid-flash (bail = official package + channel 4, both hardware-proven). Any flash is nonzero-risk; needs explicit user approval.",
+    "ram_probe": "g95-tools/g95_ram_probe.py: all 5 candidate addresses WRITABLE and fully restored (0x847C0100 TAIL, 0x8444E000, 0x8441D000, 0x845DA000, 0x83F51000); control point 0x2BFE throughout. Report research/evidence/ram_probe_report.json.",
+    "pubkey_noop_for_g95": "G95 does NOT need a pubkey swap at all: policy=1 (0x83F1801A) skips the whole ECDSA check on hardware (stage 19: signature-invalid package flashed fully and camera boots). So the base is a SINGLE flash (not NOVA's two updates): policy=1 -> official update flow flashes 'official program (body 1.0 downgrade) + 96B loader at TAIL 0x940000 (transparent wrapper, tail-jump to SEPENV main-path BL 0x042A8320 -> original 0x042A780F)' -> reboot (policy resets, loader stays in flash) -> pure SD forever."
+  }
+}

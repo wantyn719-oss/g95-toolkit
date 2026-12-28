@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_b4a_key_scan_is_event_driven",
+  "plugin": {
+    "path": "archive/experiments/menu_proto/G95LDR.BIN",
+    "sha256": "7db3d945f11b6245132f9f0fbda42de0e5a9adf0f9301e8253d414a1613dca63",
+    "change": "stub increments stub_hits and records seen_magic before the MENU check; first hit clears the guard",
+    "audit": "g95-tools/g95_menu_proto_audit.py -> MENU PROTO (B4a) STATIC AUDIT PASS",
+    "sim": "g95-tools/g95_menu_proto_sim.py -> MENU PROTO (B4a) STUB SIM PASS"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once (load); half-press to live view; wait 2 s; Playback once (flush); power off; card to PC"
+  },
+  "log": {
+    "path": "A:\\G95MENU.BIN",
+    "size": 128,
+    "sha256": "da97338921bea4ee39c969999272a9904bbece3faae08cffd7be18e58b4e040c",
+    "fields": {
+      "scans": 3,
+      "key_site_word": "0xDB03F057 (our BL, already patched)",
+      "install_status": 0,
+      "stub_hits": 3,
+      "seen_magic": "MENU"
+    }
+  },
+  "prior_art": {
+    "nova_file": "third_party/repos/nova/developer/src/fw.c",
+    "nova_comment": "keys: runs inside the firmware's key task right after every scan (about 100 times per second)",
+    "nova_constant": "HOLD_SCANS 55 /* about 0.55 s */",
+    "nova_tramp": "tramp.S key_tramp replaces the bl at 0x1651da, calls the real scan 0x164f82, then key_after(ks)",
+    "g95_difference": "G95 key scan call site 0x83F78EF6 measured only 3 calls in ~2 s of live view; it is event-driven, not a periodic ~100 Hz task",
+    "lesson": "the 100 Hz/55-scan model is GX80's, not G95's; external constants are clues and the timing model must be verified locally before porting"
+  },
+  "static_evidence": {
+    "task_loop": "0x040F9000 blocks on 0x04373C1A (message receive), reads the message code at [r4+8], and dispatches it",
+    "E001": "0x040F9058 -> 0x040F8EEE (mode 0 key dispatcher)",
+    "E002": "0x040F9060 -> 0x04270C02 (mode 1 scan)",
+    "callers": "0x040F8EEE has exactly one caller 0x040F9058; 0x04270C02 has exactly two callers 0x040F8EF6 and 0x040F9060; no timer/tick call site",
+    "doc": "research/map/g95-key-task-static.md"
+  },
+  "finding": {
+    "stub_runs": true,
+    "state_magic_ok": true,
+    "key_scan_rate": "3 calls in a test that included a ~2 s live-view wait; the key scan is event-driven, not a ~100 Hz poll",
+    "why_menu_never_opened": "the B4a hold detector counts 60 key-scan calls; with an event-driven scan, holding Playback does not produce 60 calls, so the hold threshold is never reached",
+    "secondary": "the installer logged install_status=0 because the site already had our BL 0xDB03F057; the hook was already installed, which is fine",
+    "conclusion": "do not use scan-count timing for the hold; use a frame/time base"
+  },
+  "next": {
+    "architecture": "move the state machine to the display present hook 0x848F1AD0, which runs every UI frame; count frames while Playback is held, toggle the menu after a frame threshold",
+    "hook_correction": "0x848F1AD0 is a function entry: use a 4-byte B.W, not BL. A BL clobbers LR (the caller return address); a B.W preserves LR. The trampoline then replays the original push.w and branches to 0x848F1AD4.",
+    "state_machine": "present tick reads ks word3 0x20, counts frames, toggles open/close, reads dial delta at ks+0x26/0x2A",
+    "no_key_scan_hook": "the present hook is the time base and the ks read point; the key-scan hook is no longer needed"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "ks_writes": "none"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "g95_hw_uat_v1",
+  "date": "2026-12-20",
+  "camera": "Panasonic DC-G95 (MC381, official V1.2)",
+  "flash_base_sha256": "68eb2f0a3ef3f36291ff3c5c685ba0415e7392b5105a9dee336cb8e99cec823c",
+  "version": "NOVA v12.3-zh",
+  "state_magic": "N123",
+  "artifacts": {
+    "G95LDR.BIN": {
+      "path": "artifacts/plugins/nova_v12_3_zh/G95LDR.BIN",
+      "size": 131024,
+      "sha256": "77863ae8f9275b24fdffb4b8c9f48f688e452f17ef3b07c08ce1482d71789370"
+    },
+    "G95FONT.BIN": {
+      "path": "artifacts/plugins/nova_v12_3_zh/G95FONT.BIN",
+      "size": 36752,
+      "sha256": "b287e58e5a2648d82742f0666e0b632b3ecd2d51dfabc3764ca7bbb35f88416a"
+    },
+    "snapshot": "archive/snapshots/2026-12-20_77863ae8_nova_v12_3_zh/",
+    "preflight": "research/preflight/nova_v12_3_zh_2026-12-20.json"
+  },
+  "sdcard_write_verify": {
+    "drive": "F:/",
+    "keep_flag": true,
+    "readback_sha256_match": true
+  },
+  "offline_gates": {
+    "preflight": "50/50 PASS",
+    "unicorn_aapcs_poisoned_dcache_calls": 111,
+    "wysiwyg_visual_audit": "2/2 modified screens PASS"
+  },
+  "hw_uat": {
+    "status": "PASS",
+    "user_feedback": "新版本测试没花屏了。开始新功能",
+    "verified_items": [
+      "4K 25p / 4K 24p 1.12X (4608x2592) wide readout + 1:1 standby live view sync: PASS, zero purple screen / banding",
+      "4K 30p reverted to 100% stock: PASS, eliminates Venus 9 ~300 Mpx/s ceiling purple screen observed in v12.2-zh",
+      "Native Rec Quality menu trimmed to 8 full-icon QIDs (3/3 clean pages, zero blank icons, zero page 4) + LPCM->AAC display fix"
+    ],
+    "prior_v12_2_findings_closed": {
+      "v12_2_sha256": "88ec4c45...",
+      "closed_issues": [
+        "4K 30p 1.12X (358.0 Mpx/s) purple screen -> confirmed Venus 9 ~300 Mpx/s ISP ceiling (298.6 Mpx/s 4K 25p PASS, 286.4 Mpx/s 4K 24p PASS); excluded 4K 30p in v12.3",
+        "QIDs 0x0056 & 0x0068 blank icons in G95 ROM + 1-item page 4/4 -> removed from unlock list in v12.3",
+        "Left info box static UTF-16LE 'LPCM' at postboot1 RAM 0x84A36258 -> patched atomically to 'AAC\\0' in v12.3"
+      ]
+    },
+    "user_hardware_notes": {
+      "sd_card": "Lexar Professional 128GB V30 UHS-I (205R/140W)",
+      "lenses": [
+        "Panasonic LUMIX G VARIO 12-32mm f/3.5-5.6 ASPH. MEGA O.I.S. (H-FS12032, electronic AF motor)",
+        "Panasonic LUMIX G X VARIO 35-100mm f/2.8 POWER O.I.S. Mk I (H-HS35100, electronic AF motor)"
+      ]
+    }
+  }
+}

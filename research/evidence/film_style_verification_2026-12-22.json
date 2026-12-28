@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-22",
+  "kind": "film_fine_tune_hardware_verification",
+  "camera": "Panasonic DC-G95, plugin v13.11-zh (2a465e05…), flash untouched",
+  "method": {
+    "scene": "one desktop wallpaper (lake, mountains, trees, sky/clouds) displayed full-screen; taskbar visible at the bottom",
+    "camera": "A mode, f/5.6, ISO 200, WB Daylight, exposure comp 0, Standard photo style with zeros, i.Dynamic/i.Resolution/HDR off, 2 s timer, RAW+JPEG",
+    "menu": "NOVA menu > 胶片与色彩 > 微调与预设; film = 富士 Pro 800Z, strength 100%, second LUT off; one variable changed per shot",
+    "order": [
+      "A1 反差-3", "A2 反差0", "A3 反差+3",
+      "B1 高光-3", "B2 高光0", "B3 高光+3",
+      "C1 阴影-3", "C2 阴影0", "C3 阴影+3",
+      "D1 分色原厂", "D2 分色金橙翠绿", "E 胶片关(原厂色彩)"
+    ],
+    "files": ["P1104680.JPG .. P1104691.JPG"]
+  },
+  "baseline_consistency": {
+    "A2": "mean 79.7  P50 46  P95 218",
+    "B2": "mean 81.4  P50 48  P95 220",
+    "C2": "mean 78.2  P50 44  P95 216",
+    "D1": "mean 78.6  P50 44  P95 216",
+    "verdict": "four neutral shots agree within ~3 luma levels -> comparisons are valid"
+  },
+  "groups": {
+    "A_contrast": {
+      "minus3": {"mean": 84.1, "P50": 65, "P95": 206, "std": 65.2},
+      "zero":   {"mean": 79.7, "P50": 46, "P95": 218, "std": 70.7},
+      "plus3":  {"mean": 77.2, "P50": 31, "P95": 230, "std": 76.7},
+      "finding": "monotonic: -3 flattens shadows/midtones and pulls highlights down; +3 deepens shadows and brightens highlights; visible and strong"
+    },
+    "B_highlight": {
+      "minus3": {"mean": 63.3, "P95": 176, "P99": 204, "clip_pct": 0.0},
+      "zero":   {"mean": 81.4, "P95": 220, "P99": 232, "clip_pct": 0.0},
+      "plus3":  {"mean": 92.2, "P95": 237, "P99": 239, "clip_pct": 1.43},
+      "finding": "P95 moves 176 -> 220 -> 237; +3 starts clipping white clouds; -3 strongly protects highlights"
+    },
+    "C_shadow": {
+      "minus3": {"mean": 57.5, "P50": 16, "P95": 213},
+      "zero":   {"mean": 78.2, "P50": 44, "P95": 216},
+      "plus3":  {"mean": 108.3, "P50": 109, "P95": 218},
+      "finding": "P50 moves 16 -> 44 -> 109; the strongest slider of the three; -3 crushes shadows to black, +3 washes the whole frame out"
+    },
+    "D_8band": {
+      "stock": {"file": "P1104689", "mean_RGB": [74, 79, 83], "look": "green/blue landscape"},
+      "preset": {"file": "P1104690", "mean_RGB": [74, 79, 77], "look": "sky/clouds turn pink-magenta, greens more saturated, overall stylized"},
+      "finding": "7th preset 金橙翠绿 (HSL_PRESETS[6] = sat [50,46,22,38,-20,-30,8,16], hue [12,14,6,-4,-8,-10,4,8]) is a strong creative look, not a subtle correction; on this landscape it is very obvious"
+    },
+    "E_film_off": {
+      "file": "P1104691",
+      "mean": 65.5, "P50": 37, "P95": 209, "mean_RGB": [56, 67, 73], "sat_pct": 26.5,
+      "finding": "stock reference; clearly different from the film look (Pro 800Z brightens/flattens vs stock)"
+    }
+  },
+  "guidance": {
+    "contrast": "0 neutral; ±1 subtle; ±2 strong; ±3 extreme (use only for a deliberate high/low-contrast look)",
+    "highlight": "-1 protects skies/white walls; -2 strong protection; +1 brightens; +3 clips highlights, avoid unless high-key",
+    "shadow": "±1 for normal tuning; ±2 strong; -3 crushes blacks, +3 washes out; this slider is the most powerful",
+    "8band": "金橙翠绿 is a stylized preset (pink/orange sky + saturated greens); best for sunset/foliage, not everyday; if a subtler version is wanted, add a strength control or lower the preset values in a future build",
+    "saturation": "not isolated in this test (kept at 0); optional next test"
+  },
+  "notes": [
+    "The photographed screen includes the Windows taskbar at the bottom; it does not affect relative comparisons.",
+    "No camera fault or plugin crash occurred during the 12 shots.",
+    "Fine-tune is per-film; reset with 恢复原厂默认 after testing."
+  ],
+  "artifacts": [
+    "archive/analysis_tmp/film_test_sheet.png"
+  ]
+}

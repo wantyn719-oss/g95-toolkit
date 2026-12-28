@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "kind": "hardware_success",
+  "test": "G95 LUT selector v1 on DC-G95 (base 68eb2f0a)",
+  "card": {
+    "drive": "F:/",
+    "files": {
+      "G95LDR.BIN": {
+        "size": 1536,
+        "sha256": "7df4e71a7f1a297e5451f1b5a435bbe738237d7167292151dbcd5d088fdb2191"
+      },
+      "G95LUT.BIN": {
+        "size": 2948,
+        "sha256": "6bee52f24e83462c6634ebef96d465ac567f30d549138fd25e2743c4bb2e3969",
+        "film": "Fuji Velvia 50",
+        "index": 122
+      }
+    }
+  },
+  "steps": [
+    "wrote G95LDR.BIN (default write removed the old plugin; DCIM untouched)",
+    "wrote G95LUT.BIN with --keep",
+    "battery pulled 5-10 s to clear the old Acros hook/guard",
+    "normal boot (not service mode)",
+    "pressed Playback once to trigger the loader",
+    "took one photo",
+    "powered off, moved the card back to the PC"
+  ],
+  "log": {
+    "path": "A:\\G95LOG.TXT",
+    "size": 98,
+    "sha256": "d9b2070cca63473e5fe6317b56461d34d7db40e33f12a5478d8a39dba964f6a6",
+    "text": "G95SEL1\nHDR:4C555430010000007A000E00336F88B946756A692056656C7669612035300000\nST:A5\nS:007A\nRD:0B84\n",
+    "checks": {
+      "HDR": "exactly matches the first 32 bytes of G95LUT.BIN",
+      "ST": "A5 = stock site1 hook matched and the new hook was installed",
+      "S": "007A = Fuji Velvia 50",
+      "RD": "0B84 = 2948 bytes read (whole G95LUT.BIN) and table CRC accepted"
+    }
+  },
+  "meaning": "The loader executed the selector on the first Playback. The selector read the whole G95LUT.BIN, accepted its header/table CRC, copied the packed table, installed the site1 trampoline and wrote the log. The image engine's site1 LUT commit now goes through the trampoline/stub (flags 5, mode 7) instead of the stock code.",
+  "visual": "User reported the test complete ('好了'); v5/v6/v7 already proved the same site1 hook/stub path changes live view + JPEG. Velvia 50 visual confirmation is the user's photo/live view.",
+  "next": "selector v2 (STRENGTH/BASE), in-camera film menu, auto-load; Provia 100F / Superia 200"
+}

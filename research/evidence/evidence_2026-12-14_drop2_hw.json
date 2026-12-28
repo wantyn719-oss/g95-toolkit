@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-14",
+  "kind": "hardware_evidence",
+  "image_sha256": "22d1f37d4113371faa4fb6932a12bfd6a5f4009a3dcddc96bf4b99e6bd144898",
+  "what_was_tested": "LR-corrected key filter at the ring-event call site 0x042D11C8 (drop2)",
+  "operator_observations": [
+    "No freeze: the LR fix works; the menu opened and Up/Down moved the highlight.",
+    "First direction press was smooth; the second stalled.",
+    "Left/Right still switched photos. Right kept our menu; Left closed it (our own close key).",
+    "Pressing MENU first, then Up/Down, was smooth."
+  ],
+  "conclusion": "The filter at 0x042D11C8 does not affect the stock playback UI. That event packs only word0, word1, word2 and one byte (r1 = word1 | word0<<16; r2 = word2 | byte<<16) -- word3 is not carried, and the playback UI clearly reads keys from another path. The 2026-12-12 note 'consume at the event layer' pointed at the wrong layer for playback.",
+  "menu_first_observation": "With the stock menu open the d-pad is captured by the stock menu, which is why Up/Down became smooth -- evidence that the stall comes from the stock playback soft-button action (Wi-Fi/send), not from our drawing or the LUT.",
+  "next": "Hook the camera's single UI action dispatcher call site 0x842DAF82 (caller ignores r0, so dropping is safe), drop actions while the menu is open and a d-pad/SET bit is down, and record every action id with the ks words for offline refinement. Image 4f62289d.",
+  "safety": {
+    "flash_touched": false,
+    "freeze": false
+  },
+  "open_hypothesis_apu": {
+    "why": "the stock playback UI may run on the APU/rootfs side and read the key state from shared RAM instead of the ARM event ring; that would explain why every ARM-side event filter is invisible to it",
+    "static_note": "the ARM key scan keeps a snapshot copy: memcpy(ks+0x54, ks, 0x54) at link 0x04270C2E and can restore ks from it at 0x04270CDA (ks base 0x06258348)",
+    "if_dispatcher_test_shows_no_dpad_actions": "next candidates are (a) filter the published snapshot at ks+0x54 (not ks) right after the scan returns at hook 0x83F78EF6, or (b) a minimal write of the d-pad bits in ks after the scan returns -- the earlier freeze was at the in-scan sender points, not at the outer hook",
+    "safety": "only after the 4f62289d run shows whether the ARM dispatcher sees d-pad actions"
+  },
+  "contradiction_dispatcher": {
+    "claim_in_docs": "MENU opens the stock menu through event 0x44 on the UI action dispatcher 0x842DAF82",
+    "observed_2026-12-14_swallow_run": "the 64-entry action ring stayed at count=0 for the whole session, although the user pressed MENU repeatedly and the stock menu clearly captured the d-pad",
+    "conclusion": "in playback the MENU path does not reach 0x842DAF82 (or does not reach it from the hooked call site); the documented 0x44 path must be treated as unconfirmed for playback, not as a firmware fact",
+    "impact": "the MENU-key design (355088b3) does NOT rely on that path; it relies on the observed fact that an open stock menu keeps the d-pad away from the playback soft buttons"
+  }
+}

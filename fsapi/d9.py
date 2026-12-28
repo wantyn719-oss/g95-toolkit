@@ -1,0 +1,28 @@
+from common import *
+import struct
+def lit(ins_addr, imm, thumb=True):
+    pc = ins_addr + 4
+    if thumb: pc &= ~3
+    return pc + imm
+print("=== literal refs ===")
+for name, a, imm in [
+  ("0x411c7b8 table (drive handle tbl)", 0x411c7b8, 0xb0),
+  ("0x42e7a86 magic sentinel", 0x42e7a86, 0x3a4),
+  ("0x42e92e8 sem table", 0x42e92e8, 0x284),
+  ("0x42e92f6 sem2 table", 0x42e92f6, 0x280),
+  ("0x42e936a sem table2", 0x42e936a, 0x204),
+  ("0x42e93d6 sem table3", 0x42e93d6, 0x198),
+  ("0x411d504 g", 0x411d504, 0x80),
+  ("0x411d514 fslot", 0x411d514, 0x74),
+  ("0x411d54a g2", 0x411d54a, 0x3c),
+  ("0x411d558 fslot2", 0x411d558, 0x34),
+  ("0x411d5e4 fslot3", 0x411d5e4, 0x5c),
+  ("0x411c7e6 tbl18", 0x411c7e6, 0x8c),
+  ("0x42e88b0 tbl", 0x42e88b0, 0x3f4),
+  ("0x42e88d0 tbl", 0x42e88d0, 0x3d8),
+  ("0x42e94fa tbl", 0x42e94fa, 0x74),
+  ("0x42e950c tbl", 0x42e950c, 0x60),
+]:
+    L = lit(a, imm)
+    v = rdu32(L)
+    print("%-40s lit@0x%08X = 0x%08X  RT 0x%08X" % (name, L, v, rt(v)))

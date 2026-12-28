@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_stale_diagnostic_ui_hook",
+  "plugin": {
+    "bad_sha256": "048f523a8cf462ed9c70340126c4c3013da14925ed83acbd168772f5a94082d4",
+    "fixed_sha256": "12f6e7772a018fe165e2f1f18812de335213308364f63a933a9746cc226d20d5"
+  },
+  "symptom": {
+    "test": "six Playback/photo cycles after a fresh boot; 10/8/9/10/10 s between shots",
+    "expected": "look 1 Acros (B&W), then Velvia/Classic Neg/... colour",
+    "observed": "all six JPEGs pure grayscale (colorfulness 0.0, chroma ~0.005)",
+    "log": "G95LOG.TXT still 28-byte MLK1 with index=1, cur=0x847D2000 (table0)"
+  },
+  "root_cause": {
+    "summary": "The UI event hook at 0x847F0034 was still a BL to 0x847C0F00 left by the earlier ui_event_probe / ram_snapshot diagnostic plugins. The 24-in-1 installer only accepted the original word or its own BL to 0x847C0F80, so it skipped installing the UI hook. Playback never advanced the look index.",
+    "words": {
+      "stock": "0x22149905",
+      "stale_diagnostic_bl_0x847C0F00": "0xff64f7d0",
+      "multilook_bl_0x847C0F80": "0xffa4f7d0"
+    },
+    "why_it_was_dangerous": "The stale hook pointed at the site1 trampoline address. Pressing Playback called the LUT trampoline with the event handler's r0 (not a LUT section), which could write the LUT block into unrelated UI memory."
+  },
+  "fix": {
+    "installer": "accept a third UI-hook word: bl 0x847C0F00 (the diagnostic stale target); force-refresh the trampoline and replace the hook",
+    "regressions": [
+      "plugin sim cross-build test pre-sets the stale diagnostic hook and asserts it becomes bl 0x847C0F80",
+      "loader sim starts with the stale hook and asserts the real payload+installer replaces it",
+      "audit checks the installer contains the stale word's high half 0xff64"
+    ]
+  },
+  "lesson": "Hook-word compatibility must include every hook target used by earlier project plugins, not only the stock word and the current target. A diagnostic plugin can leave a live hook that silently blocks the next feature."
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "kind": "ab_analysis",
+  "purpose": "state-proven A/B: OFF stock vs custom Velvia Vivid LUT",
+  "photos": {
+    "stock_off": {
+      "card_name": "P1104233.JPG", "time": "2026-12-10 15:29:16",
+      "sha256": "3a9eb9c0c8c6a5d8d32a0ce319c02a1df29d8f91b070dfffc435e9e7bb4a2e73"
+    },
+    "vivid": {
+      "card_name": "P1104234.JPG", "time": "2026-12-10 15:32:55",
+      "sha256": "483f81f52f26b6afc7e71daacc509f959b5c514cad1b4c4625914f00320b9a90"
+    }
+  },
+  "settings": {
+    "exposure": "1/20", "aperture": "f/5.6", "iso": 200,
+    "white_balance": "manual", "photo_style": "Standard", "auto_review": "off"
+  },
+  "logs": {
+    "off": {"sha256": "6bfb64de14aa5e14cc84c525342fbabcd0dfe670c7d37e5bb6f844352355db70",
+            "ST": "E1", "S": "FFFF", "RD": "0B84"},
+    "vivid": {"sha256": "ef0e6946302b05fa0656098d55d892335bed2eba32518b014aede9df1f336579",
+              "ST": "A5", "S": "0100", "RD": "0B84"}
+  },
+  "card_luts": {
+    "off": "fedf28571d1b59f2d2b69b9ac913a35bb955c2596a55ff43cf76573fd549d2cf",
+    "vivid": "fbb91031390efaa2afa521ff989237753211dd911bdcec16f999e8dea64487db"
+  },
+  "metrics": {
+    "stock_sat": 0.405885, "vivid_sat": 0.416989, "delta_sat": 0.011104,
+    "stock_colorfulness": 17.241, "vivid_colorfulness": 21.856, "delta_colorfulness": 4.615,
+    "stock_luma_mean": 24.046, "vivid_luma_mean": 21.989, "delta_luma_mean": -2.057,
+    "stock_luma_std": 25.77, "vivid_luma_std": 24.425,
+    "pixel_mad": 20.356
+  },
+  "report": "archive/analysis_tmp/ab_off_vivid/out/ab_report.json",
+  "side_by_side": "archive/analysis_tmp/ab_off_vivid/out/side_by_side.jpg",
+  "finding": "The custom Vivid LUT is applied and proven by the logs: OFF ST:E1 (no hook) then Vivid ST:A5 / S:0100. Colorfulness rises 17.24 -> 21.86 (+4.6) and saturation slightly 0.406 -> 0.417; the image becomes darker (luma 24.05 -> 21.99). The two frames also shifted slightly (the ornament is smaller/more right in the Vivid frame), so the luma/pixel difference includes framing; the colorfulness increase and the visibly richer ornament colors are the LUT.",
+  "lesson": "Battery pull clears the loader's load-once guard and any previous hook; Playback triggers the loader; the photo after Playback makes the state provable by the log (E1 vs A5/S:0100). Only the first OFF/ON A/B needs two boots; with the OFF baseline saved, each further LUT iteration needs one boot (battery pull -> boot -> Playback -> photo).",
+  "next": "user decides: accept Vivid, or tune brighter/stronger (e.g. sat 1.45-1.55, Y offset +2..+3, contrast 1.0) with one boot; then v2 STRENGTH/BASE/menu/auto-load"
+}

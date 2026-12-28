@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-11",
+  "kind": "offline_photo_driven_multilook",
+  "camera": "Panasonic DC-G95, normal mode; no flash write",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "sha256": "94304afb56f7a24d25c9968adee558998b2ecfa38322a1cb5381daa405b93fe1",
+    "size": 78176,
+    "entry": "0x800",
+    "tables": 24,
+    "flags": 7,
+    "mode": 7
+  },
+  "trigger_change": {
+    "problem": "0x6D101 is a style parameter event, not a physical key event. The 36-byte install log proved all three hooks were installed (site1 f4fbf364, UI ffa4f7d0, still b2cff364), yet repeated Playback presses did not advance the index; all photos stayed Acros.",
+    "why": "The UI event probe's own conclusion was '0x6D10x path is not the physical key mapping'. NOVA/G85 does not use this event; it uses a full menu plus a key hook.",
+    "new_mechanism": "Photo-driven: the live stub applies ML_CUR and sets ML_ARMED=1. The still stub latches ML_CUR into ML_STILL for the current photo, applies ML_STILL, then advances ML_CUR to the next look and clears ML_ARMED. A duplicate still commit in the same save re-applies ML_STILL and does not advance."
+  },
+  "hooks": {
+    "live": "0x8405C506 <- bl 0x847C0F00 -> live stub 0x847D0600",
+    "still": "0x8405C99E <- b.w 0x847C0F40 -> still stub 0x847D0700",
+    "ui": "0x847F0034 <- bl 0x847C0F80 -> 8-byte passthrough (no 0x6D101 logic)",
+    "note": "the UI hook is installed only to replace stale diagnostic hooks and to preserve the original two instructions"
+  },
+  "state": {
+    "index": "0x847C0D64 (1-based next look)",
+    "cur": "0x847C0D70 (table for the next live frame/photo)",
+    "still": "0x847C0D84 (table latched for the current photo)",
+    "armed": "0x847C0D80 (set by a live frame, cleared by a photo)",
+    "count": "0x847C0D74",
+    "magic": "MLT8 at 0x847C0D60"
+  },
+  "expected_sequence": {
+    "photo_1": "Acros 100 (B&W)",
+    "photo_2": "Velvia 50",
+    "photo_3": "Classic Neg",
+    "photo_4": "Classic Chrome",
+    "photo_5": "Eterna",
+    "photo_6": "Provia 100F",
+    "photo_7": "Astia 100F",
+    "photo_8": "Sensia 100",
+    "photo_9": "Provia 400F",
+    "photo_10": "Provia 400X",
+    "photo_11": "Velvia 100",
+    "photo_12": "Superia 100",
+    "photo_13": "Superia 200",
+    "photo_14": "Superia 400",
+    "photo_15": "Superia 800",
+    "photo_16": "Superia 1600",
+    "photo_17": "X-TRA 800",
+    "photo_18": "Reala 100",
+    "photo_19": "160C",
+    "photo_20": "400H",
+    "photo_21": "800Z",
+    "photo_22": "Neopan 1600",
+    "photo_23": "3513 CL-map",
+    "photo_24": "Superia 200 X-Pro",
+    "wrap": "photo 25 is Acros again"
+  },
+  "checks": {
+    "address_gate": "python g95-tools/g95_addr.py PASS",
+    "static_audit": "g95-tools/g95_lut_multilook_audit.py PASS; live/still stubs, UI passthrough, b.w still hook, no 5-slot/stock addresses",
+    "plugin_sim": "g95-tools/g95_lut_multilook_sim.py PASS; 24 photos cover tables 0..23 on live+still, duplicate still does not skip, 24->1 wrap, bank1 untouched, r0-r3/LR preserved",
+    "loader_sim": "g95-tools/g95_lut_multilook_loader_sim.py PASS; real base payload c0f66cfc, guard 0x600D0001, stale UI hook replaced, photos 1/2 on both paths",
+    "output_log": "archive/experiments/lut_multilook2/offline_checks_2026-12-11.txt"
+  },
+  "next": {
+    "step": "battery pull 10 s -> boot -> Playback once to load -> half-press to live -> take 24 photos; do NOT press Playback between photos",
+    "observation": "after each shot the live view should change to the next look; photo 1 Acros, photo 2 Velvia, ...",
+    "if_stuck": "if the live view stays B&W after photo 1, stop and return the card for log analysis"
+  }
+}

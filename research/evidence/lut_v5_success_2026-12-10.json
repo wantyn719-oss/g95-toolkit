@@ -1,0 +1,34 @@
+{
+  "ts": "2026-12-10",
+  "event": "LUT v5 (NOVA port) applied to the still/JPEG path; Cb/Cr swap visible in a captured photo",
+  "plugin": {
+    "path": "archive/experiments/lut_probe2_v5/G95LDR.BIN",
+    "sha256": "374685e0bc2c7b216a7bc5e763879ccba40684a3356254d2a7670374de2beb8b"
+  },
+  "offscreen": {
+    "sim": "g95-tools/g95_lut_plugin_v5_sim.py",
+    "result": "PASS",
+    "checks": [
+      "NOVA lut3d_pack reference 2916 bytes matches",
+      "active r0=bank3 written; bank0 sentinel untouched",
+      "r0-r3 preserved for the original commit",
+      "flags 5, mode 7, NOVA signature 0100004c0058334c",
+      "installer hook/status/magic/log LUT05 S1/S2; second install 0xA6"
+    ]
+  },
+  "onscreen": {
+    "magic_0x847C0D80": "UL5T (0x54354C55)",
+    "status_0x847C0D84": "0xA5",
+    "counter_0x847C0D88": 3437,
+    "unit_byte_0x847C0D8C": "0x00 (live/movie)",
+    "guard_0x847C0E00": "0x600D0001"
+  },
+  "photo_evidence": "keyboard photo: the blue spacebar was rendered warm; this is the Cb/Cr swap applied to the JPEG",
+  "live_view": "unchanged in Standard/V-Log L; the live display uses a different LUT unit/path. The still/JPEG path is the user's film-simulation target.",
+  "conclusion": "NOVA's lut3d_pack/flags/signature on the hook's active LUT section works on the G95 still path. The earlier v3 failure was the hardcoded bank0, not the table.",
+  "next": [
+    "build a real film LUT plugin from NOVA's NOVALUTS.BIN or cube2gx3.py (Fuji look), same active-r0/flags-5 path",
+    "check the JPEG (blue/red test object) and compare with the swap test",
+    "live-view preview: map NOVA's 0xE6842 image-engine push to the G95 push function later"
+  ]
+}

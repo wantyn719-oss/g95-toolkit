@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-10",
+  "kind": "hardware_success_two_path_selector",
+  "camera": "Panasonic DC-G95, normal mode, no flash write",
+  "plugin": {
+    "path": "archive/experiments/lut_selector2/G95LDR.BIN",
+    "sha256": "50ae7347593195d57287471e6b53a72fbbe79b4e952fc3dc59703cbbded1a879",
+    "size": 2304,
+    "entry": "0x800",
+    "live_hook": "0x8405C506 <- bl 0x847C0F00 (original is BL)",
+    "still_hook": "0x8405C99E <- b.w 0x847C0F40 (original is a tail branch; MUST be a branch, not BL)",
+    "stub": "same active-section LUT stub for both paths; no 5-slot/fixed-offset writes"
+  },
+  "lut": {
+    "path": "archive/experiments/lut_select/G95LUT.BIN",
+    "sha256": "039240af339290ea607407509cb4b3a66a2c4f9a3c3e42ab260156b91c54687d",
+    "film": "Fuji Acros 100",
+    "index": "0x0121"
+  },
+  "procedure": [
+    "Battery pull 10 s, boot",
+    "Playback once: loader loads selector2",
+    "Live view: black & white",
+    "Take one photo",
+    "Playback the new photo: black & white"
+  ],
+  "result": {
+    "live_view_bw": true,
+    "saved_jpeg_bw": true,
+    "freeze": false,
+    "card_error": false,
+    "flash_touched": false
+  },
+  "root_cause_fixed": {
+    "problem": "The saved JPEG uses a different LUT commit entry: 0x041DC99E is a tail branch (b.w 0x041DBB78), not a BL. The site1 hook only patched the live BL at 0x041DC506, so the JPEG bypassed it.",
+    "first_attempt": "Replacing the tail branch with a BL overwrote LR and froze the camera on Playback (battery pull recovered).",
+    "fix": "Replace the tail branch with b.w to a second trampoline (0x847C0F40); the trampoline saves/restores the caller LR, calls the same stub, and tail-branches to 0x041DBB78."
+  },
+  "evidence": {
+    "program_bytes": {
+      "0x041DC506": "ff f7 37 fb = bl 0x041DBB78",
+      "0x041DC99E": "ff f7 eb b8 = b.w 0x041DBB78"
+    },
+    "static_audit": "g95-tools/g95_lut_selector2_audit.py PASS (decodes still hook as b.w, rejects BL)",
+    "hook_path_sim": "g95-tools/g95_lut_selector2_sim.py PASS (executes from both hook addresses with the real caller LR)",
+    "report": "research/map/g95-lut-two-path-static.md",
+    "incidents": [
+      "research/evidence/incident_2026-12-10_still_hook_bl_freeze.json",
+      "research/evidence/incident_2026-12-10_card_error_runtime_slot.json"
+    ]
+  },
+  "next": "Add the still branch hook to the 24-in-1 pack (cycle 1..24, no stock 0 for the first batch), audit/sim, then one boot for the 24 Fuji looks."
+}

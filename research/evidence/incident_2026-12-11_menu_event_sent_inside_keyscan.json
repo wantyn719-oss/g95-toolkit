@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "kind": "incident_menu_event_sent_inside_keyscan",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook2/G95LDR.BIN",
+    "bad_sha256": "ee3693208313f2643e091e7057a3a5c05c602111c935319ea2f2c2fd0d77b47a",
+    "fixed_sha256": "1938c2d8eb4ad1fb2c3250ebe8b96c68eada076fffe1b95c312cb876cd52854d"
+  },
+  "symptom": {
+    "test": "battery pull, boot, Playback load, half-press live, MENU once/twice",
+    "observed": "the stock menu still opened; the live view showed a brief flash of another look, then stayed black & white (look 1)",
+    "log": "not read after this run; the previous run's MLK1 had index=1/cur=table0"
+  },
+  "root_cause": {
+    "summary": "The key trampoline at 0x83F78EF6 called the original key scan 0x04270C02 first, then cleared MENU=0x10 in ks[0]/ks[1]. But 0x04270C02 calls the state sender 0x0426FA7A internally at 0x04270CB2/0x04271204 and sends the key event to the camera UI before returning. Clearing the bit after the scan returns is too late: the stock menu already received MENU. The look advance did happen, which is the brief flash; the stock menu then reset the image/style to look 1.",
+    "why_it_looked_like_the_hook_failed": "The key trampoline ran and the key site was patched; the visible stock menu came from the already-sent event, not from a missing hook."
+  },
+  "fix": {
+    "build_change": "move the MENU mask + ML_INDEX/ML_CUR advance to the state-sender call sites 0x840F0CB2/0x84171204, before 0x0426FA7A sends the event. The sender stub does only: read ks[0], advance the look on the rising edge, clear MENU in ks[0]/ks[1], call the original sender. No 0x54B copy and no ring write (the earlier crash cause).",
+    "regression": [
+      "sender stub sim: MENU 0x10 -> index 1->2, cur=table1, ks[0]/ks[1] bit cleared, original sender called",
+      "held MENU: no second advance; release: MENU_DOWN reset",
+      "installer restores the old key-site trampoline and force-copies the sender stub on the same BL target"
+    ],
+    "verification": "build SHA 1938c2d8...; sender stub sim PASS"
+  },
+  "prevention": [
+    "On G95 the key scan sends its event internally. Any MENU masking for the stock UI must happen before 0x0426FA7A, not after the key scan returns.",
+    "This is the G95 equivalent of NOVA key_after(ks): modify the state before the consumer sees it.",
+    "Keep the sender hook minimal: two-word read/modify/write plus the look pointer; no bulk copy/ring in the key-scan context."
+  ]
+}

@@ -1,0 +1,609 @@
+{
+ "ts": "2026-12-07",
+ "module": "RTOS (ThreadX SMP)",
+ "address_model": {
+  "link_base": "0x04000000",
+  "runtime_offset": "0x7FE80000",
+  "note": "va = 链接地址，runtime = va + 0x7FE80000"
+ },
+ "rtos_identity": {
+  "product": "ThreadX SMP",
+  "version": "G5.6.1.5.1 / v2.0rel2.6",
+  "toolchain": "RVDS (ARM RealView Developer Suite)",
+  "arch": "Cortex-A7",
+  "banner_va": "0x491ACC0",
+  "banner_runtime": "0x8479ACC0",
+  "banner_text": "ThreadX SMP/Cortex-A7/RVDS Version G5.6.1.5.1 / v2.0rel2.6",
+  "evidence": "raw ASCII 搜索全片唯一命中（1 处）",
+  "cores": 5,
+  "core_slot_table": {
+   "va": "0x491ACA8",
+   "runtime": "0x8479ACA8",
+   "entries": [
+    "0x7F058000",
+    "0x7F058100",
+    "0x7F058200",
+    "0x7F058300",
+    "0x7F058400"
+   ],
+   "count_field": "0x491AC9C = 8"
+  },
+  "core_count_note": "固件预留 5 个 core 槽（间隔 0x100）。G95 硬件 4 核 —— 第 5 槽可能是 APU/协处理器",
+  "api_layer": "★ 固件不直接调 ThreadX tx_* API，而是经过一层自研 wrapper（见 rtos_api）"
+ },
+ "message_loop": {
+  "entry_va": "0x40F9010",
+  "entry_runtime": "0x83F79010",
+  "mode": "Thumb",
+  "function_start": "0x40F8FEE",
+  "function_start_runtime": "0x83F78FEE",
+  "loop_top": "0x40F9010",
+  "loop_body": "0x040F9010 .. 0x040F90CC（每条消息处理完 b 回 0x040F9010）",
+  "recv_call": {
+   "va": "0x4373C1A",
+   "runtime": "0x841F3C1A",
+   "args": "r0 = 8（msg 大小 8 字节）/ r1 = 0x06236250（队列句柄）/ r2 = r6 = -1（无限等待）"
+  },
+  "r4_setup": "0x40F9008 ldr r4,[pc,#0x17c] → 0x06236264 / 0x40F900E subs r4,#0x14 → r4 = 0x06236250",
+  "r5_setup": "0x40F900A movw r5,#0xE005（提前比较的哨兵值）",
+  "r6_setup": "0x40F9004 mov.w r6,#-1（recv 超时 = 无限等待）",
+  "known_hook": {
+   "va": "0x40F9060",
+   "runtime": "0x83F79060",
+   "note": "probe8 实机确认触发；位于 0xE001 分支的 `bl 0x4270C02` 指令"
+  },
+  "message_table": [
+   {
+    "msg_id": "0xE000",
+    "handler": "0x40F8EEE",
+    "runtime": "0x83F78EEE",
+    "branch": "0x40F902E mvn r1,#0xE000 / adds r0,r0,r1 / beq 0x40F9058",
+    "role": "启动/重初始化序列",
+    "args": "无",
+    "detail": "调 0x4139B48 → 0x4270C02(keyscan, arg=0) → 0x43D8900 → 0x435B7B2 → 0x41C9AA8 → 分支 0x41C9AC0 / 0x40F91BC → 0x41CB720 → 0x40F9128 → 0x44606F8"
+   },
+   {
+    "msg_id": "0xE001",
+    "handler": "0x4270C02",
+    "runtime": "0x840F0C02",
+    "branch": "0x40F9032 cmp r0,#1 / beq 0x40F905E",
+    "role": "按键扫描任务（★ 已知挂点 0x040F9060 所在）",
+    "args": "r0 = 1 (movs r0,#1 @0x40F905E)",
+    "detail": "r4 = 0x062362D0 - 0x80 = 0x06236250；[r4+0x28] tick 计数器自增；[r4+0x40] 标志；调 0x42705B8 / 0x426FCE4"
+   },
+   {
+    "msg_id": "0xE002",
+    "handler": "0x40F9066",
+    "runtime": "0x83F79066",
+    "branch": "0x40F9036 cmp r0,#2 / beq 0x40F9066",
+    "role": "按键事件解析（二级分发）",
+    "args": "r1 = [r4+0xc] 载荷指针；r0 = [r1+1] 子命令；[r1+3] 参数",
+    "sub_dispatch": [
+     {
+      "sub": "0x01",
+      "handler": "无（直接 b 0x40F9010 忽略）"
+     },
+     {
+      "sub": "0x76",
+      "handler": "0x411DDC6",
+      "runtime": "0x83F9DDC6",
+      "arg": "[r1+3]"
+     },
+     {
+      "sub": "0xA9",
+      "handler": "0x41BF5CC",
+      "runtime": "0x8403F5CC",
+      "arg": "[r1+3]"
+     },
+     {
+      "sub": "0xAA",
+      "handler": "0x41BF5D6",
+      "runtime": "0x8403F5D6",
+      "arg": "[r1+3]"
+     },
+     {
+      "sub": "0xAB",
+      "handler": "0x41BF804",
+      "runtime": "0x8403F804",
+      "arg": "[r1+3]"
+     },
+     {
+      "sub": "0xAF",
+      "handler": "0x43571FA",
+      "runtime": "0x841D71FA",
+      "arg": "无"
+     },
+     {
+      "sub": "0xEF",
+      "handler": "0x41BF864",
+      "runtime": "0x8403F864",
+      "arg": "[r1+3]"
+     }
+    ]
+   },
+   {
+    "msg_id": "0xE003",
+    "handler": "0x4270CFA",
+    "runtime": "0x840F0CFA",
+    "branch": "0x40F903A cmp r0,#3 / bne 0x40F9010",
+    "role": "键值→动作查表",
+    "args": "r0 = [r4+0xc] 载荷指针（值为键码）",
+    "detail": "0x2C → 写 1 到 [0x06236250-0x80+0x2c]；0xFF → 返回 0；其它 → 在 19 项表（[r2 + i*8]，i<0x13）里查键码，取 [entry+4] 写入 [0x4270D36 处的全局]；尾调 0x42711B0"
+   },
+   {
+    "msg_id": "0xE005",
+    "handler": "0x435B21C",
+    "runtime": "0x841DB21C",
+    "branch": "0x40F9024 cmp r0,r5 / beq 0x40F90B6（r5 = 0xE005，movw @0x40F900A）",
+    "role": "★ 默认/最高优先级消息（消息循环的 cmp r0,r5 提前分支）",
+    "args": "r0 = [r4+0xc] 取半字 uxth",
+    "detail": "0x40F90B6: ldrh r0,[r4,#0xc] / uxth r0,r0 / bl 0x435B21C"
+   },
+   {
+    "msg_id": "0xE006",
+    "handler": "0x41220DC",
+    "runtime": "0x83FA20DC",
+    "branch": "0x40F901E sub.w r1,r0,#0xE000 / subs r1,#5 → r1=1 / cmp r1,#1 / beq 0x40F90C0",
+    "role": "未知（无参调用）",
+    "args": "无"
+   },
+   {
+    "msg_id": "0xE009",
+    "handler": "0x43489B0",
+    "runtime": "0x841C89B0",
+    "branch": "0x40F904A cmp r1,#4 / beq 0x40F90C6（r1 = id-0xE000-5 = 4）",
+    "role": "未知（带载荷）",
+    "args": "r0 = [r4+0xc]"
+   },
+   {
+    "msg_id": "0xE011",
+    "handler": "0x4121E18",
+    "runtime": "0x83FA1E18",
+    "branch": "0x40F904E cmp r1,#0xC / bne 0x40F9010（r1 = id-0xE000-5 = 0xC → id=0xE011）",
+    "role": "未知（无参调用）",
+    "args": "无"
+   }
+  ],
+  "dispatch_structure": {
+   "primary": "0x40F9024 cmp r0,r5(0xE005) / beq 0x40F90B6 —— 0xE005 优先",
+   "gt_branch": "0x40F9028 bgt 0x40F9046 —— id > 0xE005 走 r1=(id-0xE000-5) 二次比较：1/4/0xC → 0xE006/0xE009/0xE011",
+   "le_branch": "0x40F902A mvn r1,#0xE000 / adds r0,r0,r1 —— id < 0xE005 走 r0=(id-0xE000) 逐个比较：0/1/2/3 → 0xE000..0xE003",
+   "unhandled": "0x40F903C bne 0x40F9010 / 0x40F9050 bne 0x40F9010 —— 未匹配 ID 静默丢弃"
+  },
+  "coverage_note": "消息 ID 表已穷尽：0xE000-0xE003、0xE005、0xE006、0xE009、0xE011 共 8 个处理分支，循环体内无其它 cmp/beq"
+ },
+ "tcb_and_queue_layout": {
+  "note": "r4 = 0x06236250 是**消息队列对象**（不是任务 TCB）。0x4373C1A 的 r1 参数即此地址",
+  "object_va": "0x6236250",
+  "object_runtime": "0x860B6250",
+  "fields": [
+   {
+    "off": "+0x00",
+    "va": "0x6236250",
+    "role": "队列对象头（传给 0x4373C1A / 0x4378A04 的 r1）"
+   },
+   {
+    "off": "+0x08",
+    "va": "0x6236258",
+    "role": "消息 ID（u32）—— 消息循环 ldr r0,[r4,#8] 读取",
+    "evidence": "0x40F901C ldr r0,[r4,#8]"
+   },
+   {
+    "off": "+0x0C",
+    "va": "0x623625C",
+    "role": "消息载荷指针（u32）—— 0xE002/0xE003/0xE009 处理器读取",
+    "evidence": "0x40F903E ldr r0,[r4,#0xc] / 0x40F9066 ldr r1,[r4,#0xc] / 0x40F90C6 ldr r0,[r4,#0xc]"
+   },
+   {
+    "off": "+0x28",
+    "va": "0x6236278",
+    "role": "tick 计数器（u32）—— 0x4270C02 每次调用 +1",
+    "evidence": "0x4270C14 ldr r0,[r4,#0x28] / 0x4270C16 add.w r0,r0,#1 / 0x4270C1A str r0,[r4,#0x28]"
+   },
+   {
+    "off": "+0x2C",
+    "va": "0x623627C",
+    "role": "标志（0xE003 键码 0x2C 时写 1）",
+    "evidence": "0x4270D08 ldr r2,[pc,#0x29c] / subs r2,#0x80 / str r1,[r2,#0x2c]"
+   },
+   {
+    "off": "+0x40",
+    "va": "0x6236290",
+    "role": "按键扫描标志（0x4270C02 读，cbnz 控制分支）",
+    "evidence": "0x4270C1E ldr r0,[r4,#0x40] / 0x4270C42 ldr r0,[r4,#0x40]"
+   }
+  ],
+  "msg_size": "8 字节（0x40F9012 movs r0,#8）",
+  "internal_object_fields": {
+   "note": "0x4378A04（recv 核心）通过 table[0x06253F84 + id*4 - 4] 取到内部对象 r5，再访问下列偏移",
+   "+0x20": "→ 指向 [r5+0xc] 的间接层",
+   "+0x0C": "→ 内部结构（r5'）",
+   "+0x118 / +0x11C / +0x120": "双向链表指针（r5'+0x118 起，+0x120 为头）—— 消息队列链表节点",
+   "+0x78 / +0x7C / +0x70": "队列状态/计数（[r5'+0x7c] 被写到调用方输出参数）",
+   "+0x54": "→ 子结构（+0x54 起，0x4378A7E ldr r0,[r5,#0x54]!）",
+   "-0x2C": "（0x4378A7A str sb,[r5,#-0x2c]）清标志",
+   "+0x110 / +0x108 / +0x6C": "清零（0x43290F0-0x43290F8）",
+   "+0xEC": "状态码（0x43290FA ldr r0,[r4,#0xec]! / cmp r0,#0xc）",
+   "+0x140": "（0x4438C2A ldr r0,[r4,#0x140]）"
+  },
+  "threadx_tcb_hint": "0x4438BD0（mutex/pend 核心）访问 r4+0x2c（优先级）、r4+0x18、r4+0x4、r4+0x140 —— 与 ThreadX TX_THREAD 布局近似：+0x00 tx_thread_id / +0x04 tx_thread_name / +0x18 tx_thread_suspend_info / +0x2C tx_thread_priority / +0x140 tx_thread_smp_core_mapped"
+ },
+ "rtos_api": {
+  "architecture": "三层：(1) 应用 API wrapper（76 个，id 范围校验 + SMP 锁）→ (2) 内部核心（0x4329098/0x4385C60/0x4438BD0 等）→ (3) ThreadX SMP 内核",
+  "common_prologue": "cmp r0,#1 / blt err / ldr r0,[pc,#imm]（max-id 全局）/ ldr r0,[r0] / cmp r0,r4 / blt err / movw r0,#0x7ffe / cmp r4,r0 / ble ok / err: mvn r0,#0x11",
+  "common_error_codes": {
+   "-0x11 (0xFFFFFFEF)": "id 越界（< 1 或 > max_id 或 > 0x7FFE）",
+   "-0x10 (0xFFFFFFF0)": "参数为 NULL",
+   "-0x0A (0xFFFFFFF6)": "对象状态非法（[obj]>>1 或 >>3 != 0）",
+   "-0x18 (0xFFFFFFE8)": "非本核 / 自旋锁获取失败（blx 0x44CA708 返回非 0）",
+   "-0x1B (0xFFFFFFE5)": "优先级冲突 / 资源忙"
+  },
+  "id_limit": "0x7FFE = 32766 —— 所有对象 ID 的上限",
+  "smp_primitives": [
+   {
+    "name": "get_current_core",
+    "va": "0x44CA708",
+    "runtime": "0x8434A708",
+    "mode": "ARM",
+    "size": "0x28",
+    "signature": "uint32_t get_current_core(void)",
+    "asm": [
+     "mrs r3,apsr",
+     "cpsid i",
+     "mrc p15,#0,r2,c0,c0,#5  (MPIDR)",
+     "and r2,r2,#3",
+     "lsl r2,r2,#2",
+     "ldr r1,[pc,#0xc]  → 0x05ECC0xx",
+     "add r1,r1,r2",
+     "ldr r0,[r1]",
+     "msr cpsr_c,r3",
+     "bx lr"
+    ],
+    "callers_blx": 155,
+    "note": "MPIDR&3 索引 per-core 表，返回当前核的上下文指针"
+   },
+   {
+    "name": "smp_spinlock_acquire",
+    "va": "0x44CA734",
+    "runtime": "0x8434A734",
+    "mode": "ARM",
+    "size": "0x74",
+    "signature": "uint32_t smp_spinlock_acquire(void)",
+    "asm": [
+     "mrs r3,apsr",
+     "cpsid i",
+     "mrc p15,#0,r2,c0,c0,#5  (MPIDR)",
+     "and r2,r2,#3",
+     "ldr r0,[pc,#0x70]",
+     "ldr r1,[r0,#8]",
+     "cmp r1,r2",
+     "beq fast",
+     "ldrex r1,[r0] / cmp r1,#0 / beq try / msr cpsr_c,r3 / b retry",
+     "mov r1,#1 / strex r2,r1,[r0] ..."
+    ],
+    "callers_blx": 238,
+    "note": "238 个调用点 —— RTOS wrapper 的标准加锁入口"
+   },
+   {
+    "name": "smp_try_lock / is_owner",
+    "va": "0x44CA9B0",
+    "runtime": "0x8434A9B0",
+    "mode": "ARM",
+    "note": "被 0x40EFB70 / 0x4139D6C / 0x4438AD4 等调用，配合 get_current_core 做核归属判断"
+   }
+  ],
+  "wrapper_families": {
+   "method": "字节模式搜 `movw r0,#0x7ffe`（hw1=0xF647, hw2=0x70FE）得到 84 处；向前回溯到最近 push {..,lr} 得函数入口；去重后 76 个",
+   "object_registry": {
+    "va": "0x5ECC000",
+    "runtime": "0x85D4C000",
+    "note": "各 wrapper 通过 [0x05ECC0xx] 读到该类对象的 max_id",
+    "slots": {
+     "0x05ECC018": "10 个 wrapper（0x4145B84 n=238, 0x437894A n=110）",
+     "0x05ECC01C": "7 个 wrapper（0x432915C n=391, 0x432905C n=309, 0x4298002 n=255）—— 最繁忙",
+     "0x05ECC020": "6 个 wrapper（0x4438A9A n=82, 0x43651BC n=32）",
+     "0x05ECC024": "12 个 wrapper（0x4139D2E n=201, 0x4373850 n=64, 0x4378BC0 n=24, 0x43A0F48 n=55, 0x432A750 n=38, 0x434E054 n=23）",
+     "0x05ECC028": "6 个 wrapper（0x446F7FE n=18）",
+     "0x05ECC02C": "7 个 wrapper（0x41459EE n=71, 0x439AB5C）",
+     "0x05ECC030": "3 个 wrapper",
+     "0x05ECC034": "5 个 wrapper",
+     "0x05ECC038": "4 个 wrapper（0x40EFB32 n=28, 0x432F780 n=17）",
+     "0x05ECC03C": "5 个 wrapper（0x4274F98 n=133, 0x446F8D4 n=62）"
+    },
+    "interpretation": "每个 slot = 一类内核对象（task / queue / semaphore / mutex / timer / eventflags ...）的 ID 上限"
+   },
+   "object_arrays": {
+    "0x06251438": {
+     "runtime": "0x860D1438",
+     "role": "task 表（index = id，base+id*4-4）",
+     "used_by": [
+      "0x4329098",
+      "0x4385C60"
+     ]
+    },
+    "0x062581BC": {
+     "runtime": "0x860D81BC",
+     "role": "mutex/sem 表",
+     "used_by": [
+      "0x4438BD0"
+     ]
+    },
+    "0x06253F84": {
+     "runtime": "0x860D3F84",
+     "role": "message queue 表（recv 侧）",
+     "used_by": [
+      "0x4378A04",
+      "0x4373898"
+     ]
+    },
+    "0x06255F84": {
+     "runtime": "0x860D5F84",
+     "role": "message queue 表（send/pend 侧）",
+     "used_by": [
+      "0x439AB5C"
+     ]
+    },
+    "0x05ED33E4": {
+     "runtime": "0x85D533E4",
+     "role": "recv 核心的辅助全局（0x4378A24 ldr.w fp）",
+     "used_by": [
+      "0x4378A04"
+     ]
+    }
+   },
+   "top_by_callers": [
+    {
+     "va": "0x432915C",
+     "runtime": "0x841A915C",
+     "callers": 391,
+     "slot": "0x05ECC01C",
+     "prologue": "push {r4,lr}; cmp r0,#1; ...; blx 0x44CA708; cbz → -0x18; tail b 0x4329098",
+     "role_guess": "task_resume / 唤醒（tail → 0x4329098 清链表 + 状态机）"
+    },
+    {
+     "va": "0x432905C",
+     "runtime": "0x841A905C",
+     "callers": 309,
+     "slot": "0x05ECC01C",
+     "prologue": "push {r4,lr}; ...; blx 0x44CA708; mov r0,r4; mov.w r1,#-1; tail b.w 0x4385C60",
+     "role_guess": "task_suspend / 挂起（r1 = -1 = 无限等待；tail → 0x4385C60 递减 [obj+0xc] 计数）"
+    },
+    {
+     "va": "0x4298002",
+     "runtime": "0x84118002",
+     "callers": 255,
+     "slot": "0x05ECC01C",
+     "prologue": "push {r4,r5,r6,lr}; 校验 r1 非 NULL / [r1+8] != 0 / [r1+8] < 0x8000 / [r1+4] <= [r1+8]; ldr r0,[r4]; lsrs r0,r0,#1",
+     "role_guess": "task 消息/事件投递（校验缓冲结构）"
+    },
+    {
+     "va": "0x4145B84",
+     "runtime": "0x83FC5B84",
+     "callers": 238,
+     "slot": "0x05ECC018",
+     "prologue": "校验 [r1+0x10] >= 0xC8 / [r1+0xc]-1 <= 0x1FE",
+     "role_guess": "定时器/周期任务（参数范围 200..511）"
+    },
+    {
+     "va": "0x4139D2E",
+     "runtime": "0x83FB9D2E",
+     "callers": 201,
+     "slot": "0x05ECC024",
+     "prologue": "校验 [r1]>>1 == 0; blx 0x44CA708; cbz; blx 0x44CA9B0; cbnz",
+     "role_guess": "queue send / 信号量 post（需核归属检查）"
+    },
+    {
+     "va": "0x4274F98",
+     "runtime": "0x840F4F98",
+     "callers": 133,
+     "slot": "0x05ECC03C",
+     "prologue": "push {r4,lr}; ...; blx 0x44CA708; mov r0,r4; mov.w r1,#-1; tail b.w 0x4438BD0",
+     "role_guess": "mutex_lock / semaphore_get（无限等待；tail → 0x4438BD0 处理优先级 +0x2c）"
+    },
+    {
+     "va": "0x437894A",
+     "runtime": "0x841F894A",
+     "callers": 110,
+     "slot": "0x05ECC018",
+     "prologue": "subs r5,r0,#0; blx 0x44CA708; blx 0x44CA734; bl 0x42552B2; 读 [r0+0xec] cmp #0x10 / [r0+0xf4]",
+     "role_guess": "timer/周期对象状态查询"
+    },
+    {
+     "va": "0x4438A9A",
+     "runtime": "0x842B8A9A",
+     "callers": 82,
+     "slot": "0x05ECC020",
+     "prologue": "校验 [r1]>>3 == 0; blx 0x44CA708; blx 0x44CA9B0",
+     "role_guess": "event flags / 信号量类（>>3 vs >>1 区分对象类型）"
+    },
+    {
+     "va": "0x41459EE",
+     "runtime": "0x83FC59EE",
+     "callers": 71,
+     "slot": "0x05ECC02C",
+     "role_guess": "queue / 事件相关"
+    },
+    {
+     "va": "0x4373850",
+     "runtime": "0x841F3850",
+     "callers": 64,
+     "slot": "0x05ECC024",
+     "role_guess": "queue recv（带超时）"
+    }
+   ],
+   "known_named_apis": [
+    {
+     "name": "msg_recv (queue receive, 带超时)",
+     "va": "0x4373C1A",
+     "runtime": "0x841F3C1A",
+     "mode": "Thumb",
+     "signature": "int msg_recv(uint32_t msg_size, void *queue, int32_t timeout_ms)",
+     "args": "r0 = 消息大小(8) / r1 = 队列句柄(0x06236250) / r2 = 超时(-1=无限)",
+     "impl": "r2/10+1 → 分配 (r4*5*2) 字节栈缓冲 → bl 0x4378BC0（校验 id + 0x7FFE + blx 0x44CA708）→ tail b 0x4378A04（recv 核心）",
+     "error_codes": {
+      "-1 (0xFFFFFFFF)": "返回缓冲为 NULL",
+      "-2 (0xFFFFFFFE)": "分配失败 (r0+0x32==0)"
+     },
+     "callers": "消息循环 0x40F9018（每轮循环一次）"
+    },
+    {
+     "name": "msg_recv_core",
+     "va": "0x4378BC0",
+     "runtime": "0x841F8BC0",
+     "mode": "Thumb",
+     "signature": "int msg_recv_core(uint32_t id, void *buf, int32_t timeout)",
+     "note": "0x4373C1A 的实际 worker；tail b 0x4378A04"
+    },
+    {
+     "name": "queue_peek / poll",
+     "va": "0x4373898",
+     "runtime": "0x841F3898",
+     "mode": "Thumb",
+     "signature": "int queue_peek(uint32_t id, void *out)",
+     "callers": 11
+    },
+    {
+     "name": "msg_send (多参)",
+     "va": "0x4373AF8",
+     "runtime": "0x841F3AF8",
+     "mode": "Thumb",
+     "signature": "int msg_send(uint32_t id, void *p1, void *p2, uint32_t timeout, uint32_t a, uint32_t b)",
+     "impl": "stack 参数 [sp+0x38]/[sp+0x44]；超时/10+1 分配缓冲 → bl 0x438BB40 → 0x4373B52 起发消息",
+     "callers": [
+      "0x40F8F56（初始化时发 0xC6 号消息）"
+     ],
+     "error_codes": {
+      "-1": "NULL",
+      "-2": "分配失败"
+     }
+    },
+    {
+     "name": "msg_send_core",
+     "va": "0x438BB40",
+     "runtime": "0x8420BB40",
+     "mode": "Thumb",
+     "signature": "int msg_send_core(uint32_t id, void *buf, int32_t timeout)",
+     "callers": 5
+    },
+    {
+     "name": "msg_pend / queue receive with ack",
+     "va": "0x439AB5C",
+     "runtime": "0x8421AB5C",
+     "mode": "Thumb",
+     "signature": "int msg_pend(uint32_t id, void *p)",
+     "impl": "校验 id/0x7FFE → blx 0x44CA708 → blx 0x44CA734 → table[0x06255F84+id*4-4] → 校验 [r5-4] 匹配 → [r1+0x50] / [r1+0xc]",
+     "error_codes": {
+      "-0x11": "id 越界",
+      "-0x10": "p==NULL",
+      "-0x18": "非本核",
+      "-0x1B": "owner 不匹配"
+     },
+     "note": "0x439AB5C 也在 0x40F9018 之后被 0x4373C1A 间接用到（0x4373C6C bl 0x439AB5C, r0=1）"
+    },
+    {
+     "name": "task ops core (resume)",
+     "va": "0x4329098",
+     "runtime": "0x841A9098",
+     "mode": "Thumb",
+     "signature": "int task_resume_core(uint32_t id)",
+     "impl": "blx 0x44CA734 → obj = table[0x06251438 + id*4 - 4] → [obj+0x10]→[+0xc] → 清 +0x118/+0x11c/+0x120 链表 → 清 +0x110/+0x108/+0x6c → 读 [+0xec] cmp #0xc → 写状态"
+    },
+    {
+     "name": "task suspend core",
+     "va": "0x4385C60",
+     "runtime": "0x84205C60",
+     "mode": "Thumb",
+     "signature": "int task_suspend_core(uint32_t id, int32_t timeout)",
+     "impl": "blx 0x44CA734 → obj = table[0x06251438 + id*4 - 4] → [obj+0xc] 递减 → blx 0x44CA9B0 / bl 0x425528A"
+    },
+    {
+     "name": "mutex/sem core",
+     "va": "0x4438BD0",
+     "runtime": "0x842B8BD0",
+     "mode": "Thumb",
+     "signature": "int mutex_core(uint32_t id, int32_t timeout)",
+     "impl": "obj = table[0x062581BC + id*4 - 4] → [obj+0x18] / [obj] / [obj+4] / [obj+0x2c]（优先级） / [obj+0x140]",
+     "error_codes": {
+      "-0x18": "非本核",
+      "-0x1B": "优先级冲突（[r4+0x2c] < [r5+4]）"
+     }
+    }
+   ],
+   "not_identified": {
+    "what": "任务创建（tx_thread_create 等价物）、延时（delay）、定时器创建的**具体入口**",
+    "reason": "76 个 wrapper 全部是「按 id 操作已有对象」的形态（首参恒为 id 且被 0x7FFE 校验）。创建类 API 的首参不是 id，因此未被 movw#0x7ffe 模式捕获",
+    "method": "字节模式 movw r0,#0x7ffe（84 处）+ mvn r0,#0x11（88 处）+ blx 0x44CA708/0x44CA734（155/238 处）交叉定位",
+    "hint": "0x4329098 里的 cmp r0,#0xc（[obj+0xec] 状态码）和 0x43290FA 的 ldr r0,[r4,#0xec]! 暗示对象状态机；创建路径应在 ThreadX 内核区 0x44BC000..0x44C1400（ARM）内",
+    "range": "03_program.bin 全片 9,895,936 字节，ARM+Thumb 双模式"
+   }
+  }
+ },
+ "task_table": {
+  "status": "未枚举出完整任务表",
+  "found": {
+   "task_object_array": {
+    "va": "0x6251438",
+    "runtime": "0x860D1438",
+    "indexing": "obj = *(0x06251438 + id*4 - 4)  （id 从 1 开始）",
+    "evidence": "0x43290A8 add.w r0,r0,r4,lsl#2 / 0x43290AC ldr r0,[r0,#-4]；0x4385C72 同样模式"
+   },
+   "id_range": "1 .. 0x7FFE（实际最大值由 [0x05ECC01C] 决定）",
+   "known_task_ids": [
+    {
+     "id": "0xC6",
+     "role": "初始化消息（0x40F8F54 movs r0,#0xC6 → bl 0x4373AF8）",
+     "evidence": "0x40F8F54 movs r0,#0xc6 / 0x40F8F56 bl 0x4373AF8"
+    },
+    {
+     "id": "0x11",
+     "role": "cache 自旋锁 id（0x43C26D4 movs r0,#0x11）",
+     "evidence": "0x43C26D4 movs r0,#0x11 / bl 0x43C2684"
+    },
+    {
+     "id": "0x1",
+     "role": "0x439AB5C 调用时用 r0=1（0x4373C6A movs r0,#1）",
+     "evidence": "0x4373C6A movs r0,#1 / 0x4373C6C bl 0x439AB5C"
+    }
+   ],
+   "keyscan_task": {
+    "va": "0x4270C02",
+    "runtime": "0x840F0C02",
+    "state_block": "0x06236250（消息队列对象），tick @ +0x28，flag @ +0x40",
+    "note": "由消息 0xE001 驱动，不是独立 ThreadX 线程 —— 是消息处理函数"
+   }
+  },
+  "not_found": {
+   "what": "任务入口地址 + 优先级的完整表",
+   "reason": "任务创建 API 未定位（见 rtos_api.wrapper_families.not_identified），因此无法静态枚举 task_entry 列表。对象表 0x06251438 是运行期 RAM，program 镜像里是未初始化数据",
+   "method": "(1) 字节模式 blx 0x44CA708/0x44CA734 定位 393 个调用点 → 76 个 wrapper（全部是 id 索引形态）；(2) 搜 movw#0x7ffe 84 处交叉验证；(3) 全片 ASCII 搜 tx_thread/task/prio 等符号 —— 仅命中 1 条 ThreadX 版本 banner",
+   "range": "03_program.bin 全片 9,895,936 字节，ARM+Thumb 双模式",
+   "next_step": "需要实机读 0x86251438（task 对象表）+ [0x85D4C01C]（max_id）来枚举；或定位 ThreadX 内核区 0x44BC000..0x44C1400 里的 tx_thread_create 等价物"
+  }
+ },
+ "interrupt_lock": {
+  "note": "详见 module_cache.json 的 irq_lock 段",
+  "0x44CAEC8": {
+   "va": "0x44CAEC8",
+   "runtime": "0x8434AEC8",
+   "mode": "ARM",
+   "signature": "void irq_lock(void)  — mrs/orr #0x80/msr cpsr_c，不保存旧值",
+   "callers": 5,
+   "used_by": "5 个 ARM 缓存函数"
+  },
+  "0x44CAED8": {
+   "va": "0x44CAED8",
+   "runtime": "0x8434AED8",
+   "mode": "ARM",
+   "signature": "void irq_unlock(void)  — mrs/bic #0x80/msr cpsr_c，无条件开中断",
+   "callers": 5,
+   "used_by": "5 个 ARM 缓存函数"
+  },
+  "smp_note": "这两个是**单核**中断锁（只关当前核 CPSR.I）。跨核互斥靠 0x44CA734（SMP 自旋锁，238 个调用点）"
+ },
+ "next": [
+  "定位任务创建 API：在 ARM 内核区 0x44BC000..0x44C1400 里找 ThreadX tx_thread_create 等价物",
+  "实机读 [0x85D4C01C] 拿 max_id，再读 0x86251438 起的 task 对象表，枚举任务入口/优先级",
+  "0x4373C1A 的超时参数 r2=-1（无限等待）已确认；loader 若要发消息可用 0x4373AF8",
+  "0x439AB5C（msg_pend）+ 0x4373898（queue_peek）可组合出同步原语"
+ ]
+}

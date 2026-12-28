@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_result_keymap",
+  "probe": {
+    "plugin": "archive/experiments/keymap_probe/G95LDR.BIN",
+    "sha256": "f672c85678dda719284ef2a6b99e684a7976ff5cbc800f8136bbcf9e0b69b979",
+    "log": "A:\\G95KEY.BIN",
+    "log_sha256": "1d57d1d9edc18fe5d47526afbd7c0e11e8de70b1e476183cd271335fadd5ca01",
+    "site": "0xDB03F057",
+    "install": 0,
+    "scans": 3648
+  },
+  "mapping": {
+    "word0_word1": {
+      "LEFT": "0x00000001",
+      "RIGHT": "0x00000002",
+      "UP": "0x00000004",
+      "DOWN": "0x00000008",
+      "SET": "0x00000020 (inferred from bit order; not captured because the ring filled at 20)"
+    },
+    "word3": {
+      "LEFT": "0x00000001",
+      "RIGHT": "0x00000002",
+      "UP": "0x00000004",
+      "DOWN": "0x00000008",
+      "PLAYBACK": "0x00000020"
+    },
+    "known": {
+      "MENU": "0x00000010 (word0/1)",
+      "DISP": "0x00000040 (word0/1)",
+      "AF_AE": "0x00000400 (word0/1)"
+    }
+  },
+  "records": [
+    "UP press: w0=04, w1=04, w3=04; release zeros",
+    "DOWN press: w0=08, w1=08, w3=08; release zeros",
+    "LEFT press: w0=01, w1=01, w3=01; release zeros",
+    "RIGHT press: w0=02, w1=02 (ring filled at 20 before release/word3)"
+  ],
+  "observations": {
+    "stock_prompt": "a Wi-Fi upload prompt appeared on one of the first presses; the probe still recorded the key state",
+    "rear_dial": "no record for the rear dial; it is not in the 0x54-byte key state (consistent with the earlier dial negative)",
+    "table_0x06174BD0": "mostly zero at this stage; the key state log is the reliable source"
+  },
+  "conclusion": {
+    "navigation": "use word0/1: Left 0x1, Right 0x2, Up 0x4, Down 0x8, SET 0x20; Playback exit is word3 0x20",
+    "dial": "rear dial not available through ks; d-pad is the normal menu navigation until the playback app's dial path is found",
+    "next": "rebuild the menu with Up/Down selection, Left/Right pages, SET confirm, and consume those keys while the menu is open (UI/event layer, never modify ks)"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "keys_modified": false
+  }
+}

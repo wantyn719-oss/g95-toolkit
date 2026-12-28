@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-20",
+  "version": "NOVA v11.0-zh",
+  "plugin_sha256": "9443c1ebc3a0898a2ffb159821d53a496fb754784efa2208a6f99f8c47c8a293",
+  "font_sha256": "ed545471897fb625672f80d95d844f67a1e3e2e06f92bd998d9c7dd19bec264c",
+  "summary": "First hardware UAT of NOVA v11.0-zh video suite. Open Gate 3:2 (3504x2336 23.976p 95.0M), Open Gate 4:3 (3328x2496), Cinema 4K (4096x2160), and FHD 30p 100M (72.7M vs 18.9M stock) ALL passed on real hardware with zero glitches. Mode 4 (5280x3044 @ 23.976p, LVM 33) ran 44.5s straight (P1104548..550) with ZERO flicker/white bars, proving the sensor/NEWSUB (+0x2A=0x0180) fix. FOV did not widen ONLY because 0x041B5002 overwrites sl (r10) with 0 at 0x041B50F6 before reaching FW4K_SITE (0x041B51EA); original r0 is preserved at [sp,#0x2c]. Fixed and full-function Unicorn-verified in v11.1-zh.",
+  "clips": [
+    {"file": "P1104541.MP4", "time": "15:05:42", "res": "1920x1080", "fps": 29.970, "dur_s": 5.00, "mbps": 72.7, "avc_level": 5.0, "mode": "FHD 30p 100M IPB (PASS, ~4x stock)"},
+    {"file": "P1104542.MP4", "time": "15:06:36", "res": "1920x1080", "fps": 29.970, "dur_s": 6.01, "mbps": 78.9, "avc_level": 5.0, "mode": "FHD 30p 200M ALL-I test (still level 5.0 IPB ~79M; needs 60p/refresh check)"},
+    {"file": "P1104543.MP4", "time": "15:07:04", "res": "1920x1080", "fps": 29.970, "dur_s": 6.51, "mbps": 18.9, "avc_level": 4.0, "mode": "FHD 30p Stock 21M restore (PASS)"},
+    {"file": "P1104544.MP4", "time": "15:11:33", "res": "3504x2336", "fps": 23.976, "dur_s": 7.51, "mbps": 95.0, "avc_level": 5.1, "mode": "Open Gate 3:2 3504x2336 (FIRST-TRY PASS!)"},
+    {"file": "P1104545.MP4", "time": "15:13:01", "res": "3328x2496", "fps": 23.976, "dur_s": 7.51, "mbps": 95.0, "avc_level": 5.1, "mode": "Open Gate 4:3 3328x2496 (PASS)"},
+    {"file": "P1104546.MP4", "time": "15:14:02", "res": "4096x2160", "fps": 23.976, "dur_s": 9.51, "mbps": 94.0, "avc_level": 5.1, "mode": "Cinema 4K 4096x2160 (PASS)"},
+    {"file": "P1104547.MP4", "time": "15:21:51", "res": "3840x2160", "fps": 23.976, "dur_s": 4.50, "mbps": 92.2, "avc_level": 5.1, "mode": "4K 24p 1.26X baseline"},
+    {"file": "P1104548.MP4", "time": "15:23:31", "res": "3840x2160", "fps": 23.976, "dur_s": 21.02, "mbps": 94.0, "avc_level": 5.1, "mode": "4K 24p Mode 4 (LVM 33) 1.12X - 21s ZERO flicker; FOV unchanged due to sl=0 bug"},
+    {"file": "P1104549.MP4", "time": "15:24:33", "res": "3840x2160", "fps": 23.976, "dur_s": 13.51, "mbps": 94.2, "avc_level": 5.1, "mode": "4K 24p Mode 4 (LVM 33) 1.08X - 13.5s ZERO flicker; FOV unchanged due to sl=0 bug"},
+    {"file": "P1104550.MP4", "time": "15:25:31", "res": "3840x2160", "fps": 23.976, "dur_s": 10.01, "mbps": 94.9, "avc_level": 5.1, "mode": "4K 24p Mode 4 (LVM 33) 1.00X - 10s ZERO flicker; FOV unchanged due to sl=0 bug"}
+  ],
+  "root_cause_fix": {
+    "bug": "fw4k_hook_v110 read sl (r10) at 0x041B51EA, but 0x041B50F6 (mov sl, r0) overwrote sl with 0; original readout struct pointer r0 is untouched at [sp, #0x2c].",
+    "fix_version": "NOVA v11.1-zh (666d0b0b...)",
+    "regression_gate_added": "Gate V11.1-FULL executes entire real 0x041B5002..0x041B51D2 function in Unicorn"
+  }
+}

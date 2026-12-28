@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-13",
+  "kind": "incident",
+  "build": {
+    "path": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "140a2fd9e8cb3e1aa560100ae45851c57bd036383a1adec8220176d1d36f5ce1",
+    "size": 76032,
+    "preflight": "research/preflight/menu_draw_24look_2026-12-12.json (55 checks PASS)"
+  },
+  "test": {
+    "card": "F:/",
+    "steps_given": "拔电池 10s → 开机 → 按回放 → 等 1-2 秒看菜单 → 下 → 上 → SET → 拍照",
+    "user_result": "按回放键没有菜单弹出；相机未死机；卡已插回电脑",
+    "camera_state": "正常，未死机，未拔电池"
+  },
+  "evidence": {
+    "log_file": "F:/G95DRAW.BIN",
+    "log_sha256": "d3d9c4a63bd5033b341238783b6fcd393b11ef4d974389e5b407367a31f56019",
+    "log_size": 136,
+    "decoded": {
+      "S_MAGIC": "0x324e554d (MNU2, state 有效)",
+      "S_SCANS": 3219,
+      "S_HITS": 3219,
+      "S_SITE": "0xdbe3f057 (按键钩子字已是我们的)",
+      "S_FSITE": "0xbaaef6f2 (显示钩子字已是我们的)",
+      "S_FINST": 1,
+      "S_LUTINST": 1,
+      "S_LUTSAVED": 1,
+      "S_SERIAL": 2,
+      "S_OPEN": 0,
+      "S_CLOSE": 1,
+      "S_FLAGS": 0,
+      "S_DIRTY": 0,
+      "S_DRAWS": 0,
+      "S_DRAWN": 0,
+      "S_SEL": 0,
+      "S_LOOKPTR": 0,
+      "S_LOOKFLAGS": 0,
+      "S_INSTALL": 0,
+      "S_CSITE": "0xb7d7f27f (consumer 钩子字已是我们的)",
+      "S_CINST": 0,
+      "S_SETTLE": 0
+    }
+  },
+  "diagnosis": {
+    "hooks_work": "按键钩子被调用 3219 次，S_FINST=1、LUTINST=1、serial=2 → 加载器、按键钩子、显示钩子、LUT 钩子全部安装并运行正常",
+    "menu_never_drawn": "S_DRAWS=0、S_DRAWN=0 → 一帧都没画",
+    "root_cause": "安装器首次加载时把 S_FLAGS 预置为 3（回放模式 + 菜单打开），但触发加载的那一次 Playback 按下会在钩子装上后的第一次 key-scan 里被读成新的上升沿；key stub 判定为『正在离开回放』，按设计执行 close 分支（S_CLOSE=1）并清掉菜单位（S_FLAGS=0、S_DIRTY=0）。菜单还没开始画就被关掉。",
+    "same_class_as": [
+      "research/evidence/incident_2026-12-11_load_event_skips_look1.json",
+      "research/evidence/incident_2026-12-11_stale_diagnostic_ui_hook.json"
+    ],
+    "prior_art": "NOVA 的 key_after 用 wait_release + replay_scans 处理同一类时序：打开/加载瞬间的按键必须等物理松开后才恢复正常判定（fw.c:213-224,232-241）。本项目当前 key stub 没有对『加载那一次按键』做任何屏蔽。"
+  },
+  "secondary_issues": [
+    {
+      "field": "S_INSTALL",
+      "value": 0,
+      "meaning": "安装器只在站点字等于原字或两个已知旧钩子字（0xDAE3F057 / 0xDB03F057）时才计数；第二次加载时站点已是自己的 0xDBE3F057，因此 install=0。状态字段不能反映『已安装』，属于诊断失真，不影响功能。"
+    },
+    {
+      "field": "S_CINST",
+      "value": 0,
+      "meaning": "consumer 钩子同理：第二次加载时站点字已是 0xB7D7F27F，不在可接受列表，计数 0。"
+    }
+  ],
+  "fix_plan": {
+    "1": "首次加载时把当前 ks 的键状态写进 S_PREV_AF / S_PREV_PLAY，使触发加载的那一次 Playback 按下不被当成新的上升沿",
+    "2": "更稳妥：加载后进入『等待全部按键松开』窗口，松开前不处理任何开关逻辑（NOVA wait_release 等价物），松开后才允许菜单保持打开",
+    "3": "安装器把自己当前写入的钩子字（key 0xDBE3F057、consumer 0xB7D7F27F）加入可接受列表，使 S_INSTALL / S_CINST 如实反映已安装",
+    "4": "audit / sim / preflight 增加回归：加载事件命中钩子后菜单必须保持打开（S_OPEN>=1、S_FLAGS bit0=1、不触发 close 分支）",
+    "5": "重跑六道门禁后由协调方复核，再决定是否上机"
+  },
+  "safety": {
+    "camera": "正常，未死机，未拔电池",
+    "flash": "68eb2f0a… 未写",
+    "card_now": "F:/G95LDR.BIN = 140a2fd9…（问题版本），未回滚到 no-op",
+    "note": "卡上仍是该问题版本；修复版通过预检后由协调方决定是否替换"
+  }
+}

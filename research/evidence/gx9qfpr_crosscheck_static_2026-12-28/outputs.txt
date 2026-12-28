@@ -1,0 +1,83 @@
+# G95 ← qfpr/gx9-nova 交叉核对（只读静态，2026-12-28）
+# gx9-nova HEAD: 2eef94401958a44a0379f2a26072dbcde067f3a7 (2026-12-27)
+# program_full.bin     sha256: 0673c7a127d4a228446bc7764ccf8cb20fe2435f5c3a8433218479dc7d772ce9  size 9895936
+# decoded/03_program   sha256: 3f49b8826e968b58c24a682f202497093bd42a5138cba4d97e3197d91b5b7597
+
+## [1] GX9 硬件/RAM 常量在 G95 program 的字面量/movw 引用（link = 0x04000000 + 文件偏移）
+file program_full.bin size 9895936
+  0x7C056800  lit=1 0x43e2ad8  movw=1 0x4124a40
+  0x7C064000  lit=12 0x4236d54 0x423771c 0x4237b80 0x4238bc0 0x4238fac 0x42393b8 0x4239c8c 0x423a160  movw=12 0x40e2452 0x40e4e9c 0x40e52c4 0x40e5390 0x416a468 0x419972c
+  0x7C074000  lit=12 0x4236d58 0x4237720 0x4237b84 0x4238bbc 0x4238fb0 0x42393b4 0x4239c88 0x423a158  movw=12 0x40e2452 0x40e4e9c 0x40e52c4 0x40e5390 0x416a468 0x419972c
+  0x7C060000  lit=12 0x40ef468 0x4236d5c 0x42387b8 0x423a15c 0x423a99c 0x423ae88 0x4240120 0x4240540  movw=1 0x44c578a
+  0x7C070000  lit=12 0x40ef46c 0x4236d60 0x42387bc 0x423a164 0x423a9a0 0x423ae90 0x4240128 0x4240544  movw=1 0x44c578a
+  0x7C068000  lit=6 0x42380b0 0x42384b0 0x42387b0 0x423a574 0x423a998 0x423ae8c  movw=18 0x40e4f9e 0x40e5ffe 0x40e68b2 0x4127942 0x413a67e 0x414d50e
+  0x7C078000  lit=6 0x42380b4 0x42384b4 0x42387b4 0x423a570 0x423a994 0x423ae84  movw=18 0x40e4f9e 0x40e5ffe 0x40e68b2 0x4127942 0x413a67e 0x414d50e
+  0x7F030014  lit=2 0x490ea24 0x4913700  movw=0 
+  0x7F020024  lit=0   movw=0 
+  0x06138210  lit=0   movw=0 
+  0x0613B76F  lit=0   movw=0 
+  0x06138152  lit=0   movw=0 
+  0x03EB5A04  lit=0   movw=0 
+  0x0612E740  lit=0   movw=0 
+  0x0612E764  lit=0   movw=0 
+
+## [2] G95 program 引用的 0x7C06xxxx..0x7C07xxxx（JPEG 编解码寄存器块）
+0x7C060000  x19  0x40ef468 0x4236d5c 0x42387b8 0x423a15c 0x423a99c 0x423ae88
+0x7C060078  x1  0x435174c
+0x7C064000  x17  0x4236d54 0x423771c 0x4237b80 0x4238bc0 0x4238fac 0x42393b8
+0x7C067BF6  x1  0x48ee618
+0x7C068000  x6  0x42380b0 0x42384b0 0x42387b0 0x423a574 0x423a998 0x423ae8c
+0x7C069501  x1  0x43ebb6c
+0x7C06D166  x1  0x4210668
+0x7C06E086  x1  0x41deddc
+0x7C06E9CD  x1  0x447df88
+0x7C06F820  x1  0x4380ec4
+0x7C06F930  x1  0x43a3298
+0x7C06FB04  x2  0x4487268 0x44872a4
+0x7C070000  x19  0x40ef46c 0x4236d60 0x42387bc 0x423a164 0x423a9a0 0x423ae90
+0x7C070078  x1  0x40ed770
+0x7C074000  x17  0x4236d58 0x4237720 0x4237b84 0x4238bbc 0x4238fb0 0x42393b4
+0x7C077C00  x1  0x4729164
+0x7C078000  x6  0x42380b4 0x42384b4 0x42387b4 0x423a570 0x423a994 0x423ae84
+0x7C078382  x1  0x4749950
+0x7C07F844  x1  0x4455848
+
+## [3] 硬件直方图 0x7C056800：原厂读取函数（字面量池 0x043E2AD4 之前的函数）
+func start 043E2A00 .. pool 043E2AD4 (212 B)
+043E2A00  30b5       push     {r4, r5, lr}
+043E2A02  344d       ldr      r5, [pc, #0xd0]   ; =0x7C056914
+043E2A04  87b0       sub      sp, #0x1c
+043E2A06  344a       ldr      r2, [pc, #0xd0]   ; =0x7C056800
+043E2A08  0c35       adds     r5, #0xc
+043E2A0A  2c68       ldr      r4, [r5]
+043E2A0C  0023       movs     r3, #0
+043E2A0E  2b60       str      r3, [r5]
+043E2A10  0b68       ldr      r3, [r1]
+043E2A12  012b       cmp      r3, #1
+043E2A14  0ad0       beq      #0x43e2a2c
+043E2A16  0021       movs     r1, #0
+043E2A18  52f82130   ldr.w    r3, [r2, r1, lsl #2]
+043E2A1C  40f82130   str.w    r3, [r0, r1, lsl #2]
+043E2A20  491c       adds     r1, r1, #1
+043E2A22  4029       cmp      r1, #0x40
+043E2A24  f8d3       blo      #0x43e2a18
+043E2A26  2c60       str      r4, [r5]
+043E2A28  07b0       add      sp, #0x1c
+043E2A2A  30bd       pop      {r4, r5, pc}
+043E2A2C  4b68       ldr      r3, [r1, #4]
+043E2A2E  0093       str      r3, [sp]
+043E2A30  8b68       ldr      r3, [r1, #8]
+043E2A32  cde90220   strd     r2, r0, [sp, #8]
+043E2A36  2020       movs     r0, #0x20
+043E2A38  adf81000   strh.w   r0, [sp, #0x10]
+043E2A3C  4020       movs     r0, #0x40
+043E2A3E  0193       str      r3, [sp, #4]
+043E2A40  adf81200   strh.w   r0, [sp, #0x12]
+    (0x043E2A18..0x043E2A24: ldr.w r3,[r2,r1,lsl #2] -> str.w r3,[r0,r1,lsl #2], cmp r1,#0x40 -> 64 个 u32 = 128 个 u16 段)
+
+## [4] GX9 Open Gate 'Approach A' 站点在 G95 的字节模式命中
+cam_id pair  cmp r7,#0x2d / cmp r7,#0x0b (GX9 0x041AE94E/52)          0 hits  
+isp pred     cmp r0,#0x34 / cmp r0,#0x13 (GX9 0x041AEC4C/52)          0 hits  
+engine_mode  u32 32, u32 33 adjacent (GX9 0x04445F3C/40)             10 hits  0x45ee720 0x45ee7d4 0x45eec48 0x46adf30 0x471f620 0x4758718 0x4758c7c 0x4847ad0 0x4873988 0x491e258
+movie key    u32 8 then 8 B gap then 32,33 (GX9 0x04445F30)           0 hits  
+capture win  cbz r0,#0xE0 (GX9 0x0402F70C)                           74 hits  0x40e2610 0x40fe15c 0x410ab82 0x410d0ae 0x412e9c6 0x414722a 0x41586b8 0x415e722 0x4164088 0x416806c

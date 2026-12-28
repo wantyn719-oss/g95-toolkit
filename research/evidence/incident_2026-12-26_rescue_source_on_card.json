@@ -1,0 +1,50 @@
+{
+  "incident_id": "2026-12-26_rescue_source_on_card",
+  "date": "2026-12-26",
+  "kind": "latent_defect_found_in_offline_review",
+  "severity": "high_for_rescue_workflow_not_camera_brick",
+  "title": "救砖卡写入前先删除卡根固件：源文件在卡根时会被删掉再读取，救砖卡制作失败且卡根清空",
+  "symptom": [
+    "用户把官方 MC381.upd 放在 SD 卡根目录（很常见的做法），在软件里选择这个文件制作救砖卡。",
+    "旧 write_rescue_card 先遍历删除卡根所有 .bin/.upd，其中包括源文件 MC381.upd。",
+    "随后 write_file_verified 才去读取源文件，抛 FileNotFoundError；卡根固件文件已被清空，救砖卡没有写成。",
+    "相机没有被刷写；但如果这是用户唯一的救砖文件副本，会延误恢复。"
+  ],
+  "evidence": {
+    "repro_command": "python - <<'PY' ... write_rescue_card(tmp, tmp/'MC381.upd') ... PY",
+    "before_fix_output": [
+      "已移除：G95LDR.BIN",
+      "已移除：MC381.upd",
+      "result: FileNotFoundError [Errno 2] No such file or directory: '...\\MC381.upd'",
+      "root files now: []"
+    ],
+    "after_fix_output": [
+      "已移除：G95LDR.BIN",
+      "已移除：MC381.upd",
+      "已移除：MC381e.upd",
+      "救砖卡完成：MC381.upd  b9a1511d72765dcd…",
+      "case1: ['MC381.upd'] b9a1511d72765dcd sha_ok= True"
+    ]
+  },
+  "root_cause": {
+    "file": "g95-wizard/core.py",
+    "function": "write_rescue_card",
+    "detail": "清理卡根 .bin/.upd 发生在读取 rescue_path 之前；write_file_verified 在清理之后才 open(src)。"
+  },
+  "fix": [
+    "write_rescue_card 先读入并校验官方 SHA，再清理卡根，最后用内存字节写入（write_bytes_verified）。",
+    "新增 write_bytes_verified；write_file_verified 改为先读后写。",
+    "write_base_card 同样改为先读底座镜像，再清理其他固件文件，避免底座文件在卡根时被误删。",
+    "救砖卡写入前检查可用空间 + 将被清理文件可回收空间，空间不足在删除前报错。"
+  ],
+  "regression_tests": [
+    "test_offline.py::check_card_flow: rescue source on card root (MC381.upd) succeeds, MC381e.upd removed, final root only MC381.upd, SHA b9a1511d…",
+    "test_offline.py::check_card_flow: base image source on card root (G95__V13.bin) succeeds, final root only G95__V13.bin, SHA 68eb2f0a…"
+  ],
+  "camera_risk": "无直接风险：该缺陷只影响 SD 卡上的文件，不会写相机 flash。真正刷写仍需用户在相机上确认官方更新。",
+  "prevention": [
+    "任何‘先清理目标目录、再读取源文件’的写卡函数，必须先读/校验源，再清理。",
+    "救砖/底座这类关键写卡路径必须有源文件位于目标卡根的回归测试。"
+  ],
+  "status": "fixed_and_regression_tested; requires rebuilt desktop package and UAT of the rescue page text"
+}

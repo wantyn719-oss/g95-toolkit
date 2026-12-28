@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "kind": "finding_double_press_flow_conflict",
+  "trigger": "double-press Playback (user-selected alternative to the frame-clock hold)",
+  "problem": {
+    "summary": "The plugin can watch Playback but cannot stop the camera from reacting. The second Playback press both opens the plugin's menu state and makes the stock camera exit playback; the dial then changes shooting settings instead of moving the menu selection.",
+    "why_the_flow_was_confusing": "the test described four Playback presses while the camera's own Playback action toggled playback/shooting underneath; the screen state and the plugin state diverged, so the user could not tell what was open",
+    "core_missing_piece": "key consumption: while the menu is open, Playback/dial events must be dropped before the stock UI sees them"
+  },
+  "conclusion": "do not continue menu-state tests until key consumption is proven; the menu cannot own the keys without it",
+  "next": {
+    "phase": "P1.3-B2 (key consumption)",
+    "candidate": "hook the key-event consumer call site 0x042D11C8 (UI context, not key-scan) and drop Playback/dial events while the menu is open",
+    "order": "static model -> Unicorn sim -> read-only/drop probe -> then resume the menu state machine",
+    "card": "no-op safe plugin 1e84ff29 restored"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_stock": true,
+    "card": "A:\\G95LDR.BIN = 1e84ff29 (no-op)"
+  }
+}

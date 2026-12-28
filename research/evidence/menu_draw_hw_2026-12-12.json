@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "kind": "hardware_result_playback_menu_draw",
+  "plugin": {
+    "path": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "9d39fec57f7ce83ff0ffd550ac8b4a4ee1c93c8749c0c6b08a7bc569c4cb4224",
+    "size": 3072,
+    "audit": "g95-tools/g95_menu_draw_audit.py PASS",
+    "sim": "g95-tools/g95_menu_draw_sim.py PASS",
+    "lint": "g95-tools/g95_addr_lint.py PASS"
+  },
+  "surface_record": {
+    "screen_ctx": "0x07F9F810",
+    "S": "0x07F9F760",
+    "surface": "0x097AA200",
+    "width": 1024,
+    "height": 768,
+    "stride": 4096,
+    "front_index": 0,
+    "bufA": "0x19D5C800",
+    "bufB": "0x19A5C800",
+    "pixel_format": "32 bpp (4 B/px), exact channel order still to confirm"
+  },
+  "test": {
+    "sequence": "battery pull 10 s; boot; Playback once; AF/AE once; AF/AE again; Playback to close",
+    "observed": [
+      "first AF/AE: a dark box with a white border and three rows appeared over the playback photo; row order white/green/blue (row 0 selected)",
+      "second AF/AE: rows became red/white/blue (row 1 selected); the highlight moved",
+      "the box is centered on the 1024x768 surface and is drawn into the frozen scanout frame",
+      "a large white circular stock overlay was visible in the first frame; it disappeared in the second (playback UI overlay, not ours)"
+    ]
+  },
+  "conclusion": {
+    "display_path": "PASS: G95 playback swap funnel can be frozen and the scanout buffer drawn directly; the GX9 technique ports",
+    "menu_visible": true,
+    "selection_visible": true,
+    "placeholder": "colored rows only; text labels and LUT actions are next",
+    "stock_overlay": "the white circle is a firmware playback overlay above our frame; hide it with the visibility/OSDOFF path later if it interferes"
+  },
+  "next": {
+    "p2": "add text labels (LUT OFF / LOOK 1 / LOOK 2) and connect the proven live+still LUT layer",
+    "notes": "menu runs in playback; LUT applies in live view/stills after closing the menu"
+  },
+  "safety": {
+    "flash_touched": false,
+    "camera_responsive": true,
+    "battery_pull_recovery": "available if the screen freezes"
+  }
+}

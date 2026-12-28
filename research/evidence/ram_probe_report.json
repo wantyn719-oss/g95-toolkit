@@ -1,0 +1,107 @@
+{
+  "ts": "2026-12-05 16:16:33",
+  "test_value": "0x5a95",
+  "candidates": [
+    {
+      "label": "TAIL 0x922000 (v1/v2 magic scratch)",
+      "addr": "0x847c0100"
+    },
+    {
+      "label": "0x5CE000 zero-run start",
+      "addr": "0x8444e000"
+    },
+    {
+      "label": "0x59D000 zero-run start",
+      "addr": "0x8441d000"
+    },
+    {
+      "label": "0x75A000 zero-run start",
+      "addr": "0x845da000"
+    },
+    {
+      "label": "0xD1000 FF-run start",
+      "addr": "0x83f51000"
+    }
+  ],
+  "results": [
+    {
+      "label": "TAIL 0x922000 (v1/v2 magic scratch)",
+      "addr": "0x847c0100",
+      "original": "0xffff",
+      "test_value": "0x5a95",
+      "control_before": "0x2bfe",
+      "readback": "0x5a95",
+      "writable": true,
+      "restored_value": "0xffff",
+      "restored": true,
+      "control_after": "0x2bfe",
+      "control_ok": true,
+      "error": null
+    },
+    {
+      "label": "0x5CE000 zero-run start",
+      "addr": "0x8444e000",
+      "original": "0x0000",
+      "test_value": "0x5a95",
+      "control_before": "0x2bfe",
+      "readback": "0x5a95",
+      "writable": true,
+      "restored_value": "0x0000",
+      "restored": true,
+      "control_after": "0x2bfe",
+      "control_ok": true,
+      "error": null
+    },
+    {
+      "label": "0x59D000 zero-run start",
+      "addr": "0x8441d000",
+      "original": "0x0000",
+      "test_value": "0x5a95",
+      "control_before": "0x2bfe",
+      "readback": "0x5a95",
+      "writable": true,
+      "restored_value": "0x0000",
+      "restored": true,
+      "control_after": "0x2bfe",
+      "control_ok": true,
+      "error": null
+    },
+    {
+      "label": "0x75A000 zero-run start",
+      "addr": "0x845da000",
+      "original": "0x0000",
+      "test_value": "0x5a95",
+      "control_before": "0x2bfe",
+      "readback": "0x5a95",
+      "writable": true,
+      "restored_value": "0x0000",
+      "restored": true,
+      "control_after": "0x2bfe",
+      "control_ok": true,
+      "error": null
+    },
+    {
+      "label": "0xD1000 FF-run start",
+      "addr": "0x83f51000",
+      "original": "0xffff",
+      "test_value": "0x5a95",
+      "control_before": "0x2bfe",
+      "readback": "0x5a95",
+      "writable": true,
+      "restored_value": "0xffff",
+      "restored": true,
+      "control_after": "0x2bfe",
+      "control_ok": true,
+      "error": null
+    }
+  ],
+  "writable_addresses": [
+    "0x847c0100",
+    "0x8444e000",
+    "0x8441d000",
+    "0x845da000",
+    "0x83f51000"
+  ],
+  "all_restored": true,
+  "all_control_ok": true
+}

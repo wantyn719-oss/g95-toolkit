@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-22",
+  "image_sha256": "3b4804eb8c0a3ce7838afaf2171f2cf71c1018f17eaa3e4e5b147a16063e5041",
+  "plugin": "archive/experiments/gnd_probe/G95LDR.BIN (diagnostic probe v5, 1536 B)",
+  "symptom": "Card with probe v5 inserted, camera powered on, pressing Playback once froze the camera; battery pull required. No GNDPROBE.BIN was produced (verified on PC: F:/GNDPROBE.BIN missing).",
+  "what_changed_vs_round4": [
+    "Round 4 (b2543702, high alias, no load-time FS write): did NOT freeze, produced no file.",
+    "Round 5 (3b4804eb) added, in this order: ring init -> EARLY FS dump to A:\\GNDPROBE.BIN -> byte-checked patch of postboot2 0x84E7B414 -> byte-checked hook of program 0x842DAF82 -> cache flush -> FINAL FS dump.",
+    "Round 5 froze at Playback, i.e. during plugin load, BEFORE any still encode could hit the probe point and before the hook could ever run."
+  ],
+  "evidence": [
+    "The early dump runs before any postboot2 or program patch, so the freeze cannot be explained by the patch bytes themselves.",
+    "Round 4 proved the plugin loads and returns without freezing when the installer does no file I/O (its dump only ran from the UI hook, and no file appeared, so the hook/patch path there was never proven either).",
+    "The only new load-time action in v5 is the FS parse/open/write/close/flush sequence executed inside the loader context at Playback.",
+    "No file exists on the card, so the FS sequence did not complete; the camera stopped inside it or immediately after."
+  ],
+  "root_cause": "Load-time file-system write from the plugin installer (postboot1/loader context) is unsafe: either the FS call blocks on a task/semaphore held by the Playback path that is starting at the same moment, or the write path returns into an invalid context. Not proven at instruction level because the probe cannot log without FS.",
+  "fix": "Restored NOVA v13.9 from firmware/dumps/card_backups/card_backup_2026-12-22 (G95LDR.BIN d10c8f2d..., G95FONT.BIN 3dc53104...) and verified read-back. No further hardware probe of this design.",
+  "regression": "New rule: a SD-card plugin must not perform file I/O inside its load-time installer; FS work is only allowed from a program-side UI/action hook that was already proven safe by NOVA.",
+  "prevention": "Before any future probe: (1) installer = RAM-only, no FS, no flush-blocking calls; (2) first-run evidence must be carried by the program-side hook, never by the loader path; (3) if the installer needs to prove it ran, write only to RAM inside the plugin window and let the hook dump it later; (4) keep the recovery backup and restore immediately after any freeze."
+}

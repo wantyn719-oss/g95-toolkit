@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "kind": "incident_menu_autopen_freeze",
+  "plugin": {
+    "path": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "ab443cfc44a86950ad013ae0368b3306c30efc45d6aef668167fcb990ec1947e",
+    "changes_vs_previous": "auto-open on first load (flags=3), eglWaitClient via Thumb BL 0x84911102, 1200-frame hold cap"
+  },
+  "symptom": {
+    "sequence": "boot; press Playback once; camera froze immediately, before any Up/Down/SET",
+    "note": "the previous visible-menu build (9d39fec5) opened the menu only after the playback photo was up and did not freeze"
+  },
+  "likely_cause": {
+    "first_swap": "auto-open set the menu-open flag in the installer, so the very first playback swap after load was suppressed and eglWaitClient was called before the playback display/EGL pipeline had settled; the wait can block indefinitely",
+    "cap": "the 1200-frame release cap cannot run because the hang is inside eglWaitClient on the first suppressed frame",
+    "consumer": "not involved: no key was pressed before the freeze",
+    "validation_gap": "the Unicorn sim stubbed eglWaitClient with bx lr, so it did not model the real EGL/GPU wait or the first-swap timing; static verification of the function address/Thumb mode was correct but not sufficient"
+  },
+  "evidence": {
+    "egl_wait": "0x04911102 is push {r4,r5,r6,lr} in postboot1; the Thumb BL is correct",
+    "gx9_reference": "gx9 hook_swap suppresses only after its display takeover is active; it does not auto-suppress the camera's first playback swap",
+    "previous_success": "9d39fec5 (menu opened by AF/AE after the photo) did not freeze; the new variable is auto-open on the first swap"
+  },
+  "recovery": {
+    "steps": "pull battery 10 s; remove the SD card; boot; card is restored to no-op 1e84ff29",
+    "flash": "not touched"
+  },
+  "fix_plan": {
+    "1": "remove auto-open on the first load; do not suppress any swap until the playback UI has completed a settle window",
+    "2": "add a settle counter: pass through the first N swaps (start with 60) after load; only then allow menu suppression/draw",
+    "3": "after the settle window, auto-open the menu (no extra AF/AE) or open on AF/AE; only suppress after the display is stable",
+    "4": "simulate the settle counter and assert the first N swaps return 0 and never call eglWaitClient",
+    "5": "do not test again until the settle design is built, audited and simulated"
+  },
+  "process": {
+    "user_feedback": "the user asked whether each version was verified against the firmware before testing",
+    "answer": "the address/Thumb mode was verified, but the first-swap timing and real EGL wait behavior were not; the sim stub hid this. Future versions must verify the call preconditions and sequence, not just the instruction target."
+  },
+  "safety": {
+    "flash_touched": false,
+    "card_restore": "no-op 1e84ff29"
+  }
+}

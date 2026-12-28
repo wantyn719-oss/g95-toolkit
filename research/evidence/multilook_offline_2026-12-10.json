@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-10",
+  "kind": "offline_build_24in1",
+  "plugin": {
+    "path": "archive/experiments/lut_multilook/G95LDR.BIN",
+    "sha256": "e479d4d5781242c01ecc38beb1377bbed6b89c700290455645a5c8bc46f86519",
+    "size": 78176,
+    "entry": "0x600",
+    "flags": 7,
+    "mode": 7,
+    "look_count": 24,
+    "table_order": [
+      "Acros 100 (289)",
+      "Velvia 50 (122)",
+      "Classic Neg (313)",
+      "Classic Chrome (276)",
+      "Eterna (318)",
+      "Provia 100F (116)",
+      "Astia 100F (113)",
+      "Sensia 100 (119)",
+      "Provia 400F (117)",
+      "Provia 400X (118)",
+      "Velvia 100 (324)",
+      "Superia 100 (71)",
+      "Superia 200 (17)",
+      "Superia 400 (79)",
+      "Superia 800 (83)",
+      "Superia 1600 (18)",
+      "X-TRA 800 (20)",
+      "Reala 100 (19)",
+      "160C (28)",
+      "400H (32)",
+      "800Z (36)",
+      "Neopan 1600 (288)",
+      "3513 CL-map (141)",
+      "Superia 200 X-Pro (120)"
+    ]
+  },
+  "behavior": {
+    "index_0": "stock camera LUT section (captured on first site1 call)",
+    "first_playback": "0x6D101 sets index 1 (Velvia 50)",
+    "later_playback": "index 2..24, then 0 (stock), then 1 again",
+    "hot_path": "site1 stub reads a RAM table pointer; no FS, no code patching",
+    "base": "camera Standard section (G85 uses rec_standard for LUT films)",
+    "stock": "0xB78-byte section captured/restored at 0x847E5000",
+    "log": "A:\\G95LOG.TXT = G95MLT1 / ST:A5 / N:24"
+  },
+  "tests": {
+    "static_audit": "PASS (G95P header/CRC, hooks, pointer table, 24 tables byte-match NOVALUTS)",
+    "plugin_sim": "PASS (cross-build stale-trampoline refresh, all 24 tables, stock restore, wrap, reload state preserved)",
+    "loader_sim": "PASS (real 68eb2f0a payload reads 78,176 B, sets guard, BLX wrapper, look 1/2 applied)",
+    "flash_touched": false
+  },
+  "rebuild_note": "The first build (0e72cdb9) was hardware-tested and did not change the look because the previous plugin's trampolines were still at 0x847C0F00/0x847C0F80 and the installer skipped refreshing them (identical BL words). The fixed build forces the trampoline copy; see incident_2026-12-10_stale_trampoline.json.",
+  "caveats": [
+    "Only LUT + flags 7 + Standard base; per-film WB shifts and grain are not ported yet.",
+    "Negative films with film_wb_of entries (Superia etc.) may look off without the WB shift.",
+    "The first load reads 78 KB from the card; expect a short delay before the first frame.",
+    "0 = stock, 1..24 = the order above; a load Playback may consume the first event, so if the first photo looks stock, press Playback once and shoot it again."
+  ],
+  "next": "One boot, 25 photos (looks 1..24 + stock), fixed scene; compare offline and shortlist."
+}

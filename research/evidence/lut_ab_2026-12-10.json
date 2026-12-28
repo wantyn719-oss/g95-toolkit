@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "kind": "ab_analysis",
+  "purpose": "check whether the selector's site1 LUT affects the JPEG, and whether the NOVALUTS Fuji Velvia 50 record matches the expected vivid look",
+  "photos": {
+    "stock": {"card_name": "P1104231.JPG", "time": "2026-12-10 15:13:10", "note": "taken before the Playback that runs the loader"},
+    "lut": {"card_name": "P1104232.JPG", "time": "2026-12-10 15:13:48", "note": "taken after the Playback, selector log ST:A5"}
+  },
+  "settings": {
+    "exposure": "1/20", "aperture": "f/5.6", "iso": 200,
+    "white_balance": "manual", "photo_style": "Standard", "auto_review": "off"
+  },
+  "selector_log": {"path": "A:\\G95LOG.TXT", "size": 98, "ST": "A5", "S": "007A", "RD": "0B84"},
+  "metrics": {
+    "full": {"stock_sat": 0.3886, "lut_sat": 0.2424, "delta_sat": -0.1461, "stock_colorfulness": 18.61, "lut_colorfulness": 15.91, "pixel_mad": 6.39},
+    "red_surface": {"stock_sat": 0.4890, "lut_sat": 0.2174, "delta_sat": -0.2716, "stock_colorfulness": 11.99, "lut_colorfulness": 7.38},
+    "books": {"stock_sat": 0.3839, "lut_sat": 0.2936, "delta_sat": -0.0902, "stock_colorfulness": 21.53, "lut_colorfulness": 18.77},
+    "books_center": {"stock_sat": 0.2505, "lut_sat": 0.2462, "delta_sat": -0.0043, "stock_colorfulness": 19.08, "lut_colorfulness": 21.26},
+    "monitor": {"stock_sat": 0.4115, "lut_sat": 0.2144, "delta_sat": -0.1971, "note": "screen content may change; not used as the primary evidence"}
+  },
+  "report": "archive/analysis_tmp/ab_real/out/ab_report.json",
+  "side_by_side": "archive/analysis_tmp/ab_real/out/side_by_side.jpg",
+  "finding": "The LUT is applied: the static red surface drops 0.489 -> 0.217 and the books 0.384 -> 0.294, which the changing monitor cannot explain. But this NOVALUTS Velvia 50 record moves the image toward a muted/lower-saturation look, not the expected vivid Velvia. The selector and site1 hook are working; the look comes from the chosen LUT.",
+  "next": "custom Velvia Vivid LUT (logical saturation 1.35, contrast 1.05; G95LUT.BIN SHA-256 fbb91031390efaa2afa521ff989237753211dd911bdcec16f999e8dea64487db), selector sim includes a Vivid case and passes; one camera A/B to confirm the look and strength"
+}

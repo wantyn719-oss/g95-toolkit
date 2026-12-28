@@ -1,0 +1,23 @@
+{
+  "version": "NOVA v13.6-zh",
+  "date": "2026-12-21",
+  "verdict": "ROOT_CAUSES_PROVEN_BOTH_LINES",
+  "plugin_sha256": "0b8d163c35f96c9873a48c9ff18e3a2cd8fdcd94041acf6d491e889fb24bfeac",
+  "font_sha256": "ebc3c6e6b6054c7f6a5ce5900c417ffd7a655a4c861fd3cf8352f50b465801d2",
+  "state_magic": "N13K",
+  "artifacts": {
+    "dbg_bin": "firmware/dumps/hwlogs/G95DBG_2026-12-21_v136_aaea4aba.BIN",
+    "bis_bin": "firmware/dumps/hwlogs/G95BIS_2026-12-21_v136_586f6d75.BIN",
+    "gyro_bin": "firmware/dumps/hwlogs/G95GYRO_2026-12-21_v136_fb9fddf3.BIN",
+    "menu_bin": "firmware/dumps/hwlogs/G95MENU_2026-12-21_v136_4e29b7a1.BIN"
+  },
+  "user_observations": {
+    "stabilizer_mode": "DUAL 2 + hand icon (Dual I.S. 2 ON; 12-35mm has no physical OIS switch)",
+    "live_view": "normal tint, VERY DARK (reproduced immediately when [0x06393CD0]|=0x40 re-enabled!)",
+    "still_jpg": "NEON GREEN again (reproduced immediately when [0x06393CD0]|=0x40 re-enabled!)"
+  },
+  "proven_conclusions": {
+    "green_cast_root_cause": "100% single-variable proof: v13.5-zh (PS_FAM[0..4], NO 0x06393CD0|=0x40) = clean live/still; v13.6-zh (PS_FAM[0..4], WITH 0x06393CD0|=0x40) = dark live + neon green still, and G95DBG.BIN (DBG1 v3, pre_valid=1, pre_fam0==ROM) showed dirty_now STUCK at set=0x0040 (never cleared!). [0x06393CD0]|=0x40 is PERMANENTLY BANNED.",
+    "gyro_live_proven": "With DUAL 2 ON, ptr58+0x434 (X/Pitch) and ptr58+0x438 (Y/Yaw) returned REAL, smooth, signed 100 Hz gyroscope angular velocity waveforms: rt434[0] in [-4032, +3576] (std 1698.3), rt434[1] in [-8494, +5802] (std 2188.8) over 18.54 s (67,312 B, 0 freeze)! BIS1 v1 also captured 328/576 live words incl. 3-axis triads at +0x440..0x450 and +0x494..0x49C."
+  }
+}

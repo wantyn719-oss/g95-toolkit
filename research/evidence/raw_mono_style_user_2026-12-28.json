@@ -1,0 +1,52 @@
+{
+ "title": "原厂单色模式拍的 RW2 打开时“先黑白、再变彩色”—— 用户实拍确认，这是看图软件的两步显示",
+ "date": "2026-12-28",
+ "kind": "user_observation_with_mechanism_crosscheck",
+ "question": "用户：用相机原厂自带的单色（黑白）照片风格，同时拍 JPG 和 RAW；在 Windows 11 自带看图软件里打开 RW2，第一瞬间是黑白，过一会变成彩色。这是正常现象吗？是看图软件的问题吗？",
+ "conclusion": [
+  "正常，而且这次测试把问题彻底钉死了：原厂单色模式和我们的插件表现完全一样，说明不是插件的问题，也不是文件坏了。",
+  "RW2 里有两样东西：① 一张现成的小照片（内嵌预览 JPEG，相机拍的时候已经把黑白/风格烤进去）；② 传感器原始数据（彩色，不带任何风格）。",
+  "看图软件先立刻显示那张现成的预览（所以先黑白），再去解码原始数据并用自己的显影方式替换画面（所以变成彩色，因为解码器不认识相机的单色风格）。",
+  "所以是看图软件的显示流程（Windows 11 照片 + Raw Image Extension 的 RAW 解码），不是照片本身出了两种颜色。"
+ ],
+ "observation": {
+  "by": "用户",
+  "camera": "Panasonic DC-G95（MC381），原厂单色/黑白照片风格",
+  "files": "同一张照片同时输出 JPG + RW2",
+  "viewer": "Windows 11 自带「照片」",
+  "sequence": "打开 RW2 的一瞬间是黑白 → 停留约 1 秒 → 变成彩色",
+  "control": "同场景的 JPG 打开一直是黑白（正确）"
+ },
+ "mechanism": {
+  "two_images_in_one_file": "Panasonic RW2 在 0xDA00 处内嵌一张 1920×1440 的预览 JPEG（本机已在用户 RW2 上量过，见 raw_look_verification_2026-12-28.json）。这张预览就是相机按当前照片风格显影的小图。",
+  "viewer_two_steps": "看图软件为了“秒开”，先把内嵌预览画出来；随后调用 RAW 解码器（Windows 上是 Raw Image Extension / WIC）重新显影，再把画面换掉。RAW 解码器不读取相机的照片风格，所以黑白变彩色。",
+  "not_a_file_defect": "文件里本来就只有一张预览 + 一份原始数据，没有“两张不同颜色的正片”；是看图软件选择先给你看哪一张。",
+  "raw_data_is_colour": "原厂单色模式和我们的 LUT 一样：只作用于相机显影出来的 JPEG/预览，不改 RAW 传感器数据。此前已用用户实拍 RW2 数值验证（CFA 完整彩色、内嵌预览与相机 JPG 一致）。"
+ },
+ "why_original_bw_proves_it": [
+  "原厂单色是相机自己的功能，和我们的插件无关；它也出现同样的“先黑白再彩色”，说明现象来自“文件里带预览 + 看图软件自己解码 RAW”这个通用流程。",
+  "这也说明我们插件的行为和原厂一致：风格进 JPEG/预览，RAW 保留原始数据。"
+ ],
+ "how_to_check_yourself": [
+  "只显示内嵌预览的软件（或直接提取 RW2 里的预览 JPEG）：会一直是黑白——因为看到的就是相机烤好的那张。",
+  "RAW 编辑软件（Lightroom / darktable / RawTherapee / rawpy 等）打开：默认是彩色，需要自己套 LUT/黑白预设才会变黑白。",
+  "把 RW2 改名成别的扩展名或删掉 Raw Image Extension：Windows 照片只会显示预览，那就一直黑白。"
+ ],
+ "practical": [
+  "想要“拍完就是黑白/带风格”：拍 JPG（或 JPG+RAW，用 JPG）。",
+  "想要“RAW 后期再决定”：正常，RAW 本来就是彩色原料；在编辑软件里套对应 LUT/黑白即可。",
+  "想看相机当时的构图和风格：RAW 里的预览就是。"
+ ],
+ "prior-art": {
+  "projects": ["G85/NOVA"],
+  "files": ["third_party/repos/nova/README.md:75", "third_party/repos/nova/docs/features.md:46"],
+  "what": "NOVA 自述风格“JPEG only; RAW files are never touched”。",
+  "same_or_different": "相同：风格在显影链路，RAW 不经过；本次由原厂单色模式反向确认。"
+ },
+ "related_evidence": [
+  "research/evidence/raw_look_verification_2026-12-28.json（用户实拍 RW2：内嵌预览=相机 JPG 带风格；CFA 完整彩色；日光白平衡解码为自然色）",
+  "research/map/prior-art-g85-nova.md §5.7（风格与 RAW）"
+ ],
+ "privacy": "用户照片不进仓库；本条只记录现象、机制和已有数值证据的引用。",
+ "status": "user_reported_confirmed_mechanism"
+}

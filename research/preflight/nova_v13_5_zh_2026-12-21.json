@@ -1,0 +1,55 @@
+{
+  "version": "NOVA v13.5-zh",
+  "date": "2026-12-21",
+  "sha256": "189d121e86d5d0e64a32b9c85fe9a7a8c499c317e892b57c666748a27a6d59d3",
+  "font_sha256": "ebc3c6e6b6054c7f6a5ce5900c417ffd7a655a4c861fd3cf8352f50b465801d2",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "g95_addr",
+      "pass": true,
+      "detail": "self-test PASS"
+    },
+    {
+      "name": "g95_addr_lint",
+      "pass": true,
+      "detail": "ADDRESS LINT PASS: 1 file(s), no hand-typed program runtime literals"
+    },
+    {
+      "name": "g95_tag_lint",
+      "pass": true,
+      "detail": "TAG LINT PASS (1 file(s), 0 finding(s))"
+    },
+    {
+      "name": "plugin_hdr_crc32",
+      "pass": true,
+      "detail": "crc=57b896a0"
+    },
+    {
+      "name": "font_v2_hdr_crc32",
+      "pass": true,
+      "detail": "295/846 glyphs, crc=4b28348f"
+    },
+    {
+      "name": "lower_pad_dbg_guards",
+      "pass": true,
+      "detail": "gyro_gap=256 B, font_gap=2496 B"
+    },
+    {
+      "name": "bis_heap_window",
+      "pass": true,
+      "detail": "[0x7c000000, 0x7e000000)"
+    },
+    {
+      "name": "ps_rom_exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reserve_zeroed",
+      "pass": true,
+      "detail": "free=6456 B"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "kind": "incident_menu_dpad_freeze",
+  "plugin": {
+    "path": "archive/experiments/menu_draw/G95LDR.BIN",
+    "sha256": "19b60f260b75bdb096466f2ec43c7b33f264be08e37b470922d0d6d44b6020ba",
+    "features": "d-pad navigation + UI consumer key sanitizer + swap freeze/draw + per-look LUT flags"
+  },
+  "symptom": {
+    "sequence": "boot; Playback (load); AF/AE opened the menu; Up/Down produced no highlight movement; then all keys including power stopped responding; the screen stayed on the highlighted menu",
+    "stock_ui": "no stock menu or Wi-Fi prompt appeared",
+    "user_recovery": "not yet recovered at report time"
+  },
+  "likely_causes": [
+    "the swap hook suppresses eglSwapBuffers and never drains the GPU queue (we removed eglWaitClient because the earlier call used blx to a Thumb address); the UI/EGL task can block after a few frames, so keys/display stop",
+    "the UI consumer sanitizer is a new unpinned path; a wrong replay/scratch could hang the UI task when the menu is open",
+    "the key hook stale-word fix may have installed the new stub but the swap/consumer combination is the first build to keep the menu open under key input"
+  ],
+  "evidence": {
+    "first_visible_menu": "9d39fec5 kept the swap suppressed without a drain and did not freeze, but the menu was opened/closed quickly and only bars were drawn",
+    "gx9_reference": "gx9 hookdraw calls eglWaitClient() in hook_swap before returning 1 (disp.c:172); we omitted it",
+    "egl_abi": "EGL export table 0x04BCB7A4: eglWaitClient entry 0x04911103; eglSwapBuffers entry 0x049111AB. The funnel calls eglSwapBuffers with a Thumb BL to the even address 0x849111AA, so the impls are Thumb; a blx to the even address would switch to ARM and hang. A Thumb BL to 0x84911102 (or blx to 0x84911103) is the correct call."
+  },
+  "recovery": {
+    "steps": "pull the battery 10 s; remove the SD card (or replace G95LDR.BIN with the no-op 1e84ff29); reinsert battery; boot",
+    "flash": "not touched; RAM-only plugin; battery pull should recover",
+    "if_still_stuck": "leave the battery out longer; do not press keys repeatedly"
+  },
+  "fix_plan": {
+    "1": "add the correct Thumb eglWaitClient call (bl 0x84911102) to the swap suppression path",
+    "2": "simulate the swap hook with a wait-client stub and a bounded frame count",
+    "3": "reduce the consumer sanitizer risk: only sanitize while menu open, keep the closed path a pure pass-through, and add stale-hook checks",
+    "4": "next hardware test only after the swap hook + consumer are re-simulated with the menu held open for many frames"
+  },
+  "safety": {
+    "flash_touched": false,
+    "no_ks_writes": true,
+    "card_restore": "no-op 1e84ff29"
+  },
+  "fix_build": {
+    "sha256": "ab443cfc44a86950ad013ae0368b3306c30efc45d6aef668167fcb990ec1947e",
+    "egl_wait": "Thumb BL to 0x84911102; verified 0x04911102 is push {r4,r5,r6,lr} (Thumb)",
+    "hold_cap": "1200 suppressed frames (~20-40 s), then flags bit0 cleared and return 0 so the stock swap runs",
+    "auto_open": "first Playback load sets flags=3 (playback mode + menu open); no extra AF/AE for the first open",
+    "sim": "menu held open through 1200 swaps; eglWaitClient called each frame; cap releases to return 0",
+    "audit": "PASS",
+    "lint": "PASS"
+  }
+}

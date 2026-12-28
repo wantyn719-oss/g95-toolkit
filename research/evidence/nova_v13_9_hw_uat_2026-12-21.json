@@ -1,0 +1,53 @@
+{
+  "version": "NOVA v13.9-zh",
+  "date": "2026-12-21",
+  "verdict": "HW_PASS_LOCKED_NEW_BASELINE",
+  "plugin_sha256": "d10c8f2d37fb858b2bd7ff796e852dd9c512f6746e5b2cc79a5f71cf79867633",
+  "font_sha256": "3dc53104f37927ced5f79834cda7d0463fcf8af19d39f31d28633e477d77271e",
+  "state_magic": "N13N",
+  "artifacts": {
+    "rec_bin": "firmware/dumps/hwlogs/G95REC_2026-12-21_v139_192b4182.BIN",
+    "cfg_bin": "firmware/dumps/hwlogs/G95CFG_2026-12-21_v139_198254d8.BIN",
+    "gyro_bin": "firmware/dumps/hwlogs/G95GYRO_2026-12-21_v139_b2bc8557.BIN",
+    "dbg_bin": "firmware/dumps/hwlogs/G95DBG_2026-12-21_v139_09b30b26.BIN",
+    "menu_bin": "firmware/dumps/hwlogs/G95MENU_2026-12-21_v139_0d79ba3a.BIN",
+    "draft_gcsv": "firmware/dumps/hwlogs/P1104648_draft.gcsv",
+    "videos": [
+      "P1104646.MP4 (213,613,940 B, 18.018 s, 22:31:33 - clip 1)",
+      "P1104648.MP4 (118,435,775 B, 9.509 s, 22:32:09 - clip 2, matched G95GYRO.BIN)"
+    ]
+  },
+  "user_feedback": "1 2没问题，视频拍好了你看 (Preset fine-tune inspector + migration + 1-click new preset save all PASS)",
+  "rcp2_verified": {
+    "magic": "RCP2",
+    "ver": 2,
+    "bytes": 208,
+    "crc32_ok": true,
+    "crc32": "de9ea7d2",
+    "migrated_from_rcp1": true,
+    "rec_tab": {
+      "slot_1_LUT1": [4, 1, 5, 3, 1],
+      "slot_17_LUT17": [3, 3, 3, 3, 2]
+    },
+    "pre_rec": {
+      "preset_1": [4, 1, 5, 3, 6],
+      "preset_7": [4, 1, 5, 3, 6],
+      "preset_8": [4, 1, 5, 3, 1]
+    },
+    "proof": "Same LUT#1 cleanly held independent fine-tunes across Preset 1/7 (金橙翠绿) vs Preset 8 (暖肤柔青)!"
+  },
+  "gyro_multi_clip_verified": {
+    "format": "GYP1 v3",
+    "file_bytes": 41376,
+    "matched_video": "P1104648.MP4 (9.509 s; GYP1 captured 10.04 s, 16 full + 860 compact @ ~89 Hz)",
+    "overwrote_clip_1": true,
+    "ignored_still_shutter": true,
+    "kinematics_regression_dp494_from_rt440": {
+      "dp494_0": {"beta": [0.2729, -0.0027, 0.1710], "R2": 0.8758},
+      "dp494_1": {"beta": [0.2758, -0.0055, -0.1115], "R2": 0.8678},
+      "dp494_2": {"beta": [0.0081, 0.3005, -0.3314], "R2": 0.8707}
+    },
+    "despike_count": "220/1720 (|rt440[0/1]| >= 20000 IBIS end-stop recentering resets)",
+    "minor_cosmetic_note": "header rec0=0x847c3e60 on re-arm path (r4 was temporarily reused before GB_REC0 store; zero impact on data)"
+  }
+}

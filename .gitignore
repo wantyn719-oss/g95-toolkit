@@ -1,0 +1,16 @@
+# build outputs
+__pycache__/
+*.pyc
+g95-wizard/build*/
+g95-wizard/dist*/
+g95-wizard/out/
+g95-wizard/payload/
+*.log
+
+# local-only (not in this repo)
+firmware/
+archive/
+third_party/
+
+# 解密密钥（本地保留，不提交）
+g95-tools/g95_key.txt
