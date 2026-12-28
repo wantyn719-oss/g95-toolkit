@@ -14,3 +14,6 @@ third_party/
 
 # 解密密钥（本地保留，不提交）
 g95-tools/g95_key.txt
+
+# 桌面工具的解密密钥（本地保留，不提交）
+g95-wizard/lib/g95_key.txt
