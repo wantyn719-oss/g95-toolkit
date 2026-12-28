@@ -10,7 +10,7 @@
 > 本项目只参考其公开架构与文档，不包含对方代码。
 
 > ⚠ **机型限制**：目前我手头只有 **Panasonic DC-G95（MC381，官方 V1.2）**，所以不能完全保证 G95D、G97 也能使用该插件；**不要把 G95 的底座/安装包直接刷到其他机型**。
-> 其他机型的差异、风险和移植步骤见 [`docs/PORTING-OTHER-MODELS.md`](docs/PORTING-OTHER-MODELS.md)。
+> 其他机型的差异、风险和移植步骤见 [`docs/OTHER-MODELS.md`](docs/OTHER-MODELS.md)。
 
 ## 下载
 
@@ -155,9 +155,11 @@ python g95-tools/g95_sdcard.py write --src artifacts/plugins/nova_v13_17_zh_font
 
 ## 给开发者 / 源码
 
-普通用户不需要看这部分。先看 [`docs/CODE-MAP.md`](docs/CODE-MAP.md)；逆向经验见 [`docs/REVERSE-ENGINEERING-EXPERIENCE.md`](docs/REVERSE-ENGINEERING-EXPERIENCE.md)，带命令的操作手册见 [`docs/PORTING-WORKBOOK.md`](docs/PORTING-WORKBOOK.md)（哪块代码负责什么、
-想改某个功能看哪个文件），再看 [`docs/DEVELOPERS.md`](docs/DEVELOPERS.md)（构建/验证入口）
+普通用户不需要看这部分。
+先看 [`docs/CODE-MAP.md`](docs/CODE-MAP.md)（哪块代码负责什么、想改功能看哪个文件），
+再看 [`docs/DEVELOPERS.md`](docs/DEVELOPERS.md)（构建/验证入口）
 和 [`docs/PROJECT-STRUCTURE.md`](docs/PROJECT-STRUCTURE.md)（源码/产物/固件/第三方怎么分）。
+G95D/G97 等其他机型的移植，见 [`docs/OTHER-MODELS.md`](docs/OTHER-MODELS.md)。
 
 ---
 

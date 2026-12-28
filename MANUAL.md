@@ -5,7 +5,7 @@
 > - **想改代码 / 继续开发** → 看 [docs/CODE-MAP.md](docs/CODE-MAP.md)；
 > - **想弄清每个目录是干什么的** → 就是本页。
 
-> ⚠ **只验证过 DC-G95（MC381）**；G95D、G97 未验证，不能直接刷 G95 底座。详见 [`docs/PORTING-OTHER-MODELS.md`](docs/PORTING-OTHER-MODELS.md)。
+> ⚠ **只验证过 DC-G95（MC381）**；G95D、G97 未验证，不能直接刷 G95 底座。详见 [`docs/OTHER-MODELS.md`](docs/OTHER-MODELS.md)。
 
 ## 30 秒看懂顶层
 
@@ -39,7 +39,7 @@
 | 看桌面软件怎么用 | `README.md` + `docs/WINUSB驱动.md` |
 | 改桌面软件界面/文字 | `g95-wizard/app.py`，先看 `docs/CODE-MAP.md` |
 | 改相机插件/菜单/LUT | `g95-tools/` + `research/map/`，先看 `docs/CODE-MAP.md` |
-| 移植到 G95D/G97 等其他机型 | `docs/PORTING-OTHER-MODELS.md` + `docs/REVERSE-ENGINEERING-EXPERIENCE.md` |
+| 移植到 G95D/G97 等其他机型 | `docs/OTHER-MODELS.md` |
 | 查某个版本的历史/证据 | `archive/snapshots/`、`research/evidence/`、`research/stages/` |
 | 看前人项目怎么做的 | `third_party/repos/` + `research/map/prior-art-*.md` |
 | 找官方固件/解密组件 | `firmware/`（只在作者本地，不公开） |
