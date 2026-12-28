@@ -3,7 +3,7 @@
 > 结论：**目前只在 Panasonic DC-G95（机型代码 MC381，官方 V1.2）上验证过。**
 > G95D、G97 没有实机验证；**不要把 G95 的底座/安装包直接刷到其他机型**。
 
-> 更完整的“怎么找密钥/找函数/做仿真/做验证”的方法，见 [`REVERSE-ENGINEERING-EXPERIENCE.md`](REVERSE-ENGINEERING-EXPERIENCE.md)。
+> 方法总览见 [`REVERSE-ENGINEERING-EXPERIENCE.md`](REVERSE-ENGINEERING-EXPERIENCE.md)；**带命令/样例输出的操作手册见 [`PORTING-WORKBOOK.md`](PORTING-WORKBOOK.md)**。
 
 ## 已知的公开规格差异
 

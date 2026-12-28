@@ -155,7 +155,7 @@ python g95-tools/g95_sdcard.py write --src artifacts/plugins/nova_v13_17_zh_font
 
 ## 给开发者 / 源码
 
-普通用户不需要看这部分。先看 [`docs/CODE-MAP.md`](docs/CODE-MAP.md)；逆向经验见 [`docs/REVERSE-ENGINEERING-EXPERIENCE.md`](docs/REVERSE-ENGINEERING-EXPERIENCE.md)（哪块代码负责什么、
+普通用户不需要看这部分。先看 [`docs/CODE-MAP.md`](docs/CODE-MAP.md)；逆向经验见 [`docs/REVERSE-ENGINEERING-EXPERIENCE.md`](docs/REVERSE-ENGINEERING-EXPERIENCE.md)，带命令的操作手册见 [`docs/PORTING-WORKBOOK.md`](docs/PORTING-WORKBOOK.md)（哪块代码负责什么、
 想改某个功能看哪个文件），再看 [`docs/DEVELOPERS.md`](docs/DEVELOPERS.md)（构建/验证入口）
 和 [`docs/PROJECT-STRUCTURE.md`](docs/PROJECT-STRUCTURE.md)（源码/产物/固件/第三方怎么分）。
 

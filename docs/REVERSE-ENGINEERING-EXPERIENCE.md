@@ -95,4 +95,4 @@ G95 的 Unicorn 脚本里有很多 G95 专用常量（地址、结构体偏移�
 - 如果 program 布局变化大，就是一次**小型移植**，需要重新定位大量钩子；
 - 无论哪种，都需要真机测试和救砖方案；AI 只能缩短“读代码/对比”的时间，不能替代验证。
 
-相关文档：`docs/PORTING-OTHER-MODELS.md`、`docs/CODE-MAP.md`、`research/map/`。
+相关文档：`docs/PORTING-OTHER-MODELS.md`、**`docs/PORTING-WORKBOOK.md`（命令/样例）**、`docs/CODE-MAP.md`、`research/map/`。
