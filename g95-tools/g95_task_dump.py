@@ -27,8 +27,7 @@ import os
 import struct
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 
 CONTROL = 0x80208000

@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lumix_aes5 as aes                                          # noqa: E402
 import lumix_upd as upd                                           # noqa: E402
 
-BASE_DIR = r"C:/g95"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OFFICIAL = os.path.join(BASE_DIR, "firmware/extracted/G95__V12.bin")
 DECODED = os.path.join(BASE_DIR, "firmware/decoded")
 KEY_FILE = os.path.join(BASE_DIR, "g95-tools/g95_key.txt")

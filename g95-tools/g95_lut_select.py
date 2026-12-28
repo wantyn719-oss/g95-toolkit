@@ -27,8 +27,7 @@ import zlib
 
 import g95_lut_compose as C
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOVALUTS = os.path.join(BASE, "third_party/repos/nova_dl/extracted/NOVALUTS.BIN")
 OUT_DIR = os.path.join(BASE, "archive/experiments/lut_select")
 OUT = os.path.join(OUT_DIR, "G95LUT.BIN")

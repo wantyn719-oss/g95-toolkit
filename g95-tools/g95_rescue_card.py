@@ -19,8 +19,7 @@ import os
 import string
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(BASE, "firmware/official/MC381.upd")
 EXPECT = "b9a1511d72765dcd7c31f964802a99b8e8e2d86ff6a333762af46b541d8f572c"
 SYSTEM_MARKERS = frozenset({

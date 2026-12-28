@@ -16,8 +16,7 @@ import zlib
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 import g95_lut_toggle_build as B                                  # noqa: E402
 

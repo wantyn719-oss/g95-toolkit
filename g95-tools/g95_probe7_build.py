@@ -50,8 +50,7 @@ import struct
 import subprocess
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 import lumix_aes5 as aes                                          # noqa: E402
 import lumix_upd as upd                                           # noqa: E402

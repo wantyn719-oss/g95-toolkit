@@ -22,7 +22,7 @@ import os
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
-BASE = r"C:/g95"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROG = os.path.join(BASE, "firmware/decoded/03_program.bin")
 OUT = os.path.join(BASE, "research/evidence/hook_candidates.json")
 

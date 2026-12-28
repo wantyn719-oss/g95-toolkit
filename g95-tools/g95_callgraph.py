@@ -53,8 +53,7 @@ import os
 import struct
 from collections import defaultdict, deque
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROG = os.path.join(BASE, "firmware/decoded/03_program.bin")
 OUT = os.path.join(BASE, "research/evidence/callgraph_report.json")
 

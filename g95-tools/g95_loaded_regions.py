@@ -16,7 +16,7 @@ import json
 import os
 import struct
 
-BASE = r"C:/g95"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC = os.path.join(BASE, "firmware/decoded/03_program.bin")
 RAM = os.path.join(BASE, "firmware/program_full.bin")
 OUT = os.path.join(BASE, "research/map/loaded_regions.json")

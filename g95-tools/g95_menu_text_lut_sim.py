@@ -41,8 +41,7 @@ from unicorn.arm_const import (UC_ARM_REG_LR, UC_ARM_REG_R0, UC_ARM_REG_R1,
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 import g95_lut_select as L                                        # noqa: E402
 import g95_lut_selector_build as S                                # noqa: E402

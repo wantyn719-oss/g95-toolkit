@@ -12,8 +12,7 @@ from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
                                UC_ARM_REG_R3, UC_ARM_REG_LR, UC_ARM_REG_SP,
                                UC_ARM_REG_PC)
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 import g95_ui_action_probe2_build as B                             # noqa: E402
 

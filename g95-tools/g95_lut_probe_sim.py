@@ -21,8 +21,7 @@ from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
                                UC_ARM_REG_R3, UC_ARM_REG_LR, UC_ARM_REG_PC,
                                UC_ARM_REG_SP)
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN = os.path.join(BASE, "archive/experiments/lut_probe/G95LDR.BIN")
 
 PLUGIN_LOAD = 0x847D0000

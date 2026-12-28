@@ -130,8 +130,9 @@ def scan_buffer(buf: bytes, oracle: dict, *, stride: int = 1,
 def selftest() -> dict:
     """Plant the real public G9 key in noise; the scanner must find it."""
     import random
-    g9 = ks.load_oracle(
-        r"C:/g95/firmware/extracted/G9___V27.bin")
+    g9 = ks.load_oracle(os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "firmware", "extracted", "G9___V27.bin"))
     key = bytes.fromhex("e30b70e1bdc61dacc7057545d85d0b1d")
     buf = bytearray(random.Random(7).randbytes(8192))
     at = 4321

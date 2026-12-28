@@ -6,8 +6,7 @@ import os
 import struct
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 import g95_addr as A                                              # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB               # noqa: E402

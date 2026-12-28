@@ -31,7 +31,7 @@ import zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lumix_upd as upd                                           # noqa: E402
 
-BASE_DIR = r"C:/g95"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_CARD = os.path.join(BASE_DIR, "firmware/official")
 DEFAULT_OFFICIAL = os.path.join(BASE_DIR, "firmware/extracted/G95__V12.bin")
 RESCUE_NAME = "MC381.UPD"

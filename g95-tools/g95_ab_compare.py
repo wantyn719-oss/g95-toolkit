@@ -24,8 +24,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageOps
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(BASE, "archive/analysis_tmp/ab_compare")
 MAX_SIDE = 1600
 

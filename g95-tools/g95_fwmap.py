@@ -35,8 +35,7 @@ import struct
 import sys
 from collections import defaultdict
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROG = os.path.join(BASE, "firmware/decoded/03_program.bin")
 OUT_DIR = os.path.join(BASE, "research/map")
 

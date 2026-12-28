@@ -28,8 +28,7 @@ import struct
 import subprocess
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 
 import g95_loader_v2_build as L2                                  # noqa: E402

@@ -25,8 +25,7 @@ import os
 import struct
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 
 import g95_menu_text_lut_drop_build as D                          # noqa: E402

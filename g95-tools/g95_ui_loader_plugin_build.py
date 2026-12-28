@@ -16,8 +16,7 @@ import os
 import struct
 import sys
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-sdk"))
 import build_plugin as SDK                                        # noqa: E402
 

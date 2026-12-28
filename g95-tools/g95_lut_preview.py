@@ -19,8 +19,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-BASE = (r"C:/g95/"
-        r"")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "g95-tools"))
 import g95_lut_select as S                                        # noqa: E402
 
